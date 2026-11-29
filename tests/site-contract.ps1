@@ -68,7 +68,12 @@ if (Test-Path -LiteralPath $indexPath) {
         $homeVersion = [regex]::Match($html, '(?s)id="qr-title".*?Released · <span class="machine">(\d+\.\d+\.\d+)</span>').Groups[1].Value
         Assert-True ($pageVersion -and $pageVersion -eq $factVersion) "Quire page disagrees with itself: headline '$pageVersion', download facts '$factVersion'"
         Assert-True ($homeVersion -eq $pageVersion) "Studio register says Quire '$homeVersion' but the Quire page says '$pageVersion'"
-        Assert-True ($quirePage -match 'href="https://github\.com/allusionsafk/quire-download/releases/latest/download/Quire\.exe"') 'Quire download must use the public quire-download release'
+        $expectedDownload = 'https://github.com/allusionsafk/quire-download/releases/download/v{0}/Quire.exe' -f $factVersion
+        $download = [regex]::Match($quirePage, '<a class="button" href="([^"]+)">Download Quire').Groups[1].Value
+        Assert-True ($factVersion -and $download -ceq $expectedDownload) 'Quire download button must link to the exact advertised release'
+        foreach ($route in @('/guide/', '/practice/', '/#download')) {
+            Assert-True ($quirePage.Contains("href=`"https://allusions-quire.pages.dev$route`"")) "Quire page must link to the official Quire site route $route"
+        }
     }
     Assert-True ($html -match 'href="/ai/"') 'AFK destination must be its /ai/ route'
     Assert-True ($html -match 'href="/demimedia/"') 'DemiMedia destination must be its product page'

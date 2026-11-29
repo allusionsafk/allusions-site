@@ -11,6 +11,8 @@ Static production candidate for the Allusions studio homepage.
 - deployment headers in `_headers`, including a default-deny Content Security Policy;
 - product images in `assets/captures/` are real application screenshots, each listed with its build, date and edits in `assets/captures/PROVENANCE.md`; the contract test fails if a capture lacks a provenance entry or a build ID in its caption.
 
+The Quire download button points to the release tag shown with the file size and SHA-256. When approving a new Quire release, update the tagged URL and displayed facts together on the portfolio and dedicated Quire site. The release identity check verifies the advertised tag. Run it with `-HashDownloads` to verify the served bytes.
+
 ## Local preview
 
 Serve the repository root with any static file server, then open `index.html` through that local origin. Direct file access is not representative because the production CSP and root-relative 404 links assume HTTP hosting.
