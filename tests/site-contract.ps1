@@ -45,8 +45,7 @@ if (Test-Path -LiteralPath $indexPath) {
     Assert-True ($html -match '<meta\s+property="og:title"\s+content="ALLUSIONS · Independent software">') 'Open Graph title is missing or incorrect'
     Assert-True ($html -match '<meta\s+property="og:description"\s+content="ALLUSIONS is independent software by Jidan: AFK AI for local AI on Windows, DemiMedia for film playback, ValClips for gameplay stories, and Quire for printing and binding books at home\.">') 'Open Graph description is missing or incorrect'
     Assert-True ($html -match '<meta\s+property="og:url"\s+content="https://allusions\.pages\.dev/">') 'Open Graph URL is missing or incorrect'
-    Assert-True ($html -match '<meta\s+name="twitter:card"\s+content="summary">') 'Twitter card metadata is missing or incorrect'
-    Assert-True ($html -notmatch '(?:og:image|twitter:image)') 'A social image must not be invented'
+    Assert-True ($html -match '<meta\s+name="twitter:card"\s+content="summary_large_image">') 'Twitter card metadata is missing or incorrect'
     Assert-True ($html -match 'class="skip-link"\s+href="#main"') 'Skip link must target main content'
     Assert-True ($html -match '<nav[^>]+aria-label=') 'Navigation must have an accessible name'
     Assert-True ($html -match '<main\s+id="main"') 'Main landmark must be present and targetable'
@@ -167,6 +166,53 @@ foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'va
         }
     }
 }
+
+# Share cards: a link preview may only be a composition of real captures, listed with its hash and the
+# captures it uses, at the size the metadata declares. An unlisted or altered image fails.
+$socialDir = Join-Path $siteRoot 'assets/social'
+$socialProvPath = Join-Path $socialDir 'PROVENANCE.md'
+$socialProv = if (Test-Path -LiteralPath $socialProvPath) { Get-Content -LiteralPath $socialProvPath -Raw } else { '' }
+$captureProv = if (Test-Path -LiteralPath (Join-Path $siteRoot 'assets/captures/PROVENANCE.md')) { Get-Content -LiteralPath (Join-Path $siteRoot 'assets/captures/PROVENANCE.md') -Raw } else { '' }
+Assert-True ($socialProv -ne '') 'assets/social/PROVENANCE.md is missing'
+$socialCards = @(
+    @{ Page = 'index.html'; Card = 'studio' },
+    @{ Page = 'quire/index.html'; Card = 'quire' },
+    @{ Page = 'demimedia/index.html'; Card = 'demimedia' },
+    @{ Page = 'valclips/index.html'; Card = 'valclips' }
+)
+foreach ($entry in $socialCards) {
+    $pagePath = Join-Path $siteRoot $entry.Page
+    if (-not (Test-Path -LiteralPath $pagePath)) { continue }
+    $p = Get-Content -LiteralPath $pagePath -Raw
+    $url = "https://allusions.pages.dev/assets/social/$($entry.Card).png"
+    $label = "$($entry.Page) share card"
+    Assert-True ([regex]::Matches($p, 'property="og:image"').Count -eq 1) "$label must declare exactly one og:image"
+    Assert-True ($p -match ('<meta\s+property="og:image"\s+content="{0}">' -f [regex]::Escape($url))) "$label must point at $url"
+    Assert-True ($p -match ('<meta\s+name="twitter:image"\s+content="{0}">' -f [regex]::Escape($url))) "$label twitter:image must match og:image"
+    Assert-True ($p -match '<meta\s+name="twitter:card"\s+content="summary_large_image">') "$label must use a large-image card"
+    Assert-True ($p -match '<meta\s+property="og:image:width"\s+content="1200">' -and $p -match '<meta\s+property="og:image:height"\s+content="630">') "$label must declare 1200x630"
+    Assert-True ($p -match '<meta\s+property="og:image:alt"\s+content="[^"]{40,}">') "$label needs descriptive og:image:alt"
+    $png = Join-Path $socialDir "$($entry.Card).png"
+    Assert-True (Test-Path -LiteralPath $png) "$label image file is missing"
+    if (-not (Test-Path -LiteralPath $png)) { continue }
+    $bytes = [System.IO.File]::ReadAllBytes($png)
+    $isPng = $bytes.Length -gt 24 -and $bytes[1] -eq 0x50 -and $bytes[2] -eq 0x4E -and $bytes[3] -eq 0x47
+    $w = if ($isPng) { ([int]$bytes[16] -shl 24) -bor ([int]$bytes[17] -shl 16) -bor ([int]$bytes[18] -shl 8) -bor [int]$bytes[19] } else { 0 }
+    $h = if ($isPng) { ([int]$bytes[20] -shl 24) -bor ([int]$bytes[21] -shl 16) -bor ([int]$bytes[22] -shl 8) -bor [int]$bytes[23] } else { 0 }
+    Assert-True ($isPng -and $w -eq 1200 -and $h -eq 630) "$label must be a 1200x630 PNG (found ${w}x${h})"
+    $sha = (Get-FileHash -LiteralPath $png -Algorithm SHA256).Hash.ToLowerInvariant()
+    $row = [regex]::Match($socialProv, ('(?m)^\|\s*`{0}\.png`.*$' -f [regex]::Escape($entry.Card))).Value
+    Assert-True ($row -ne '') "$label has no row in assets/social/PROVENANCE.md"
+    Assert-True ($row -match $sha) "$label hash does not match its provenance row (regenerate the row)"
+    $captures = [regex]::Matches($row, '`([a-z-]+)-\*\.webp`')
+    Assert-True ($captures.Count -ge 1) "$label provenance row must name the captures it uses"
+    foreach ($c in $captures) {
+        Assert-True ($captureProv -match [regex]::Escape("$($c.Groups[1].Value)-*.webp")) "$label uses $($c.Groups[1].Value), which has no capture provenance"
+    }
+}
+$extraSocial = Get-ChildItem -LiteralPath $socialDir -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -ne 'PROVENANCE.md' -and ($socialCards.Card -notcontains $_.BaseName -or $_.Extension -ne '.png') }
+Assert-True (-not $extraSocial) "Unlisted file in assets/social: $($extraSocial.Name -join ', ')"
 
 $textFiles = Get-ChildItem -LiteralPath $siteRoot -Recurse -File |
     Where-Object {
