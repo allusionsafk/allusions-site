@@ -51,7 +51,7 @@ function Get-Page([string]$Path) {
     try { return (Invoke-WebRequest -Uri "$Origin$Path" -TimeoutSec 30).Content } catch { return $null }
 }
 function Get-Release([string]$Repo, [string]$Tag) {
-    $uri = if ($Tag) { "https://api.github.com/repos/$Repo/releases/tags/$Tag" } else { "https://api.github.com/repos/$Repo/releases/latest" }
+    $uri = "https://api.github.com/repos/$Repo/releases/tags/$Tag"
     $headers = @{ 'User-Agent' = 'allusions-release-identity'; 'Accept' = 'application/vnd.github+json' }
     if ($env:GITHUB_TOKEN) { $headers['Authorization'] = "Bearer $env:GITHUB_TOKEN" }
     try { return Invoke-RestMethod -Uri $uri -Headers $headers -TimeoutSec 30 } catch { return $null }
@@ -70,7 +70,7 @@ function First([object]$Value) { if ($Value -is [array]) { return $Value[0] } re
 function Get-Sha256Of([string]$Uri) {
     $tmp = New-TemporaryFile
     try {
-        Invoke-WebRequest -Uri $Uri -OutFile $tmp -TimeoutSec 900 | Out-Null
+        Invoke-WebRequest -Uri $Uri -OutFile $tmp -MaximumRedirection 0 -TimeoutSec 900 | Out-Null
         return [pscustomobject]@{ Sha = (Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash.ToLowerInvariant(); Bytes = (Get-Item -LiteralPath $tmp).Length }
     } catch { return $null } finally { Remove-Item -LiteralPath $tmp -ErrorAction SilentlyContinue }
 }
@@ -98,30 +98,41 @@ if (-not $quirePage) {
     Compare-Fact 'Quire' 'headline version = download facts' (Match1 $quirePage 'Released · <span class="machine">(\d+\.\d+\.\d+)</span>') $adv.Version
     if ($studio) { Compare-Fact 'Quire' 'studio register version' (Match1 $studio '(?s)id="qr-title".*?Released · <span class="machine">(\d+\.\d+\.\d+)</span>') $adv.Version }
 
-    $rel = Get-Release 'allusionsafk/quire-download'
+    $tag = "v$($adv.Version)"
+    $expectedHref = "https://github.com/allusionsafk/quire-download/releases/download/$tag/Quire.exe"
+    $rel = if ($adv.Version) { Get-Release 'allusionsafk/quire-download' $tag }
     if (-not $rel) {
-        Add-Result 'Quire' 'public release record' 'UNAVAILABLE' 'GitHub API did not answer (network or rate limit)'
+        Add-Result 'Quire' 'public release record' 'UNAVAILABLE' "no GitHub answer for tag $tag (missing tag, network or rate limit)"
     } else {
         $asset = $rel.assets | Where-Object name -eq 'Quire.exe' | Select-Object -First 1
-        Compare-Fact 'Quire' 'version = latest public release' $adv.Version ($rel.tag_name -replace '^v', '')
-        Compare-Fact 'Quire' 'size = release asset' $adv.Bytes $asset.size
-        Compare-Fact 'Quire' 'SHA-256 = release asset digest' $adv.Sha ($asset.digest -replace '^sha256:', '')
-        Add-Result 'Quire' 'latest release is not a prerelease' ($(if ($rel.prerelease) { 'FAIL' } else { 'PASS' })) "tag $($rel.tag_name)"
+        Compare-Fact 'Quire' 'version = public release tag' $tag $rel.tag_name
+        if ($asset) {
+            Compare-Fact 'Quire' 'size = release asset' $adv.Bytes $asset.size
+            Compare-Fact 'Quire' 'SHA-256 = release asset digest' $adv.Sha ($asset.digest -replace '^sha256:', '')
+        } else {
+            Add-Result 'Quire' 'release contains Quire.exe' 'FAIL' "no executable attached to $tag"
+        }
+        Add-Result 'Quire' 'release is stable' ($(if ($rel.prerelease) { 'FAIL' } else { 'PASS' })) "tag $($rel.tag_name)"
     }
 
-    if ($adv.Href) {
+    if ($adv.Version -and $adv.Href -ceq $expectedHref) {
         $head = Get-Head $adv.Href
         if (-not $head) { Add-Result 'Quire' 'download link resolves' 'UNAVAILABLE' "$($adv.Href) did not answer" }
         else {
             $location = First $head.Headers['Location']
-            Compare-Fact 'Quire' 'download link resolves to advertised tag' "v$($adv.Version)" (Match1 "$location" '/releases/download/(v[^/]+)/')
+            $target = $null
+            $redirectsToAsset = $head.Status -in 301, 302, 303, 307, 308 -and
+                [uri]::TryCreate($location, [UriKind]::Absolute, [ref]$target) -and
+                $target.Scheme -ceq 'https' -and $target.Authority -ceq 'release-assets.githubusercontent.com' -and
+                -not $target.UserInfo
+            Add-Result 'Quire' 'download link resolves to GitHub release assets' ($(if ($redirectsToAsset) { 'PASS' } else { 'FAIL' })) "tag $tag, HTTP $($head.Status)"
+            if ($HashDownloads -and $redirectsToAsset) {
+                $got = Get-Sha256Of $location
+                Compare-Fact 'Quire' 'served bytes SHA-256' $adv.Sha $got.Sha
+                Compare-Fact 'Quire' 'served bytes size' $adv.Bytes $got.Bytes
+            }
         }
-        if ($HashDownloads) {
-            $got = Get-Sha256Of $adv.Href
-            Compare-Fact 'Quire' 'served bytes SHA-256' $adv.Sha $got.Sha
-            Compare-Fact 'Quire' 'served bytes size' $adv.Bytes $got.Bytes
-        }
-    } else { Add-Result 'Quire' 'download link present' 'FAIL' 'no Quire.exe download button on the page' }
+    } else { Add-Result 'Quire' 'download button uses advertised tag' 'FAIL' "expected $expectedHref" }
 }
 
 # ---------------------------------------------------------------- AFK AI
