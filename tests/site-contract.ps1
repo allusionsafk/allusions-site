@@ -57,6 +57,15 @@ if (Test-Path -LiteralPath $indexPath) {
     Assert-True ($html -match '<h1[^>]*>ALLUSIONS</h1>') 'The wordmark must be the page heading'
     Assert-True ($html -match 'AFK AI' -and $html -match 'DemiMedia' -and $html -match 'ValClips' -and $html -match 'Quire') 'Project register is incomplete'
     Assert-True ($html -match 'Beta · <span class="machine">0\.2\.0-rc1</span> prerelease' -and $html -match 'In development · no release yet' -and $html -match 'Private development · no public download' -and $html -match 'Released · <span class="machine">\d+\.\d+\.\d+</span>') 'Product statuses are incorrect'
+    $contents = [regex]::Match($html, '(?s)<ul class="contents"[^>]*>(.*?)</ul>').Groups[1].Value
+    foreach ($entry in @(
+        @{ Name = 'AFK AI'; Route = '/ai/'; Summary = 'Beta · Local AI chat' },
+        @{ Name = 'DemiMedia'; Route = '/demimedia/'; Summary = 'In development · Film playback' },
+        @{ Name = 'Quire'; Route = '/quire/'; Summary = 'Released · Print and bind books' }
+    )) {
+        $link = '<a href="{0}">{1}</a> <span>{2}</span>' -f $entry.Route, $entry.Name, $entry.Summary
+        Assert-True ($contents.Contains($link)) "$($entry.Name) must link directly to its product page and show its job and status in the opening list"
+    }
     # The Quire page is where a release is recorded; the studio register must repeat its version,
     # not a literal frozen here (1.2.1 and 1.2.2 shipped while this test still pinned 1.2.0).
     $quirePagePath = Join-Path $siteRoot 'quire/index.html'
@@ -73,6 +82,10 @@ if (Test-Path -LiteralPath $indexPath) {
         foreach ($route in @('/guide/', '/practice/', '/#download')) {
             Assert-True ($quirePage.Contains("href=`"https://allusions-quire.pages.dev$route`"")) "Quire page must link to the official Quire site route $route"
         }
+        $quireOpening = [regex]::Match($quirePage, '(?s)<section class="open"[^>]*>.*?</section>').Value
+        Assert-True ($quireOpening -match 'href="#download">Download for Windows</a>') 'Quire opening must lead to the Windows download'
+        Assert-True ($quireOpening -match 'href="https://allusions-quire.pages.dev/practice/">Print a practice booklet</a>') 'Quire opening must lead to the practice booklet'
+        Assert-True ($quirePage -notmatch 'exactly as it will print' -and $quirePage -match 'imposed PDF' -and $quirePage -match 'Actual size \(100%\)') 'Quire must distinguish the digital preview from printer verification'
     }
     Assert-True ($html -match 'href="/ai/"') 'AFK destination must be its /ai/ route'
     Assert-True ($html -match 'href="/demimedia/"') 'DemiMedia destination must be its product page'
@@ -148,6 +161,9 @@ foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'va
     Assert-True (Test-Path -LiteralPath $page) "$($product.Title) page is missing"
     if (-not (Test-Path -LiteralPath $page)) { continue }
     $p = Get-Content -LiteralPath $page -Raw
+    if ($product.Dir -ceq 'demimedia') {
+        Assert-True ($p -match 'no release yet · <a href="https://github.com/allusionsafk/adaptive-media">Follow development on GitHub</a>') 'DemiMedia opening link must describe the development destination'
+    }
     $prov = Join-Path $siteRoot "$($product.Dir)/captures/PROVENANCE.md"
     $provText = if (Test-Path -LiteralPath $prov) { Get-Content -LiteralPath $prov -Raw } else { '' }
     Assert-True ([regex]::Matches($p, '<h1(?:\s|>)').Count -eq 1) "$($product.Title) page must have one H1"
