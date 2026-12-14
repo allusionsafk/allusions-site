@@ -168,7 +168,8 @@ foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'va
     if ($product.Dir -ceq 'castling') {
         # Castling deletes originals, so the page may not offer a download before the pulled-cable test on a physical phone.
         Assert-True ($p -match 'tested on a Galaxy S26 Ultra · no download yet' -and $p -notmatch '(?i)href="[^"]+\.(?:exe|zip|msi)"') 'Castling must name the phone it was tested on and offer no download'
-        Assert-True ([regex]::Matches($p, '(?s)<figcaption>[^<]*simulated').Count -eq 2) 'Every Castling capture must say the phone is simulated'
+        Assert-True ([regex]::Matches($p, '(?s)<figcaption>[^<]*simulated').Count -eq 2) 'Every Castling capture with a phone must say it is simulated'
+        Assert-True ([regex]::Matches($p, '(?s)<figcaption>[^<]*no phone connected').Count -eq 1 -and [regex]::Matches($p, '<figcaption>').Count -eq 3) 'The connection guide capture must say no phone is connected'
     }
     $prov = Join-Path $siteRoot "$($product.Dir)/captures/PROVENANCE.md"
     $provText = if (Test-Path -LiteralPath $prov) { Get-Content -LiteralPath $prov -Raw } else { '' }

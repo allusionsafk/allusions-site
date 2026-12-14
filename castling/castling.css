@@ -349,7 +349,8 @@ h2 {
   }
 
   .opening .halves > .half,
-  .speed .halves > .half {
+  .speed .halves > .half,
+  .connect .halves > .half {
     padding-block: clamp(2.5rem, 5vw, 4.5rem);
   }
 
