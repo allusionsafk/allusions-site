@@ -166,8 +166,9 @@ foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'va
         Assert-True ($p -match 'no release yet · <a href="https://github.com/allusionsafk/adaptive-media">Follow development on GitHub</a>') 'DemiMedia opening link must describe the development destination'
     }
     if ($product.Dir -ceq 'castling') {
-        # Castling deletes originals, so the page may not offer a download before the pulled-cable test on a physical phone.
-        Assert-True ($p -match 'tested on a Galaxy S26 Ultra · no download yet' -and $p -notmatch '(?i)href="[^"]+\.(?:exe|zip|msi)"') 'Castling must name the phone it was tested on and offer no download'
+        # Castling deletes originals, so the page must say how little it has been tested, and that the download is unsigned.
+        Assert-True ($p -match 'tested on one phone, a Galaxy S26 Ultra' -and $p -match 'The app is unsigned') 'Castling must name the one phone it was tested on and say the download is unsigned'
+        Assert-True ($p -match 'href="https://github\.com/allusionsafk/castling/releases/download/v([\d.]+)/Castling-\1-windows\.zip"' -and $p -match '<dt>SHA-256</dt><dd><span class="machine">[0-9a-f]{64}<') 'Castling must link its own release and give the SHA-256'
         Assert-True ([regex]::Matches($p, '(?s)<figcaption>[^<]*simulated').Count -eq 2) 'Every Castling capture with a phone must say it is simulated'
         Assert-True ([regex]::Matches($p, '(?s)<figcaption>[^<]*no phone connected').Count -eq 1 -and [regex]::Matches($p, '<figcaption>').Count -eq 3) 'The connection guide capture must say no phone is connected'
     }

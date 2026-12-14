@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Castling swaps large folders between a Windows PC and an Android phone over USB, even when neither has room for both. It checks every copy before it deletes an original. Preview, source on GitHub.">
+  <meta name="description" content="Castling swaps large folders between a Windows PC and an Android phone over USB, even when neither has room for both. It checks every copy before it deletes an original. Preview, free download for Windows.">
   <link rel="canonical" href="https://allusions.pages.dev/castling/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Castling · swap folders with your phone">
-  <meta property="og:description" content="Swaps large folders between a Windows PC and an Android phone, even when neither has room for both. Preview, source on GitHub.">
+  <meta property="og:description" content="Swaps large folders between a Windows PC and an Android phone, even when neither has room for both. Preview, free download for Windows.">
   <meta property="og:url" content="https://allusions.pages.dev/castling/">
   <meta property="og:image" content="https://allusions.pages.dev/assets/social/castling.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Castling: no room on either side? Swap anyway. Preview, source on GitHub. Real screenshot of two folders trading places between a PC and a simulated phone.">
+  <meta property="og:image:alt" content="Castling: no room on either side? Swap anyway. Preview, free download for Windows. Real screenshot of two folders trading places between a PC and a simulated phone.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://allusions.pages.dev/assets/social/castling.png">
-  <meta name="twitter:image:alt" content="Castling: no room on either side? Swap anyway. Preview, source on GitHub. Real screenshot of two folders trading places between a PC and a simulated phone.">
+  <meta name="twitter:image:alt" content="Castling: no room on either side? Swap anyway. Preview, free download for Windows. Real screenshot of two folders trading places between a PC and a simulated phone.">
   <meta name="theme-color" content="#eef2ee">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Castling · swap folders with your phone</title>
@@ -46,8 +46,8 @@
         </div>
         <div class="half phone answer">
           <p class="lede">Castling swaps large folders between a Windows PC and an Android phone over USB, even when neither has room for both.</p>
-          <p class="state">Preview · tested on a Galaxy S26 Ultra · no download yet</p>
-          <p><a class="button" href="https://github.com/allusionsafk/castling">See the source on GitHub</a></p>
+          <p class="state">Preview · <span class="machine">0.1.0</span> · tested on one phone, a Galaxy S26 Ultra</p>
+          <p><a class="button" href="#start">Download for Windows</a></p>
         </div>
       </div>
       <figure class="window window-plan">
@@ -101,7 +101,7 @@
           <h2 id="safe-title">It deletes files, so it's careful.</h2>
           <ul>
             <li>An original goes only after its copy matches and a receipt is saved to disk.</li>
-            <li>Pull the cable or lose power, and it picks up from the receipt.</li>
+            <li>Pull the cable or lose power, and it picks up from the receipt. We pulled the cable three times mid-swap on a Galaxy S26 Ultra, and every file came home intact.</li>
             <li><strong>Put everything back</strong> reverses a swap you haven't finished.</li>
             <li>It stops if a file changes, if a program has one open, or if a different phone is connected.</li>
           </ul>
@@ -141,10 +141,14 @@
       <div class="halves">
         <div class="half pc">
           <h2 id="start-title">Free and open source.</h2>
-          <p>Castling has passed its test on one physical phone. There is no download until it has also survived a cable pulled from that phone mid-swap. You can read it and build it today, under the MIT licence.</p>
-          <p><a class="button" href="https://github.com/allusionsafk/castling">Castling on GitHub</a></p>
+          <p>This is a preview, tested on one phone so far. Start with folders you can replace.</p>
+          <p><a class="button" href="https://github.com/allusionsafk/castling/releases/download/v0.1.0/Castling-0.1.0-windows.zip">Download Castling</a></p>
+          <p>Extract the zip and open <span class="machine">Castling.exe</span>. There is no installer. The app is unsigned, so Windows may show a warning when you open it.</p>
+          <p><a href="https://github.com/allusionsafk/castling">Read the source on GitHub</a>, under the MIT licence.</p>
         </div>
         <dl class="half phone facts">
+          <div><dt>File</dt><dd><span class="machine">Castling-0.1.0-windows.zip</span>, 5,397,846 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd><span class="machine">a8c2b92ea756f50a4a175b5a4f47ada128a17b3f559843ab688818e71c1b402d</span></dd></div>
           <div><dt>PC</dt><dd>Windows 10 or 11, 64-bit</dd></div>
           <div><dt>Phone</dt><dd>Android, with USB debugging on while you swap. You can lock the phone once it starts.</dd></div>
           <div><dt>iPhone</dt><dd>Not supported. It doesn't let a PC move whole folders.</dd></div>
