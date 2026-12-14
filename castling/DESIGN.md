@@ -6,4 +6,4 @@
 - Ink `#0e1c17` is the app's lower strip. On the page it holds captions and the section on file safety.
 - Amber `#f5b83d` means "in motion" in the app. Here it marks the one action and the step numbers.
 - Type is Archivo (OFL 1.1), as in the app. No chess imagery: the name carries that.
-- Captures show a simulated phone, and every caption says so. The page offers no download until the physical-phone test passes.
+- Captures show a simulated phone, and every caption says so. The page offers no download until a cable has been pulled from a physical phone mid-swap and nothing was lost.
