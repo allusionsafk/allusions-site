@@ -15,6 +15,7 @@ colors:
   ground-demimedia: "#080b0d"
   ground-valclips: "#141719"
   ground-quire: "#2a2116"
+  ground-castling: "#174839"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, Segoe UI Variable Display, Segoe UI, system-ui, sans-serif"

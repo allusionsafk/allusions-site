@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ALLUSIONS is independent software by Jidan: AFK AI for local AI on Windows, DemiMedia for film playback, ValClips for gameplay stories, and Quire for printing and binding books at home.">
+  <meta name="description" content="ALLUSIONS is independent software by Jidan: AFK AI for local AI on Windows, DemiMedia for film playback, ValClips for gameplay stories, Quire for printing and binding books at home, and Castling for swapping folders with a phone.">
   <link rel="canonical" href="https://allusions.pages.dev/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ALLUSIONS · Independent software">
-  <meta property="og:description" content="ALLUSIONS is independent software by Jidan: AFK AI for local AI on Windows, DemiMedia for film playback, ValClips for gameplay stories, and Quire for printing and binding books at home.">
+  <meta property="og:description" content="ALLUSIONS is independent software by Jidan: AFK AI for local AI on Windows, DemiMedia for film playback, ValClips for gameplay stories, Quire for printing and binding books at home, and Castling for swapping folders with a phone.">
   <meta property="og:url" content="https://allusions.pages.dev/">
   <meta property="og:image" content="https://allusions.pages.dev/assets/social/studio.png">
   <meta property="og:image:type" content="image/png">
@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://allusions.pages.dev/assets/social/studio.png">
   <meta name="twitter:image:alt" content="ALLUSIONS: independent software for Windows. Four real application screenshots: AFK AI, DemiMedia, ValClips and Quire.">
   <meta name="twitter:title" content="ALLUSIONS · Independent software">
-  <meta name="twitter:description" content="ALLUSIONS is independent software by Jidan: AFK AI for local AI on Windows, DemiMedia for film playback, ValClips for gameplay stories, and Quire for printing and binding books at home.">
+  <meta name="twitter:description" content="ALLUSIONS is independent software by Jidan: AFK AI for local AI on Windows, DemiMedia for film playback, ValClips for gameplay stories, Quire for printing and binding books at home, and Castling for swapping folders with a phone.">
   <meta name="theme-color" content="#f3f3f3">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>ALLUSIONS · Independent software</title>
@@ -41,7 +41,7 @@
     <section class="opening shell" aria-labelledby="studio-title">
       <h1 id="studio-title" class="wordmark">ALLUSIONS</h1>
       <div class="opening-copy">
-        <p class="lede">Four Windows products for local AI, film playback, gameplay stories and home bookbinding. Each one does difficult work and says plainly what it did.</p>
+        <p class="lede">Five Windows products for local AI, film playback, gameplay stories, home bookbinding and swapping folders with a phone. Each one does difficult work and says plainly what it did.</p>
         <p class="handle"><a href="https://github.com/allusionsafk">@allusionsafk</a></p>
       </div>
       <ul class="contents" aria-label="Products and their status">
@@ -49,6 +49,7 @@
         <li><a href="/demimedia/">DemiMedia</a> <span>In development · Film playback</span></li>
         <li><a href="#vc-title">ValClips</a> <span>Private development</span></li>
         <li><a href="/quire/">Quire</a> <span>Released · Print and bind books</span></li>
+        <li><a href="/castling/">Castling</a> <span>Preview · Swap folders with a phone</span></li>
       </ul>
     </section>
 
@@ -136,6 +137,26 @@
           <figcaption>A sample book typeset in Quire 1.2.0, captured 11 Nov 2026: Literary style, sewn sections on Letter paper. Release source <span class="machine">9369773</span>. On a phone, the report of what went into the book, from the same capture.</figcaption>
         </figure>
       </article>
+
+      <article class="product product-castling" aria-labelledby="ca-title">
+        <div class="product-text">
+          <h3 id="ca-title">Castling</h3>
+          <p class="job">Swaps large folders between a PC and an Android phone, even when neither has room for both.</p>
+          <p>It copies a piece, checks it, frees the space it came from and repeats in both directions until the folders have traded places. You see the speed now, the estimate and the time left, and an original is deleted only after its copy matches.</p>
+          <dl class="facts">
+            <div><dt>Status</dt><dd>Preview · source only, no download yet</dd></div>
+            <div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div>
+          </dl>
+          <p class="links"><a href="/castling/">Castling product page</a></p>
+        </div>
+        <figure class="plate plate-castling">
+          <picture>
+          <source media="(max-width: 39.99rem)" srcset="assets/captures/ca-swap-phone.webp" width="1120" height="1400">
+          <img src="assets/captures/ca-swap-1600.webp" srcset="assets/captures/ca-swap-800.webp 800w, assets/captures/ca-swap-1600.webp 1600w" sizes="(min-width: 64rem) 58vw, 100vw" width="1600" height="1000" alt="Castling in the middle of a swap: the PC on the pale left half and the phone on the green right half, each folder showing how much has crossed, and below them the speed now, the average, a graph of speed and the time left." loading="lazy" decoding="async">
+          </picture>
+          <figcaption>The real app swapping pretend folders with a simulated phone, 14 Dec 2026, so the speeds are not a measurement of a real one. Build <span class="machine">329ff8c</span>. On a phone, the PC side of the same frame.</figcaption>
+        </figure>
+      </article>
     </div>
 
     <section class="standard" id="standard" aria-labelledby="standard-title">
@@ -153,7 +174,7 @@
 
   <footer class="footer shell">
     <p class="footer-mark">ALLUSIONS</p>
-    <p>Independent software by Jidan. Status as of 16 November 2026. No analytics, no trackers.</p>
+    <p>Independent software by Jidan. Status as of 14 December 2026. No analytics, no trackers.</p>
     <nav aria-label="Footer navigation">
       <a href="https://github.com/allusionsafk">@allusionsafk on GitHub</a>
       <a href="#main">Back to top</a>

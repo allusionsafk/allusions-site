@@ -43,7 +43,7 @@ if (Test-Path -LiteralPath $indexPath) {
     Assert-True ($html -match '<title>ALLUSIONS · Independent software</title>') 'Document title is incorrect'
     Assert-True ($html -match '<link\s+rel="canonical"\s+href="https://allusions\.pages\.dev/">') 'Production canonical URL is missing or incorrect'
     Assert-True ($html -match '<meta\s+property="og:title"\s+content="ALLUSIONS · Independent software">') 'Open Graph title is missing or incorrect'
-    Assert-True ($html -match '<meta\s+property="og:description"\s+content="ALLUSIONS is independent software by Jidan: AFK AI for local AI on Windows, DemiMedia for film playback, ValClips for gameplay stories, and Quire for printing and binding books at home\.">') 'Open Graph description is missing or incorrect'
+    Assert-True ($html -match '<meta\s+property="og:description"\s+content="ALLUSIONS is independent software by Jidan: AFK AI for local AI on Windows, DemiMedia for film playback, ValClips for gameplay stories, Quire for printing and binding books at home, and Castling for swapping folders with a phone\.">') 'Open Graph description is missing or incorrect'
     Assert-True ($html -match '<meta\s+property="og:url"\s+content="https://allusions\.pages\.dev/">') 'Open Graph URL is missing or incorrect'
     Assert-True ($html -match '<meta\s+name="twitter:card"\s+content="summary_large_image">') 'Twitter card metadata is missing or incorrect'
     Assert-True ($html -match 'class="skip-link"\s+href="#main"') 'Skip link must target main content'
@@ -55,13 +55,14 @@ if (Test-Path -LiteralPath $indexPath) {
     Assert-True ($html -match '>GitHub<') 'GitHub navigation label is missing'
     Assert-True ($html -match 'Independent software by Jidan' -and $html -match '@allusionsafk') 'Imprint and handle are missing'
     Assert-True ($html -match '<h1[^>]*>ALLUSIONS</h1>') 'The wordmark must be the page heading'
-    Assert-True ($html -match 'AFK AI' -and $html -match 'DemiMedia' -and $html -match 'ValClips' -and $html -match 'Quire') 'Project register is incomplete'
+    Assert-True ($html -match 'AFK AI' -and $html -match 'DemiMedia' -and $html -match 'ValClips' -and $html -match 'Quire' -and $html -match 'Castling') 'Project register is incomplete'
     Assert-True ($html -match 'Beta · <span class="machine">0\.2\.0-rc1</span> prerelease' -and $html -match 'In development · no release yet' -and $html -match 'Private development · no public download' -and $html -match 'Released · <span class="machine">\d+\.\d+\.\d+</span>') 'Product statuses are incorrect'
     $contents = [regex]::Match($html, '(?s)<ul class="contents"[^>]*>(.*?)</ul>').Groups[1].Value
     foreach ($entry in @(
         @{ Name = 'AFK AI'; Route = '/ai/'; Summary = 'Beta · Local AI chat' },
         @{ Name = 'DemiMedia'; Route = '/demimedia/'; Summary = 'In development · Film playback' },
-        @{ Name = 'Quire'; Route = '/quire/'; Summary = 'Released · Print and bind books' }
+        @{ Name = 'Quire'; Route = '/quire/'; Summary = 'Released · Print and bind books' },
+        @{ Name = 'Castling'; Route = '/castling/'; Summary = 'Preview · Swap folders with a phone' }
     )) {
         $link = '<a href="{0}">{1}</a> <span>{2}</span>' -f $entry.Route, $entry.Name, $entry.Summary
         Assert-True ($contents.Contains($link)) "$($entry.Name) must link directly to its product page and show its job and status in the opening list"
@@ -102,7 +103,7 @@ if (Test-Path -LiteralPath $indexPath) {
     $provenancePath = Join-Path $siteRoot 'assets/captures/PROVENANCE.md'
     $provenance = if (Test-Path -LiteralPath $provenancePath) { Get-Content -LiteralPath $provenancePath -Raw } else { '' }
     $figures = [regex]::Matches($html, '(?s)<figure[^>]*>.*?</figure>')
-    Assert-True ($figures.Count -eq 4) 'Each product must show exactly one real capture'
+    Assert-True ($figures.Count -eq 5) 'Each product must show exactly one real capture'
     foreach ($figure in $figures) {
         $img = [regex]::Match($figure.Value, '<img[^>]+>').Value
         foreach ($file in [regex]::Matches($figure.Value, 'assets/captures/[a-z-]+\.webp')) {
@@ -156,13 +157,18 @@ if (Test-Path -LiteralPath $headersPath) {
 
 # Product pages hosted in this repository: each is a real, separate page with its own stylesheet,
 # real captures listed in its own PROVENANCE.md, and the same CSP and no-script rules.
-foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'valclips'; Title = 'ValClips' }, @{ Dir = 'quire'; Title = 'Quire' })) {
+foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'valclips'; Title = 'ValClips' }, @{ Dir = 'quire'; Title = 'Quire' }, @{ Dir = 'castling'; Title = 'Castling' })) {
     $page = Join-Path $siteRoot "$($product.Dir)/index.html"
     Assert-True (Test-Path -LiteralPath $page) "$($product.Title) page is missing"
     if (-not (Test-Path -LiteralPath $page)) { continue }
     $p = Get-Content -LiteralPath $page -Raw
     if ($product.Dir -ceq 'demimedia') {
         Assert-True ($p -match 'no release yet · <a href="https://github.com/allusionsafk/adaptive-media">Follow development on GitHub</a>') 'DemiMedia opening link must describe the development destination'
+    }
+    if ($product.Dir -ceq 'castling') {
+        # Castling deletes originals, so the page may not offer a download before the physical-phone test.
+        Assert-True ($p -match 'not yet a physical one · no download yet' -and $p -notmatch '(?i)href="[^"]+\.(?:exe|zip|msi)"') 'Castling must state that it is untested on a physical phone and offer no download'
+        Assert-True ([regex]::Matches($p, '(?s)<figcaption>[^<]*simulated').Count -eq 2) 'Every Castling capture must say the phone is simulated'
     }
     $prov = Join-Path $siteRoot "$($product.Dir)/captures/PROVENANCE.md"
     $provText = if (Test-Path -LiteralPath $prov) { Get-Content -LiteralPath $prov -Raw } else { '' }
@@ -194,7 +200,8 @@ $socialCards = @(
     @{ Page = 'index.html'; Card = 'studio' },
     @{ Page = 'quire/index.html'; Card = 'quire' },
     @{ Page = 'demimedia/index.html'; Card = 'demimedia' },
-    @{ Page = 'valclips/index.html'; Card = 'valclips' }
+    @{ Page = 'valclips/index.html'; Card = 'valclips' },
+    @{ Page = 'castling/index.html'; Card = 'castling' }
 )
 foreach ($entry in $socialCards) {
     $pagePath = Join-Path $siteRoot $entry.Page
