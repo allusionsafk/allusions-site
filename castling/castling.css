@@ -300,6 +300,10 @@ h2 {
   border-top: 1px solid #3c7865;
 }
 
+.facts .machine {
+  overflow-wrap: anywhere;
+}
+
 .facts dt {
   color: var(--on-green-soft);
 }
