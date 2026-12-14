@@ -166,8 +166,8 @@ foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'va
         Assert-True ($p -match 'no release yet · <a href="https://github.com/allusionsafk/adaptive-media">Follow development on GitHub</a>') 'DemiMedia opening link must describe the development destination'
     }
     if ($product.Dir -ceq 'castling') {
-        # Castling deletes originals, so the page may not offer a download before the physical-phone test.
-        Assert-True ($p -match 'not yet a physical one · no download yet' -and $p -notmatch '(?i)href="[^"]+\.(?:exe|zip|msi)"') 'Castling must state that it is untested on a physical phone and offer no download'
+        # Castling deletes originals, so the page may not offer a download before the pulled-cable test on a physical phone.
+        Assert-True ($p -match 'tested on a Galaxy S26 Ultra · no download yet' -and $p -notmatch '(?i)href="[^"]+\.(?:exe|zip|msi)"') 'Castling must name the phone it was tested on and offer no download'
         Assert-True ([regex]::Matches($p, '(?s)<figcaption>[^<]*simulated').Count -eq 2) 'Every Castling capture must say the phone is simulated'
     }
     $prov = Join-Path $siteRoot "$($product.Dir)/captures/PROVENANCE.md"
