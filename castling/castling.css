@@ -1,0 +1,390 @@
+/*
+ * Castling product page: the page is the app's own board.
+ * Pale half for the PC, green half for the phone, and the two never change sides while you
+ * scroll. Each capture is as wide as the wrap and centred, so the app's own middle line meets
+ * the page's and the window has no edge. Amber means "in motion" in the app; here it marks
+ * the one action. Palette and typeface (Archivo, OFL 1.1) are the app's.
+ */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/assets/fonts/archivo-latin-var.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --mist: #eef2ee;
+  --green: #174839;
+  --ink: #0e1c17;
+  --amber: #f5b83d;
+  --on-mist: #0e1c17;
+  --on-mist-soft: #43554d;
+  --on-green: #f2f7f3;
+  --on-green-soft: #b5d0c3;
+  --on-ink-soft: #a3b8ae;
+
+  --text: "Archivo", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --machine: "Cascadia Mono", Consolas, monospace;
+  --wrap: 76rem;
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --section: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--on-mist);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.whole {
+  white-space: nowrap;
+}
+
+.machine {
+  font-family: var(--machine);
+  font-size: 0.9em;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.5rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--amber);
+  color: var(--ink);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* The board --------------------------------------------------------- */
+
+.halves > .half {
+  padding-inline: var(--gutter);
+}
+
+.phone {
+  background: var(--green);
+  color: var(--on-green);
+}
+
+h1,
+h2 {
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6.2vw, 5rem);
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.04;
+}
+
+.half > p {
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+.top .name {
+  padding-block: 1rem;
+  font-weight: 680;
+  font-size: 1.25rem;
+}
+
+.top .name a {
+  text-decoration: none;
+}
+
+.top .name span {
+  font-weight: 430;
+  font-size: 1rem;
+  color: var(--on-mist-soft);
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  align-items: center;
+}
+
+.top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.top nav a:hover {
+  text-decoration: underline;
+}
+
+.halves:not(.top) > .half {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.lede {
+  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+  line-height: 1.38;
+}
+
+.state {
+  color: var(--on-green-soft);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.6rem 1.25rem;
+  border-radius: 10px;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 640;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #ffc95c;
+}
+
+/* The window has no frame: its two halves are the page's two halves. */
+.window picture {
+  display: block;
+  position: relative;
+  isolation: isolate;
+}
+
+.window img {
+  width: min(100%, var(--wrap));
+  margin-inline: auto;
+}
+
+.window figcaption {
+  padding: 0.25rem var(--gutter) 1.75rem;
+  background: var(--ink);
+  color: var(--on-ink-soft);
+  font-size: 0.9rem;
+}
+
+/* Steps -------------------------------------------------------------- */
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+}
+
+.halves:not(.top) > .steps {
+  gap: 0;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-block: 1.1rem;
+  padding-left: 2.75rem;
+  border-top: 1px solid #3c7865;
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1.15rem;
+  font-size: 1.6rem;
+  font-stretch: 82%;
+  font-weight: 620;
+  line-height: 1.05;
+  color: var(--amber);
+}
+
+/* Safety ------------------------------------------------------------- */
+
+.safe {
+  background: var(--ink);
+  color: var(--on-green);
+}
+
+.safe ul {
+  padding: 0;
+  list-style: none;
+  max-width: 36rem;
+}
+
+.safe li {
+  padding-block: 0.85rem;
+  border-top: 1px solid #354c43;
+  text-wrap: pretty;
+}
+
+/* Facts -------------------------------------------------------------- */
+
+.halves:not(.top) > .facts {
+  gap: 0;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid #3c7865;
+}
+
+.facts dt {
+  color: var(--on-green-soft);
+}
+
+.foot {
+  font-size: 0.9375rem;
+}
+
+.foot .halves:not(.top) > .half {
+  display: block;
+  padding-block: 1.5rem;
+  border-top: 0;
+}
+
+.foot .pc {
+  color: var(--on-mist-soft);
+}
+
+.foot .phone {
+  color: var(--on-green-soft);
+}
+
+@media (min-width: 48rem) {
+  /* One colour change at exactly half way, at every width. */
+  .board {
+    background: linear-gradient(to right, var(--mist) 50%, var(--green) 50%);
+  }
+
+  /* The app's own margin, 32 of 1120, so the page's text lines up with the window's. */
+  :root {
+    --gutter: min(calc(var(--wrap) * 32 / 1120), calc(100vw * 32 / 1120));
+  }
+
+  .halves {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, var(--wrap));
+    margin-inline: auto;
+  }
+
+  .phone {
+    background: none;
+  }
+
+  .halves:not(.top) > .half {
+    padding-block: var(--section);
+  }
+
+  .opening .halves > .half,
+  .speed .halves > .half {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .answer {
+    padding-top: clamp(3rem, 5.6vw, 5rem);
+  }
+
+  /* The app's dark strip carries on to both edges of the page. Heights are the strip's
+     share of each capture: 128 and 288 of 700. */
+  .window picture::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 18.2857%;
+    background: var(--ink);
+  }
+
+  .window-swap picture::before {
+    height: 41.1429%;
+  }
+
+  .window figcaption {
+    padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid;
+  }
+}

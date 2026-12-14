@@ -1,6 +1,6 @@
 # Share-card provenance
 
-These 1200 × 630 PNGs are the link previews (Open Graph and X cards) for the studio and product pages. Each one is a composition: the page's own words, the site's own fonts (Bricolage Grotesque, IBM Plex Mono, and Palatino Linotype for Quire), and one or more **real application captures** that already appear on this site and are listed in `assets/captures/PROVENANCE.md`. Nothing inside a captured window was drawn, retouched or simulated. The cards were rendered on 29 November 2026 from an HTML template in headless Chrome, with no generative imagery.
+These 1200 × 630 PNGs are the link previews (Open Graph and X cards) for the studio and product pages. Each one is a composition: the page's own words, the site's own fonts (Bricolage Grotesque, IBM Plex Mono, and Palatino Linotype for Quire), and one or more **real application captures** that already appear on this site and are listed in `assets/captures/PROVENANCE.md`. Nothing inside a captured window was drawn, retouched or simulated. The first four cards were rendered on 29 November 2026 and `castling.png`, set in Archivo, on 14 December 2026, from an HTML template in headless Chrome, with no generative imagery.
 
 Every card that shows a development build says so on the card itself, as the page does.
 
@@ -10,5 +10,6 @@ Every card that shows a development build says so on the card itself, as the pag
 | `quire.png` | `/quire/` | `qr-book-*.webp` (Quire 1.2.0, release source `9369773`) | Released 1.2.2 · Windows 10, 11 · free | `a248fc5c8a3d61fe17ad736db93c47b8c5fca127d604479d2612e4889ede78e0` |
 | `demimedia.png` | `/demimedia/` | `dm-player-details-*.webp` (development build `90e0a87`, generated test clip) | In development · no release yet | `766363ec967b1028f9f52e139061b5eb141fa8375cb73c4642073093d66cb2c5` |
 | `valclips.png` | `/valclips/` | `vc-session-*.webp` (development build `83568e4`, names blurred) | Private development · no download yet | `a446d6093f5a3243ea5bb068e280c59851edb8a13efa330f86b97d39e918255c` |
+| `castling.png` | `/castling/` | `ca-plan-*.webp` (preview build `329ff8c`, pretend folders, simulated phone; notes in `castling/captures/PROVENANCE.md`) | Preview · source on GitHub | `55b1ddb719467ed1257a45c57680cbc03d69618491e512c6f8153f8aa8bc3fa7` |
 
 When a page's release status changes, regenerate its card in the same change: a card must never state a status the page does not.
