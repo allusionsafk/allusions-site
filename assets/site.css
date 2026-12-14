@@ -46,6 +46,7 @@
   --ground-demimedia: #080b0d;
   --ground-valclips: #141719;
   --ground-quire: #2a2116;
+  --ground-castling: #174839;
 
   --display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
@@ -395,6 +396,7 @@ figure {
 .plate-demimedia { --plate-ground: var(--ground-demimedia); }
 .plate-valclips { --plate-ground: var(--ground-valclips); }
 .plate-quire { --plate-ground: var(--ground-quire); }
+.plate-castling { --plate-ground: var(--ground-castling); }
 
 @media (min-width: 64rem) {
   .product {
@@ -430,6 +432,10 @@ figure {
   /* Quire: words first, the bench with the book on it beside them. */
   .product-quire .product-text { grid-column: 1 / span 4; }
   .product-quire .plate { grid-column: 5 / -1; }
+
+  /* Castling: the window leads again, so the last two trade places. */
+  .product-castling .plate { grid-column: 1 / span 8; grid-row: 1; }
+  .product-castling .product-text { grid-column: 9 / -1; grid-row: 1; }
 }
 
 /* Short desktop screens: pull the list up so the first product is in view. */
