@@ -61,12 +61,17 @@ if (Test-Path -LiteralPath $indexPath) {
     foreach ($entry in @(
         @{ Name = 'AFK AI'; Route = '/ai/'; Summary = 'Beta · Local AI chat' },
         @{ Name = 'DemiMedia'; Route = '/demimedia/'; Summary = 'In development · Film playback' },
+        @{ Name = 'ValClips'; Route = '/valclips/'; Summary = 'Private development · Gameplay stories' },
         @{ Name = 'Quire'; Route = '/quire/'; Summary = 'Released · Print and bind books' },
         @{ Name = 'Castling'; Route = '/castling/'; Summary = 'Preview · Swap folders with a phone' }
     )) {
         $link = '<a href="{0}">{1}</a> <span>{2}</span>' -f $entry.Route, $entry.Name, $entry.Summary
         Assert-True ($contents.Contains($link)) "$($entry.Name) must link directly to its product page and show its job and status in the opening list"
     }
+    # The catalogue retains direct actions and native disclosure without JavaScript.
+    Assert-True ([regex]::Matches($html, '<article class="product product-').Count -eq 5) 'Homepage must present five products'
+    Assert-True ([regex]::Matches($html, '<details class="product-details">').Count -eq 5) 'Each product must retain the optional description and compatibility'
+    Assert-True ([regex]::Matches($html, '<p class="links"><a href="/(?:ai|demimedia|valclips|quire|castling)/"').Count -eq 5) 'Each product must offer a direct product action'
     # The Quire page is where a release is recorded; the studio register must repeat its version,
     # not a literal frozen here (1.2.1 and 1.2.2 shipped while this test still pinned 1.2.0).
     $quirePagePath = Join-Path $siteRoot 'quire/index.html'

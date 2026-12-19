@@ -25,139 +25,140 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="studio-home">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="masthead shell">
-    <p class="imprint">Independent software by Jidan</p>
-    <nav aria-label="Primary navigation">
-      <a href="#products">Products</a>
-      <a href="#standard">Standard</a>
-      <a href="https://github.com/allusionsafk">GitHub</a>
-    </nav>
+  <header class="studio-header">
+    <div class="masthead shell">
+      <div class="studio-brand">
+        <h1 class="wordmark">ALLUSIONS</h1>
+        <p class="imprint">Independent software by Jidan</p>
+      </div>
+      <nav aria-label="Primary navigation">
+        <a href="#products">Products</a>
+        <a href="#standard">Standard</a>
+        <a href="https://github.com/allusionsafk">GitHub</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
     <section class="opening shell" aria-labelledby="studio-title">
-      <h1 id="studio-title" class="wordmark">ALLUSIONS</h1>
       <div class="opening-copy">
-        <p class="lede">Five Windows products for local AI, film playback, gameplay stories, home bookbinding and swapping folders with a phone. Each one does difficult work and says plainly what it did.</p>
-        <p class="handle"><a href="https://github.com/allusionsafk">@allusionsafk</a></p>
+        <h2 id="studio-title" class="studio-headline">Software for your everyday workflow.</h2>
+        <p class="lede">Five Windows tools for local AI, film playback, gameplay stories, home bookbinding and swapping folders with a phone.</p>
       </div>
-      <ul class="contents" aria-label="Products and their status">
-        <li><a href="/ai/">AFK AI</a> <span>Beta · Local AI chat</span></li>
-        <li><a href="/demimedia/">DemiMedia</a> <span>In development · Film playback</span></li>
-        <li><a href="#vc-title">ValClips</a> <span>Private development</span></li>
-        <li><a href="/quire/">Quire</a> <span>Released · Print and bind books</span></li>
+      <ul class="contents" aria-label="Explore products">
         <li><a href="/castling/">Castling</a> <span>Preview · Swap folders with a phone</span></li>
+        <li><a href="/quire/">Quire</a> <span>Released · Print and bind books</span></li>
+        <li><a href="/ai/">AFK AI</a> <span>Beta · Local AI chat</span></li>
+        <li><a href="/valclips/">ValClips</a> <span>Private development · Gameplay stories</span></li>
+        <li><a href="/demimedia/">DemiMedia</a> <span>In development · Film playback</span></li>
       </ul>
     </section>
 
-    <div class="products" id="products">
-      <h2 class="visually-hidden">Products</h2>
+    <section class="products shell" id="products" aria-labelledby="products-title">
+      <h2 id="products-title" class="section-heading">Products</h2>
+      <article class="product product-castling product-featured" aria-labelledby="ca-title">
+        <div class="product-text">
+          <h3 id="ca-title">Castling</h3>
+          <p class="job">Swap folders between your PC and Android phone, even when storage is full.</p>
+          <p class="product-state">Preview 0.1.0 · free download · tested on one phone, a Galaxy S26 Ultra</p>
+          <p class="links"><a href="/castling/">Castling details &amp; download</a></p>
+        </div>
+        <figure class="plate plate-castling">
+          <picture>
+          <img src="assets/captures/ca-swap-1600.webp" srcset="assets/captures/ca-swap-800.webp 800w, assets/captures/ca-swap-1600.webp 1600w" sizes="(min-width: 54rem) 46vw, 92vw" width="1600" height="1000" alt="Castling in the middle of a swap: the PC on the pale left half and the phone on the green right half, each folder showing how much has crossed, and below them the speed now, the average, a graph of speed and the time left." fetchpriority="high" decoding="async">
+          </picture>
+          <figcaption>The real app with pretend folders and a simulated phone, 14 Dec 2026, build <span class="machine">f5447f2</span>. On a real Galaxy S26 Ultra, a 1.99 GB file came back to the PC at an average of 222 MB/s.</figcaption>
+        </figure>
+        <details class="product-details">
+          <summary>About Castling</summary>
+          <p>It copies a piece, checks it, frees the space it came from and repeats in both directions until the folders have traded places. You see the speed now, the estimate and the time left, and an original is deleted only after its copy matches.</p>
+          <dl class="facts"><div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div></dl>
+        </details>
+      </article>
+
+      <article class="product product-quire product-featured" aria-labelledby="qr-title">
+        <div class="product-text">
+          <h3 id="qr-title">Quire</h3>
+          <p class="job">Turn PDFs and EPUBs into books you can print and bind.</p>
+          <p class="product-state">Released · <span class="machine">1.2.2</span> · Windows 10 and 11</p>
+          <p class="links"><a href="/quire/">Quire details &amp; download</a></p>
+        </div>
+        <figure class="plate plate-quire">
+          <picture>
+          <img src="assets/captures/qr-book-1600.webp" srcset="assets/captures/qr-book-800.webp 800w, assets/captures/qr-book-1600.webp 1600w" sizes="(min-width: 54rem) 46vw, 92vw" width="1600" height="1042" alt="Quire's Book screen with a sample book called Harrow Point: book and design settings on the left with the Literary hardcover style, and the first sheet of the print preview on the right, a text page beside the half title." loading="lazy" decoding="async">
+          </picture>
+          <figcaption>A sample book typeset in Quire 1.2.0, captured 11 Nov 2026: Literary style, sewn sections on Letter paper. Release source <span class="machine">9369773</span>.</figcaption>
+        </figure>
+        <details class="product-details">
+          <summary>About Quire</summary>
+          <p>Choose a binding and Quire puts every page on the right sheet. Give it an EPUB and it typesets a proper book: page numbers, running heads, title pages and a contents with real page numbers. Then it says what it added, what it left out and why, and prints a guide for each step.</p>
+          <dl class="facts"><div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div></dl>
+        </details>
+      </article>
 
       <article class="product product-afk" aria-labelledby="afk-title">
         <div class="product-text">
           <h3 id="afk-title">AFK AI</h3>
-          <p class="job">Local AI for Windows, without the plumbing becoming the product.</p>
-          <p>AFK AI checks the PC, sets up the runtime and a model, and starts chat on this machine. When something is missing it names the one next step, and it refuses to touch containers it cannot prove it owns.</p>
-          <dl class="facts">
-            <div><dt>Status</dt><dd>Beta · <span class="machine">0.2.0-rc1</span> prerelease</dd></div>
-            <div><dt>Runs on</dt><dd>Windows 11 x64</dd></div>
-          </dl>
-          <p class="links"><a href="/ai/">AFK AI product site and download</a></p>
+          <p class="job">Run local AI chat on your Windows PC.</p>
+          <p class="product-state">Beta · <span class="machine">0.2.0-rc1</span> prerelease</p>
+          <p class="links"><a href="/ai/">AFK AI details &amp; download</a></p>
         </div>
         <figure class="plate plate-afk">
           <picture>
-          <source media="(max-width: 39.99rem)" srcset="assets/captures/afk-setup-phone.webp" width="760" height="678">
-          <img src="assets/captures/afk-setup-1600.webp" srcset="assets/captures/afk-setup-800.webp 800w, assets/captures/afk-setup-1600.webp 1600w" sizes="(min-width: 64rem) 58vw, 100vw" width="1600" height="792" alt="AFK AI Setup window: a checklist where Windows, virtualization and WSL are ready, Docker is not running and hardware is checked at setup, with Start Docker Desktop as the next step." loading="lazy" decoding="async">
+          <img src="assets/captures/afk-setup-1600.webp" srcset="assets/captures/afk-setup-800.webp 800w, assets/captures/afk-setup-1600.webp 1600w" sizes="(min-width: 70rem) 30vw, (min-width: 54rem) 46vw, 92vw" width="1600" height="792" alt="AFK AI Setup window: a checklist where Windows, virtualization and WSL are ready, Docker is not running and hardware is checked at setup, with Start Docker Desktop as the next step." loading="lazy" decoding="async">
           </picture>
           <figcaption>Setup checking a real PC, 24 Sep 2026. This is the next build (<span class="machine">37cbaed</span>), which still reports version 0.2.0-rc1; the 0.2.0-rc1 you can download today runs the same setup checks in its earlier dark interface.</figcaption>
         </figure>
-      </article>
-
-      <article class="product product-demimedia" aria-labelledby="dm-title">
-        <div class="product-text">
-          <h3 id="dm-title">DemiMedia</h3>
-          <p class="job">A Windows film player that lets the picture lead and keeps the detail one step away.</p>
-          <p>You choose the result you want, such as faithful picture or smoother motion. DemiMedia shows what you requested, what it planned and what the player actually reported, and shows when playback had to change path.</p>
-          <div class="product-meta">
-            <dl class="facts">
-              <div><dt>Status</dt><dd>In development · no release yet</dd></div>
-              <div><dt>Runs on</dt><dd>Windows 11 x64</dd></div>
-            </dl>
-            <p class="links"><a href="/demimedia/">DemiMedia product page</a></p>
-          </div>
-        </div>
-        <figure class="plate plate-demimedia">
-          <picture>
-          <source media="(max-width: 39.99rem)" srcset="assets/captures/dm-player-details-phone.webp" width="604" height="1060">
-          <img src="assets/captures/dm-player-details-1600.webp" srcset="assets/captures/dm-player-details-800.webp 800w, assets/captures/dm-player-details-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="DemiMedia playing a generated colour-bar test clip with its Playback details panel open, listing the source, what was requested, what was planned and what the player observed, ending with Health: Healthy." loading="lazy" decoding="async">
-          </picture>
-          <figcaption>A generated test clip playing, 23 Sep 2026, with Playback details open: requested, planned and observed kept apart. Build <span class="machine">90e0a87</span>, now on main; not yet released. On a phone, the details panel from the same frame.</figcaption>
-        </figure>
+        <details class="product-details">
+          <summary>About AFK AI</summary>
+          <p>AFK AI checks the PC, sets up the runtime and a model, and starts chat on this machine. When something is missing it names the one next step, and it refuses to touch containers it cannot prove it owns.</p>
+          <dl class="facts"><div><dt>Runs on</dt><dd>Windows 11 x64</dd></div></dl>
+        </details>
       </article>
 
       <article class="product product-valclips" aria-labelledby="vc-title">
         <div class="product-text">
           <h3 id="vc-title">ValClips</h3>
-          <p class="job">Turns long gameplay sessions into ranked, evidence-grounded stories worth making.</p>
-          <p>It reads a whole sitting, ranks the moments that make a story, previews the edit and lets you choose how it should feel. Nothing is published until you have reviewed it, and every claim in a clip has to be backed by what was on screen.</p>
-          <dl class="facts">
-            <div><dt>Status</dt><dd>Private development · no public download</dd></div>
-            <div><dt>Works with</dt><dd>Recordings from your existing capture tool</dd></div>
-          </dl>
-          <p class="links"><a href="/valclips/">ValClips product page</a></p>
+          <p class="job">Find the story in your gameplay recordings.</p>
+          <p class="product-state">Private development · no public download</p>
+          <p class="links"><a href="/valclips/">Explore ValClips</a></p>
         </div>
         <figure class="plate plate-valclips">
           <picture>
-          <source media="(max-width: 39.99rem)" srcset="assets/captures/vc-session-phone.webp" width="645" height="1398">
-          <img src="assets/captures/vc-session-1600.webp" srcset="assets/captures/vc-session-800.webp 800w, assets/captures/vc-session-1600.webp 1600w" sizes="(min-width: 64rem) 58vw, 100vw" width="1600" height="900" alt="ValClips Session Director headed Find the story in your session: a 57-minute sitting with 21 moments considered, reduced to three ranked stories worth making, each with its length and the note Rendered, needs your review." loading="lazy" decoding="async">
+          <img src="assets/captures/vc-session-1600.webp" srcset="assets/captures/vc-session-800.webp 800w, assets/captures/vc-session-1600.webp 1600w" sizes="(min-width: 70rem) 30vw, (min-width: 54rem) 46vw, 92vw" width="1600" height="900" alt="ValClips Session Director headed Find the story in your session: a 57-minute sitting with 21 moments considered, reduced to three ranked stories worth making, each with its length and the note Rendered, needs your review." loading="lazy" decoding="async">
           </picture>
           <figcaption>One real sitting, captured 24 Sep 2026: three ranked stories, each rendered and waiting for review. Development build <span class="machine">83568e4</span>; player names blurred.</figcaption>
         </figure>
+        <details class="product-details">
+          <summary>About ValClips</summary>
+          <p>It reads a whole sitting, ranks the moments that make a story, previews the edit and lets you choose how it should feel. Nothing is published until you have reviewed it, and every claim in a clip has to be backed by what was on screen.</p>
+          <dl class="facts"><div><dt>Works with</dt><dd>Recordings from your existing capture tool</dd></div></dl>
+        </details>
       </article>
 
-      <article class="product product-quire" aria-labelledby="qr-title">
+      <article class="product product-demimedia" aria-labelledby="dm-title">
         <div class="product-text">
-          <h3 id="qr-title">Quire</h3>
-          <p class="job">Turns a PDF or EPUB into sheets you can print, fold and bind into a real book at home.</p>
-          <p>Choose a binding and Quire puts every page on the right sheet. Give it an EPUB and it typesets a proper book: page numbers, running heads, title pages and a contents with real page numbers. Then it says what it added, what it left out and why, and prints a guide for each step.</p>
-          <dl class="facts">
-            <div><dt>Status</dt><dd>Released · <span class="machine">1.2.2</span></dd></div>
-            <div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div>
-          </dl>
-          <p class="links"><a href="/quire/">Quire product page and download</a></p>
+          <h3 id="dm-title">DemiMedia</h3>
+          <p class="job">Choose how your films look and understand playback.</p>
+          <p class="product-state">In development · no release yet</p>
+          <p class="links"><a href="/demimedia/">Explore DemiMedia</a></p>
         </div>
-        <figure class="plate plate-quire">
+        <figure class="plate plate-demimedia">
           <picture>
-          <source media="(max-width: 39.99rem)" srcset="assets/captures/qr-book-phone.webp" width="748" height="1385">
-          <img src="assets/captures/qr-book-1600.webp" srcset="assets/captures/qr-book-800.webp 800w, assets/captures/qr-book-1600.webp 1600w" sizes="(min-width: 64rem) 58vw, 100vw" width="1600" height="1042" alt="Quire's Book screen with a sample book called Harrow Point: book and design settings on the left with the Literary hardcover style, and the first sheet of the print preview on the right, a text page beside the half title." loading="lazy" decoding="async">
+          <img src="assets/captures/dm-player-details-1600.webp" srcset="assets/captures/dm-player-details-800.webp 800w, assets/captures/dm-player-details-1600.webp 1600w" sizes="(min-width: 70rem) 30vw, (min-width: 54rem) 46vw, 92vw" width="1600" height="900" alt="DemiMedia playing a generated colour-bar test clip with its Playback details panel open, listing the source, what was requested, what was planned and what the player observed, ending with Health: Healthy." loading="lazy" decoding="async">
           </picture>
-          <figcaption>A sample book typeset in Quire 1.2.0, captured 11 Nov 2026: Literary style, sewn sections on Letter paper. Release source <span class="machine">9369773</span>. On a phone, the report of what went into the book, from the same capture.</figcaption>
+          <figcaption>A generated test clip playing, 23 Sep 2026, with Playback details open: requested, planned and observed kept apart. Build <span class="machine">90e0a87</span>, now on main; not yet released. </figcaption>
         </figure>
+        <details class="product-details">
+          <summary>About DemiMedia</summary>
+          <p>You choose the result you want, such as faithful picture or smoother motion. DemiMedia shows what you requested, what it planned and what the player actually reported, and shows when playback had to change path.</p>
+          <dl class="facts"><div><dt>Runs on</dt><dd>Windows 11 x64</dd></div></dl>
+        </details>
       </article>
-
-      <article class="product product-castling" aria-labelledby="ca-title">
-        <div class="product-text">
-          <h3 id="ca-title">Castling</h3>
-          <p class="job">Swaps large folders between a PC and an Android phone, even when neither has room for both.</p>
-          <p>It copies a piece, checks it, frees the space it came from and repeats in both directions until the folders have traded places. You see the speed now, the estimate and the time left, and an original is deleted only after its copy matches.</p>
-          <dl class="facts">
-            <div><dt>Status</dt><dd>Preview 0.1.0 · free download · tested on one phone, a Galaxy S26 Ultra</dd></div>
-            <div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div>
-          </dl>
-          <p class="links"><a href="/castling/">Castling product page</a></p>
-        </div>
-        <figure class="plate plate-castling">
-          <picture>
-          <source media="(max-width: 39.99rem)" srcset="assets/captures/ca-swap-phone.webp" width="1120" height="1400">
-          <img src="assets/captures/ca-swap-1600.webp" srcset="assets/captures/ca-swap-800.webp 800w, assets/captures/ca-swap-1600.webp 1600w" sizes="(min-width: 64rem) 58vw, 100vw" width="1600" height="1000" alt="Castling in the middle of a swap: the PC on the pale left half and the phone on the green right half, each folder showing how much has crossed, and below them the speed now, the average, a graph of speed and the time left." loading="lazy" decoding="async">
-          </picture>
-          <figcaption>The real app with pretend folders and a simulated phone, 14 Dec 2026, build <span class="machine">f5447f2</span>. On a real Galaxy S26 Ultra, a 1.99 GB file came back to the PC at an average of 222 MB/s.</figcaption>
-        </figure>
-      </article>
-    </div>
+    </section>
 
     <section class="standard" id="standard" aria-labelledby="standard-title">
       <div class="shell standard-grid">
