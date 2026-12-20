@@ -24,7 +24,7 @@ for (const [location, expected] of [
   ['next?step=2#install', '/ai/docs/next?step=2#install'],
   ['../download#installer', '/ai/download#installer'],
   ['?step=2', '/ai/docs/start?step=2'],
-  ['#install', '/ai/docs/start?from=studio#install'],
+  ['#install', '/ai/docs/start#install'],
   ['/download?source=docs#installer', '/ai/download?source=docs#installer'],
   [`${origin}/download`, '/ai/download'],
   ['//localai-windows-starter-site.allusionsafk.workers.dev/download', '/ai/download'],
@@ -43,18 +43,18 @@ for (const location of [
   'https://localai-windows-starter-site.allusionsafk.workers.dev@evil.example/download',
   '//example.com/download',
 ]) {
-  test(`external redirect stays unchanged: ${location}`, async () => {
+  test(`external redirect is denied: ${location}`, async () => {
     upstreamResponse(new Response(null, { status: 307, headers: { location } }));
     const response = await onRequest({ request: new Request('https://allusions.pages.dev/ai/download') });
-    assert.equal(response.status, 307);
-    assert.equal(response.headers.get('location'), location);
+    assert.equal(response.status, 502);
+    assert.equal(response.headers.get('location'), null);
   });
 }
 
 test('installer GET preserves exact bytes, integrity headers and upstream request metadata', async () => {
   const bytes = new Uint8Array([0x4d, 0x5a, 0x00, 0xff]);
   globalThis.fetch = async (url, options) => {
-    assert.equal(url, `${origin}/download?source=studio`);
+    assert.equal(url, `${origin}/download`);
     assert.equal(options.method, 'GET');
     assert.equal(options.redirect, 'manual');
     assert.equal(options.headers.get('if-none-match'), '"installer"');
@@ -110,5 +110,22 @@ test('a double-slash visitor path cannot select a different upstream origin', as
   };
   const response = await onRequest({ request: new Request('https://allusions.pages.dev/ai//example.com/download') });
   assert.equal(response.status, 404);
-  assert.equal(await response.text(), 'missing');
+  assert.equal(await response.text(), '');
+});
+
+test('only representation and cache headers cross the boundary', async () => {
+  let calls = 0;
+  globalThis.fetch = async (url, {headers}) => {
+    calls++;
+    assert.equal(url, origin + '/');
+    assert.deepEqual([...headers.keys()], ['accept']);
+    return new Response(null, {headers:{'set-cookie':'ignored=1'}});
+  };
+  for (const method of ['POST','GET']) {
+    const result = await onRequest({request:new Request('https://allusions.pages.dev/ai/?private=1',
+      {method,headers:{cookie:'fake',authorization:'fake',accept:'text/plain'}})});
+    assert.equal(result.status, method === 'GET' ? 200 : 405);
+    assert.equal(result.headers.has('set-cookie'), false);
+  }
+  assert.equal(calls, 1);
 });

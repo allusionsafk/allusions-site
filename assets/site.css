@@ -237,7 +237,7 @@ figure {
 .opening-copy { align-self: center; }
 .studio-headline {
   font: 620 clamp(2.35rem, 5.5vw, 5.1rem)/1.02 var(--display);
-  letter-spacing: -.055em;
+  letter-spacing: -.022em;
   max-width: 16ch;
   text-wrap: balance;
 }
@@ -253,7 +253,8 @@ figure {
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 45%)), 1fr));
+  overflow-wrap: anywhere;
   gap: .65rem;
   align-content: center;
 }
@@ -278,7 +279,16 @@ figure {
   line-height: 1.35;
   color: var(--muted);
 }
-.contents li:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.contents li { position: relative; }
+.contents a::after { content: ""; position: absolute; inset: 0; }
+.contents a:focus-visible { outline: none; }
+.contents a:focus-visible::after { outline: 3px solid currentColor; outline-offset: 3px; }
+.reader { max-width: 42rem; margin-block: clamp(2rem,7vw,6rem); font-size: 1.125rem; line-height: 1.6; overflow-wrap: anywhere; }
+.reader h1 { font: 650 clamp(2.3rem,6vw,4.2rem)/1.07 var(--display); }
+.reader h2, .reader p { margin-block: 1.25rem; }
+.reader img { width: 100%; height: auto; border-radius: 1rem; }
+.studio-links { display: flex; flex-wrap: wrap; gap: 0 1.3rem; align-items: center; padding: 1rem 0; grid-column: 1/-1; }
+.studio-links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
 .section-heading {
   font: 650 clamp(1.65rem, 2.8vw, 2.35rem)/1.1 var(--display);
   letter-spacing: -.035em;
@@ -405,12 +415,11 @@ figure {
   .opening { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
   .contents { gap: .7rem; }
-  .contents li:last-child { grid-column: 1 / -1; }
+
 }
 @media (min-width: 70rem) {
   .products { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .product { grid-column: span 2; }
-  .product-featured { grid-column: span 3; }
+  .product { grid-column: span 3; }
   .product-featured .plate picture { aspect-ratio: 16 / 9; }
   .product-featured h3 { font-size: clamp(2rem, 3vw, 3rem); }
 }

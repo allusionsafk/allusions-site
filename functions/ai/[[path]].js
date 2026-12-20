@@ -26,31 +26,53 @@ class PrefixAttribute {
   }
 }
 
+function failure(status = 502) {
+  const headers = new Headers({
+    'cache-control': 'no-store',
+    'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+    'x-content-type-options': 'nosniff',
+    'referrer-policy': 'no-referrer',
+  });
+  if (status === 405) headers.set('allow', 'GET, HEAD');
+  return new Response(null, { status, headers });
+}
+
 export async function onRequest({ request }) {
+  if (!['GET', 'HEAD'].includes(request.method)) return failure(405);
   const url = new URL(request.url);
   if (url.pathname === PREFIX) return Response.redirect(`${url.origin}${PREFIX}/${url.search}`, 308);
 
-  const upstreamUrl = UPSTREAM + url.pathname.slice(PREFIX.length) + url.search;
-  const upstream = await fetch(upstreamUrl, {
-    method: request.method,
-    headers: request.headers,
-    redirect: 'manual',
-  });
-
+  const upstreamUrl = UPSTREAM + url.pathname.slice(PREFIX.length);
+  const headers = new Headers();
+  for (const name of ['accept', 'if-none-match', 'if-modified-since']) {
+    if (request.headers.has(name)) headers.set(name, request.headers.get(name));
+  }
+  let upstream;
+  try {
+    upstream = await fetch(upstreamUrl, { method: request.method, headers, redirect: 'manual' });
+  } catch {
+    return failure();
+  }
+  if (upstream.status >= 400) {
+    await upstream.body?.cancel().catch(() => {});
+    return failure(upstream.status);
+  }
   const response = new Response(upstream.body, upstream);
+  response.headers.delete('set-cookie');
   const location = response.headers.get('location');
   if (location) {
     let target;
     try {
       target = new URL(location, upstreamUrl);
+      if (target.origin !== UPSTREAM || target.username || target.password) throw new Error();
     } catch {
       await response.body?.cancel().catch(() => {});
-      return new Response(null, { status: 502, headers: { 'cache-control': 'no-store' } });
+      return failure();
     }
     if (target.origin === UPSTREAM) response.headers.set('location', PREFIX + target.pathname + target.search + target.hash);
   }
 
-  if (!(response.headers.get('content-type') || '').includes('text/html')) return response;
+  if (request.method === 'HEAD' || !(response.headers.get('content-type') || '').includes('text/html')) return response;
   return new HTMLRewriter()
     .on('[href]', new PrefixAttribute('href'))
     .on('[src]', new PrefixAttribute('src'))

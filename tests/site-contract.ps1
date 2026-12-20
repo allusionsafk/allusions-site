@@ -43,7 +43,7 @@ if (Test-Path -LiteralPath $indexPath) {
     Assert-True ($html -match '<title>ALLUSIONS · Independent software</title>') 'Document title is incorrect'
     Assert-True ($html -match '<link\s+rel="canonical"\s+href="https://allusions\.pages\.dev/">') 'Production canonical URL is missing or incorrect'
     Assert-True ($html -match '<meta\s+property="og:title"\s+content="ALLUSIONS · Independent software">') 'Open Graph title is missing or incorrect'
-    Assert-True ($html -match '<meta\s+property="og:description"\s+content="ALLUSIONS is independent software by Jidan: AFK AI for local AI on Windows, DemiMedia for film playback, ValClips for gameplay stories, Quire for printing and binding books at home, and Castling for swapping folders with a phone\.">') 'Open Graph description is missing or incorrect'
+    Assert-True ($html -match '<meta\s+property="og:description"\s+content="Independent software by Jidan Khan\. Explore Quire, Castling and AFK AI for Windows, plus ValClips, DemiMedia and CurbCheck TO\.">') 'Open Graph description is missing or incorrect'
     Assert-True ($html -match '<meta\s+property="og:url"\s+content="https://allusions\.pages\.dev/">') 'Open Graph URL is missing or incorrect'
     Assert-True ($html -match '<meta\s+name="twitter:card"\s+content="summary_large_image">') 'Twitter card metadata is missing or incorrect'
     Assert-True ($html -match 'class="skip-link"\s+href="#main"') 'Skip link must target main content'
@@ -51,7 +51,7 @@ if (Test-Path -LiteralPath $indexPath) {
     Assert-True ($html -match '<main\s+id="main"') 'Main landmark must be present and targetable'
     Assert-True ($html -match '<footer') 'Footer landmark must be present'
     Assert-True ($html -match '>Products<') 'Products navigation label is missing'
-    Assert-True ($html -match '>Standard<') 'Standard navigation label is missing'
+    Assert-True ($html -match 'href="/support/">Support<') 'Support navigation is missing'
     Assert-True ($html -match '>GitHub<') 'GitHub navigation label is missing'
     Assert-True ($html -match 'Independent software by Jidan' -and $html -match '@allusionsafk') 'Imprint and handle are missing'
     Assert-True ($html -match '<h1[^>]*>ALLUSIONS</h1>') 'The wordmark must be the page heading'
@@ -63,17 +63,26 @@ if (Test-Path -LiteralPath $indexPath) {
         @{ Name = 'DemiMedia'; Route = '/demimedia/'; Summary = 'In development · Film playback' },
         @{ Name = 'ValClips'; Route = '/valclips/'; Summary = 'Private development · Gameplay stories' },
         @{ Name = 'Quire'; Route = '/quire/'; Summary = 'Released · Print and bind books' },
+        @{ Name = 'CurbCheck TO'; Route = '/curbcheck-to/'; Summary = 'Development preview · Toronto parking' },
         @{ Name = 'Castling'; Route = '/castling/'; Summary = 'Preview · Swap folders with a phone' }
     )) {
         $link = '<a href="{0}">{1}</a> <span>{2}</span>' -f $entry.Route, $entry.Name, $entry.Summary
         Assert-True ($contents.Contains($link)) "$($entry.Name) must link directly to its product page and show its job and status in the opening list"
     }
     # The catalogue retains direct actions and native disclosure without JavaScript.
-    Assert-True ([regex]::Matches($html, '<article class="product product-').Count -eq 5) 'Homepage must present five products'
-    Assert-True ([regex]::Matches($html, '<details class="product-details">').Count -eq 5) 'Each product must retain the optional description and compatibility'
-    Assert-True ([regex]::Matches($html, '<p class="links"><a href="/(?:ai|demimedia|valclips|quire|castling)/"').Count -eq 5) 'Each product must offer a direct product action'
+    Assert-True ([regex]::Matches($html, '<article class="product product-').Count -eq 6) 'Homepage must present six products'
+    Assert-True ([regex]::Matches($html, '<details class="product-details">').Count -eq 6) 'Each product must retain the optional description and compatibility'
+    Assert-True ([regex]::Matches($html, '<p class="links"><a href="/(?:ai|demimedia|valclips|quire|castling|curbcheck-to)/"').Count -eq 6) 'Each product must offer a direct product action'
     # The Quire page is where a release is recorded; the studio register must repeat its version,
     # not a literal frozen here (1.2.1 and 1.2.2 shipped while this test still pinned 1.2.0).
+    foreach ($route in @('','quire','castling','valclips','demimedia','curbcheck-to','privacy','security','licenses','support','terms','accessibility')) {
+        $page = Get-Content (Join-Path $siteRoot ("./" + $route + "/index.html")) -Raw
+        Assert-True ($page.Contains('href="https://www.linkedin.com/in/jidankhan/"')) "Founder link missing on $route"
+        Assert-True ($page -notmatch '<script|storage is full|stops if a file changes|Nothing is published until|It does not record') "Unsafe or unsupported claim on $route"
+        if ($route -eq 'curbcheck-to') {
+            Assert-True ($page -match 'OpenStreetMap' -and $page -match 'Open Government Licence' -and $page -match 'No public release' -and $page -notmatch 'github.com/allusionsafk/curbcheck|href="[^"]*download') 'Preview boundaries'
+        }
+    }
     $quirePagePath = Join-Path $siteRoot 'quire/index.html'
     if (Test-Path -LiteralPath $quirePagePath) {
         $quirePage = Get-Content -LiteralPath $quirePagePath -Raw
@@ -208,6 +217,7 @@ $socialCards = @(
     @{ Page = 'quire/index.html'; Card = 'quire' },
     @{ Page = 'demimedia/index.html'; Card = 'demimedia' },
     @{ Page = 'valclips/index.html'; Card = 'valclips' },
+    @{ Page = 'curbcheck-to/index.html'; Card = 'curbcheck-to' },
     @{ Page = 'castling/index.html'; Card = 'castling' }
 )
 foreach ($entry in $socialCards) {
@@ -235,6 +245,10 @@ foreach ($entry in $socialCards) {
     Assert-True ($row -ne '') "$label has no row in assets/social/PROVENANCE.md"
     Assert-True ($row -match $sha) "$label hash does not match its provenance row (regenerate the row)"
     $captures = [regex]::Matches($row, '`([a-z-]+)-\*\.webp`')
+    if ($entry.Card -eq 'curbcheck-to') {
+        Assert-True ($row -match 'Original street illustration' -and $p -match 'Illustrated street') 'CurbCheck must label its illustration'
+        continue
+    }
     Assert-True ($captures.Count -ge 1) "$label provenance row must name the captures it uses"
     foreach ($c in $captures) {
         Assert-True ($captureProv -match [regex]::Escape("$($c.Groups[1].Value)-*.webp")) "$label uses $($c.Groups[1].Value), which has no capture provenance"

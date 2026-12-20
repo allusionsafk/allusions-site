@@ -10,6 +10,7 @@ Every card that shows a development build says so on the card itself, as the pag
 | `quire.png` | `/quire/` | `qr-book-*.webp` (Quire 1.2.0, release source `9369773`) | Released 1.2.2 · Windows 10, 11 · free | `a248fc5c8a3d61fe17ad736db93c47b8c5fca127d604479d2612e4889ede78e0` |
 | `demimedia.png` | `/demimedia/` | `dm-player-details-*.webp` (development build `90e0a87`, generated test clip) | In development · no release yet | `766363ec967b1028f9f52e139061b5eb141fa8375cb73c4642073093d66cb2c5` |
 | `valclips.png` | `/valclips/` | `vc-session-*.webp` (development build `83568e4`, names blurred) | Private development · no download yet | `a446d6093f5a3243ea5bb068e280c59851edb8a13efa330f86b97d39e918255c` |
-| `castling.png` | `/castling/` | `ca-plan-*.webp` (preview build `f5447f2`, pretend folders, simulated phone; notes in `castling/captures/PROVENANCE.md`) | Preview · free for Windows | `27bcd1ec788f109b51204c1585a339c24e3951fabd848428329849132cc53188` |
+| `castling.png` | `/castling/` | `ca-plan-*.webp` (preview build `f5447f2`, pretend folders, simulated phone; notes in `castling/captures/PROVENANCE.md`) | Preview · free for Windows | `3b521fc8d0ac9a1ea2dc6783671e17ed7afd201e005c4a32c2540a249db513bc` |
+| `curbcheck-to.png` | `/curbcheck-to/` | Original street illustration, no map or app capture | Development preview | `55766657228931f79a24d6a38e35642f8e2c16412d97fbd212264ca9aa64af5c` |
 
 When a page's release status changes, regenerate its card in the same change: a card must never state a status the page does not.
