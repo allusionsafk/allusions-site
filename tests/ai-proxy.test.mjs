@@ -149,3 +149,30 @@ test('HEAD is still forwarded as HEAD', async () => {
   assert.equal(seen.method, 'HEAD');
   assert.equal(response.status, 200);
 });
+
+test('a download keeps its bytes, headers and query string', async () => {
+  const bytes = new Uint8Array([77, 90, 144, 0, 3, 0]);
+  let seenUrl;
+  globalThis.fetch = async (url) => {
+    seenUrl = url;
+    return new Response(bytes, { headers: {
+      'content-type': 'application/octet-stream',
+      'content-disposition': 'attachment; filename="AFKLocalAISetup.exe"',
+      'content-length': String(bytes.length),
+    } });
+  };
+  const response = await onRequest({ request: new Request('https://allusions.pages.dev/ai/download?source=docs', {
+    headers: { cookie: 'session=private' },
+  }) });
+  assert.equal(seenUrl, `${origin}/download?source=docs`);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('content-disposition'), 'attachment; filename="AFKLocalAISetup.exe"');
+  assert.deepEqual(new Uint8Array(await response.arrayBuffer()), bytes);
+});
+
+test('a page asset is served unchanged', async () => {
+  globalThis.fetch = async () => new Response('body{}', { headers: { 'content-type': 'text/css', etag: '"v1"' } });
+  const response = await onRequest({ request: new Request('https://allusions.pages.dev/ai/assets/site.css', { headers: { 'if-none-match': '"v0"' } }) });
+  assert.equal(await response.text(), 'body{}');
+  assert.equal(response.headers.get('etag'), '"v1"');
+});
