@@ -112,3 +112,67 @@ test('a double-slash visitor path cannot select a different upstream origin', as
   assert.equal(response.status, 404);
   assert.equal(await response.text(), 'missing');
 });
+
+for (const method of ['POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS']) {
+  test(`${method} is refused without contacting the AFK Worker`, async () => {
+    globalThis.fetch = async () => { throw new Error('Unexpected upstream request'); };
+    const response = await onRequest({ request: new Request('https://allusions.pages.dev/ai/download', { method, body: method === 'OPTIONS' ? undefined : 'x' }) });
+    assert.equal(response.status, 405);
+    assert.equal(response.headers.get('allow'), 'GET, HEAD');
+  });
+}
+
+test('only the allowlisted request headers reach the AFK Worker', async () => {
+  let seen;
+  globalThis.fetch = async (_url, init) => { seen = init; return new Response('ok', { headers: { 'content-type': 'text/plain' } }); };
+  await onRequest({ request: new Request('https://allusions.pages.dev/ai/download', {
+    headers: {
+      accept: 'text/html',
+      'accept-language': 'en-CA',
+      'if-none-match': '"abc"',
+      cookie: 'session=private',
+      authorization: 'Bearer private',
+      'cf-connecting-ip': '203.0.113.9',
+      'x-forwarded-for': '203.0.113.9',
+      referer: 'https://allusions.pages.dev/private-page',
+    },
+  }) });
+  assert.equal(seen.method, 'GET');
+  assert.deepEqual([...seen.headers.keys()].sort(), ['accept', 'accept-language', 'if-none-match']);
+  assert.equal(seen.headers.get('accept-language'), 'en-CA');
+});
+
+test('HEAD is still forwarded as HEAD', async () => {
+  let seen;
+  globalThis.fetch = async (_url, init) => { seen = init; return new Response(null, { headers: { 'content-type': 'text/plain' } }); };
+  const response = await onRequest({ request: new Request('https://allusions.pages.dev/ai/', { method: 'HEAD' }) });
+  assert.equal(seen.method, 'HEAD');
+  assert.equal(response.status, 200);
+});
+
+test('a download keeps its bytes, headers and query string', async () => {
+  const bytes = new Uint8Array([77, 90, 144, 0, 3, 0]);
+  let seenUrl;
+  globalThis.fetch = async (url) => {
+    seenUrl = url;
+    return new Response(bytes, { headers: {
+      'content-type': 'application/octet-stream',
+      'content-disposition': 'attachment; filename="AFKLocalAISetup.exe"',
+      'content-length': String(bytes.length),
+    } });
+  };
+  const response = await onRequest({ request: new Request('https://allusions.pages.dev/ai/download?source=docs', {
+    headers: { cookie: 'session=private' },
+  }) });
+  assert.equal(seenUrl, `${origin}/download?source=docs`);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('content-disposition'), 'attachment; filename="AFKLocalAISetup.exe"');
+  assert.deepEqual(new Uint8Array(await response.arrayBuffer()), bytes);
+});
+
+test('a page asset is served unchanged', async () => {
+  globalThis.fetch = async () => new Response('body{}', { headers: { 'content-type': 'text/css', etag: '"v1"' } });
+  const response = await onRequest({ request: new Request('https://allusions.pages.dev/ai/assets/site.css', { headers: { 'if-none-match': '"v0"' } }) });
+  assert.equal(await response.text(), 'body{}');
+  assert.equal(response.headers.get('etag'), '"v1"');
+});

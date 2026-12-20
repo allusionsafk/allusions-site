@@ -6,6 +6,21 @@
 const UPSTREAM = 'https://localai-windows-starter-site.allusionsafk.workers.dev';
 const PREFIX = '/ai';
 
+// The AFK Worker serves static pages and the installer: GET and HEAD only, and
+// it reads no request headers. Forward nothing else, so a visitor's cookies,
+// credentials and Cloudflare client headers never leave this site.
+const ALLOWED_METHODS = new Set(['GET', 'HEAD']);
+const FORWARDED_HEADERS = ['accept', 'accept-language', 'if-none-match', 'if-modified-since'];
+
+export function forwardedHeaders(incoming) {
+  const headers = new Headers();
+  for (const name of FORWARDED_HEADERS) {
+    const value = incoming.get(name);
+    if (value !== null) headers.set(name, value);
+  }
+  return headers;
+}
+
 // AFK pages use root-absolute paths ("/assets/...", "/download"); keep them under /ai.
 function prefixPath(value) {
   return value && value.startsWith('/') && !value.startsWith('//') ? PREFIX + value : value;
@@ -28,12 +43,18 @@ class PrefixAttribute {
 
 export async function onRequest({ request }) {
   const url = new URL(request.url);
+  if (!ALLOWED_METHODS.has(request.method)) {
+    return new Response('Method Not Allowed', {
+      status: 405,
+      headers: { allow: 'GET, HEAD', 'cache-control': 'no-store' },
+    });
+  }
   if (url.pathname === PREFIX) return Response.redirect(`${url.origin}${PREFIX}/${url.search}`, 308);
 
   const upstreamUrl = UPSTREAM + url.pathname.slice(PREFIX.length) + url.search;
   const upstream = await fetch(upstreamUrl, {
     method: request.method,
-    headers: request.headers,
+    headers: forwardedHeaders(request.headers),
     redirect: 'manual',
   });
 
