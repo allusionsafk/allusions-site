@@ -10,7 +10,7 @@
   src: url("/assets/fonts/bricolage-grotesque-latin-var.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 800;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -18,7 +18,7 @@
   src: url("/assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {

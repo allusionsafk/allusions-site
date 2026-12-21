@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ValClips turns long gameplay sessions into ranked, evidence-grounded stories: it finds them, previews the edit, and publishes nothing until you have reviewed it. In private development.">
+  <meta name="description" content="ValClips turns long gameplay sessions into ranked, evidence-grounded stories: it finds them, previews the edit, and supports manual or automated publishing. In private development.">
   <link rel="canonical" href="https://allusions.pages.dev/valclips/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ValClips · the story in your session">
@@ -21,6 +21,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>ValClips · the story in your session</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/valclips/valclips.css">
 </head>
 <body>
@@ -42,7 +43,7 @@
       <div class="wrap reel-grid">
         <div class="reel-copy">
           <h1 id="reel-title">You play. ValClips finds the story.</h1>
-          <p class="lede">ValClips reads a whole gameplay session, ranks the moments that make a story, previews the edit, and lets you choose how it should feel. Nothing is published until you have reviewed it, and every claim in a clip has to be backed by what was on screen.</p>
+          <p class="lede">ValClips reads a whole gameplay session, ranks the moments that make a story, previews the edit, and lets you choose how it should feel. Manual publishing includes a review step. A separate automation mode can schedule uploads under standing permission without reviewing each clip.</p>
           <p class="state">In private development · no public download yet · Windows</p>
 
           <ol class="reduction" aria-label="One real session, reduced to one edit, drawn to scale">
@@ -157,14 +158,14 @@
             <div class="step-head at-5">
               <span class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
               <h3 id="ready-title">Nothing is published before you check it.</h3>
-              <p>The story, its title, its proof and where it goes are reviewed together. A finished render is not an approval: until you have reviewed it, ValClips will not publish, and the checks run again on the exact file right before any upload.</p>
+              <p>The story, its title, its proof and where it goes are reviewed together. Manual publishing includes a review step. A separate automation mode can schedule uploads under standing permission without reviewing each clip.</p>
             </div>
             <figure class="frame">
               <picture>
                 <source media="(max-width: 47.99rem)" srcset="/valclips/captures/vc-ready-phone.webp" width="645" height="1398">
                 <img src="/valclips/captures/vc-ready-1600.webp" srcset="/valclips/captures/vc-ready-800.webp 800w, /valclips/captures/vc-ready-1600.webp 1600w" sizes="(min-width: 64rem) 52vw, 94vw" width="1600" height="702" alt="The Ready step, headed Ready for the final check: the title, treatment and length on the left with the warning Review the render before it can be ready, and a publication handoff list on the right: rendered and measured, kills verified as yours, your review not done yet, and the destination's sign-in needing renewal." loading="lazy" decoding="async">
               </picture>
-              <figcaption>The real state of this story: rendered and verified, not yet reviewed, so not publishable. The channel name and file path are blurred.</figcaption>
+              <figcaption>The real state of this story: rendered and verified, not yet reviewed, in manual mode. The channel name and file path are blurred.</figcaption>
             </figure>
           </article>
         </div>
@@ -178,7 +179,7 @@
           <div>
             <h3>It is</h3>
             <ul>
-              <li>An editor that works on the recordings your capture tool already makes. It does not record.</li>
+              <li>An editor that works on the recordings your capture tool already makes. Development builds also include recording code that can capture game and microphone audio.</li>
               <li>Local: sessions are read, ranked and rendered on your PC.</li>
               <li>Strict about proof: a kill counts only when the evidence ties it to your accounts.</li>
             </ul>
@@ -202,6 +203,7 @@
       <p>VALORANT is a trademark of Riot Games. ValClips is not affiliated with or endorsed by Riot Games.</p>
       <p>Built by <a href="/">ALLUSIONS</a> · independent software by Jidan</p>
     </div>
+    <div class="wrap"><nav class="studio-links" aria-label="Studio links"><a href="/">All products</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/licenses/">Licenses</a> <a href="/security/">Security</a> <a href="/accessibility/">Accessibility</a> <a href="/support/">Support</a> <a href="https://www.linkedin.com/in/jidankhan/">Jidan Khan on LinkedIn</a></nav></div>
   </footer>
 </body>
 </html>
