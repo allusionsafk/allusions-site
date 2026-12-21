@@ -40,10 +40,10 @@ if (Test-Path -LiteralPath $indexPath) {
     $html = Get-Content -LiteralPath $indexPath -Raw
     Assert-True ([regex]::Matches($html, '<h1(?:\s|>)', 'IgnoreCase').Count -eq 1) 'index.html must contain exactly one H1'
     Assert-True ($html -match '<html\s+lang="en"') 'Document language must be declared'
-    Assert-True ($html -match '<title>ALLUSIONS · Independent software</title>') 'Document title is incorrect'
+    Assert-True ($html -match '<title>ALLUSIONS · Booklet printing, local AI and file transfer for Windows</title>') 'Document title is incorrect'
     Assert-True ($html -match '<link\s+rel="canonical"\s+href="https://allusions\.pages\.dev/">') 'Production canonical URL is missing or incorrect'
-    Assert-True ($html -match '<meta\s+property="og:title"\s+content="ALLUSIONS · Independent software">') 'Open Graph title is missing or incorrect'
-    Assert-True ($html -match '<meta\s+property="og:description"\s+content="Independent software by Jidan Khan\. Explore Quire, Castling and AFK AI for Windows, plus ValClips, DemiMedia and CurbCheck TO\.">') 'Open Graph description is missing or incorrect'
+    Assert-True ($html -match '<meta\s+property="og:title"\s+content="ALLUSIONS · Booklet printing, local AI and file transfer for Windows">') 'Open Graph title is missing or incorrect'
+    Assert-True ($html -match '<meta\s+property="og:description"\s+content="Print PDF and EPUB booklets with Quire, run local AI on Windows with AFK AI or swap PC and Android folders with Castling\. Try the free booklet planner\.">') 'Open Graph description is missing or incorrect'
     Assert-True ($html -match '<meta\s+property="og:url"\s+content="https://allusions\.pages\.dev/">') 'Open Graph URL is missing or incorrect'
     Assert-True ($html -match '<meta\s+name="twitter:card"\s+content="summary_large_image">') 'Twitter card metadata is missing or incorrect'
     Assert-True ($html -match 'class="skip-link"\s+href="#main"') 'Skip link must target main content'
@@ -69,6 +69,9 @@ if (Test-Path -LiteralPath $indexPath) {
         $link = '<a href="{0}">{1}</a> <span>{2}</span>' -f $entry.Route, $entry.Name, $entry.Summary
         Assert-True ($contents.Contains($link)) "$($entry.Name) must link directly to its product page and show its job and status in the opening list"
     }
+    Assert-True ($html.Contains('href="https://allusions-quire.pages.dev/practice/"') -and $html.Contains('href="https://allusions-quire.pages.dev/tools/booklet-calculator/"')) 'Practice and planning actions missing'
+    $pairs = [regex]::Matches($html,'<div class="leaf"><span>([1-8])</span></div><div class="leaf"><span>([1-8])</span></div>')
+    Assert-True ((($pairs | ForEach-Object { $_.Groups[1].Value + $_.Groups[2].Value }) -join ',') -eq '81,27,63,45') 'Booklet faces must match eight-page saddle imposition'
     # The catalogue retains direct actions and native disclosure without JavaScript.
     Assert-True ([regex]::Matches($html, '<article class="product product-').Count -eq 6) 'Homepage must present six products'
     Assert-True ([regex]::Matches($html, '<details class="product-details">').Count -eq 6) 'Each product must retain the optional description and compatibility'
@@ -98,8 +101,9 @@ if (Test-Path -LiteralPath $indexPath) {
             Assert-True ($quirePage.Contains("href=`"https://allusions-quire.pages.dev$route`"")) "Quire page must link to the official Quire site route $route"
         }
         $quireOpening = [regex]::Match($quirePage, '(?s)<section class="open"[^>]*>.*?</section>').Value
+        Assert-True ($quireOpening.Contains('href="https://allusions-quire.pages.dev/tools/booklet-calculator/">Estimate paper for your print run</a>')) 'Quire opening must lead to the sheet calculator'
         Assert-True ($quireOpening -match 'href="#download">Download for Windows</a>') 'Quire opening must lead to the Windows download'
-        Assert-True ($quireOpening -match 'href="https://allusions-quire.pages.dev/practice/">Print a practice booklet</a>') 'Quire opening must lead to the practice booklet'
+        Assert-True ($quireOpening -match 'href="https://allusions-quire.pages.dev/practice/">Print an eight-page booklet on A4 or Letter</a>') 'Quire opening must lead to the practice booklet'
         Assert-True ($quirePage -notmatch 'exactly as it will print' -and $quirePage -match 'imposed PDF' -and $quirePage -match 'Actual size \(100%\)') 'Quire must distinguish the digital preview from printer verification'
     }
     Assert-True ($html -match 'href="/ai/"') 'AFK destination must be its /ai/ route'

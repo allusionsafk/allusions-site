@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Independent software by Jidan Khan. Explore Quire, Castling and AFK AI for Windows, plus ValClips, DemiMedia and CurbCheck TO.">
+  <meta name="description" content="Print PDF and EPUB booklets with Quire, run local AI on Windows with AFK AI or swap PC and Android folders with Castling. Try the free booklet planner.">
   <link rel="canonical" href="https://allusions.pages.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ALLUSIONS · Independent software">
-  <meta property="og:description" content="Independent software by Jidan Khan. Explore Quire, Castling and AFK AI for Windows, plus ValClips, DemiMedia and CurbCheck TO.">
+  <meta property="og:title" content="ALLUSIONS · Booklet printing, local AI and file transfer for Windows">
+  <meta property="og:description" content="Print PDF and EPUB booklets with Quire, run local AI on Windows with AFK AI or swap PC and Android folders with Castling. Try the free booklet planner.">
   <meta property="og:url" content="https://allusions.pages.dev/">
   <meta property="og:image" content="https://allusions.pages.dev/assets/social/studio.png">
   <meta property="og:image:type" content="image/png">
@@ -17,11 +17,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://allusions.pages.dev/assets/social/studio.png">
   <meta name="twitter:image:alt" content="ALLUSIONS: independent software for Windows. Four real application screenshots: AFK AI, DemiMedia, ValClips and Quire.">
-  <meta name="twitter:title" content="ALLUSIONS · Independent software">
-  <meta name="twitter:description" content="Independent software by Jidan Khan. Explore Quire, Castling and AFK AI for Windows, plus ValClips, DemiMedia and CurbCheck TO.">
+  <meta name="twitter:title" content="ALLUSIONS · Booklet printing, local AI and file transfer for Windows">
+  <meta name="twitter:description" content="Print PDF and EPUB booklets with Quire, run local AI on Windows with AFK AI or swap PC and Android folders with Castling. Try the free booklet planner.">
   <meta name="theme-color" content="#f3f3f3">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>ALLUSIONS · Independent software</title>
+  <title>ALLUSIONS · Booklet printing, local AI and file transfer for Windows</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -36,6 +36,7 @@
       </div>
       <nav aria-label="Primary navigation">
         <a href="#products">Products</a>
+        <a href="/ai/">AFK AI</a>
         <a href="/support/">Support</a>
         <a href="https://github.com/allusionsafk">GitHub</a>
       </nav>
@@ -45,9 +46,42 @@
   <main id="main">
     <section class="opening shell" aria-labelledby="studio-title">
       <div class="opening-copy">
-        <h2 id="studio-title" class="studio-headline">Tools for the work you do at home.</h2>
-        <p class="lede">Print a book, swap folders or run AI on Windows. Explore three more projects in development for video and Toronto parking.</p>
+        <p class="edition">Quire &nbsp; / &nbsp; Booklet printing</p>
+        <h2 id="studio-title" class="studio-headline">Make a book from two sheets of paper.</h2>
+        <p class="lede">Page 8 sits beside page 1. Print on both sides, nest the sheets and fold them together. Try it on A4 or Letter paper.</p>
+        <div class="links trial">
+          <a href="https://allusions-quire.pages.dev/practice/">Get the free practice PDF</a>
+          <a href="https://allusions-quire.pages.dev/tools/booklet-calculator/">Plan your own booklet</a>
+        </div>
+        <p class="trial-note">No installation required. <a href="/quire/">Explore Quire for Windows</a></p>
       </div>
+      <fieldset class="press">
+        <legend>Eight-page booklet · Choose a side</legend>
+        <input type="radio" name="side" id="side1" checked aria-label="Sheet 1, front, pages 8 and 1">
+        <label for="side1">1 · Front</label>
+        <div class="proof" aria-hidden="true">
+          <div class="leaf"><span>8</span></div><div class="leaf"><span>1</span></div>
+        </div>
+        <input type="radio" name="side" id="side2" aria-label="Sheet 1, back, pages 2 and 7">
+        <label for="side2">1 · Back</label>
+        <div class="proof" aria-hidden="true">
+          <div class="leaf"><span>2</span></div><div class="leaf"><span>7</span></div>
+        </div>
+        <input type="radio" name="side" id="side3" aria-label="Sheet 2, front, pages 6 and 3">
+        <label for="side3">2 · Front</label>
+        <div class="proof" aria-hidden="true">
+          <div class="leaf"><span>6</span></div><div class="leaf"><span>3</span></div>
+        </div>
+        <input type="radio" name="side" id="side4" aria-label="Sheet 2, back, pages 4 and 5">
+        <label for="side4">2 · Back</label>
+        <div class="proof" aria-hidden="true">
+          <div class="leaf"><span>4</span></div><div class="leaf"><span>5</span></div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="products shell" id="products" aria-labelledby="products-title">
+      <h2 id="products-title" class="section-heading">Software by ALLUSIONS</h2>
       <ul class="contents" aria-label="Explore products">
         <li><a href="/quire/">Quire</a> <span>Released · Print and bind books</span></li>
         <li><a href="/castling/">Castling</a> <span>Preview · Swap folders with a phone</span></li>
@@ -56,16 +90,12 @@
         <li><a href="/demimedia/">DemiMedia</a> <span>In development · Film playback</span></li>
         <li><a href="/curbcheck-to/">CurbCheck TO</a> <span>Development preview · Toronto parking</span></li>
       </ul>
-    </section>
-
-    <section class="products shell" id="products" aria-labelledby="products-title">
-      <h2 id="products-title" class="section-heading">Products</h2>
       <article class="product product-quire product-featured" aria-labelledby="qr-title">
         <div class="product-text">
           <h3 id="qr-title">Quire</h3>
           <p class="job">Turn PDFs and EPUBs into books you can print and bind.</p>
           <p class="product-state">Released · <span class="machine">1.2.2</span> · Windows 10 and 11</p>
-          <p class="links"><a href="/quire/">Quire details &amp; download</a></p>
+          <p class="links"><a href="/quire/">Quire details &amp; download</a> <a href="https://allusions-quire.pages.dev/tools/booklet-calculator/">Calculate sheets</a></p>
         </div>
         <figure class="plate plate-quire">
           <picture>
@@ -75,7 +105,7 @@
         </figure>
         <details class="product-details">
           <summary>About Quire</summary>
-          <p>Choose a binding and Quire puts every page on the right sheet. Give it an EPUB and it typesets a proper book: page numbers, running heads, title pages and a contents with real page numbers. Then it says what it added, what it left out and why, and prints a guide for each step.</p>
+          <p>Choose a binding to preview the page order before printing. For EPUBs, Quire can add running heads, page numbers and a table of contents. In 1.2.2, export to a new, empty folder away from the originals. Check the sheet count and print guide for each volume.</p>
           <dl class="facts"><div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div></dl>
         </details>
       </article>
@@ -105,17 +135,17 @@
           <h3 id="afk-title">AFK AI</h3>
           <p class="job">Run local AI chat on your Windows PC.</p>
           <p class="product-state">Beta · <span class="machine">0.2.0-rc1</span> prerelease</p>
-          <p class="links"><a href="/ai/">AFK AI details &amp; download</a></p>
+          <p class="links"><a href="/ai/">AFK AI details &amp; download</a> <a href="/ai/#before-you-install">Check PC requirements</a></p>
         </div>
         <figure class="plate plate-afk">
           <picture>
           <img src="assets/captures/afk-setup-1600.webp" srcset="assets/captures/afk-setup-800.webp 800w, assets/captures/afk-setup-1600.webp 1600w" sizes="(min-width: 54rem) 46vw, 92vw" width="1600" height="792" alt="AFK AI Setup window: a checklist where Windows, virtualization and WSL are ready, Docker is not running and hardware is checked at setup, with Start Docker Desktop as the next step." loading="lazy" decoding="async">
           </picture>
-          <figcaption>Setup checking a real PC, 24 Sep 2026. This is the next build (<span class="machine">37cbaed</span>), which still reports version 0.2.0-rc1; the 0.2.0-rc1 you can download today runs the same setup checks in its earlier dark interface.</figcaption>
+          <figcaption>Setup checking a real PC, 24 Sep 2026. This screenshot shows development build <span class="machine">37cbaed</span>. The public 0.2.0-rc1 beta uses the earlier dark interface.</figcaption>
         </figure>
         <details class="product-details">
           <summary>About AFK AI</summary>
-          <p>AFK AI checks the PC, sets up the runtime and a model, and tests token generation. Check your first visible reply separately. When something is missing it names the one next step, and it refuses to touch containers it cannot prove it owns.</p>
+          <p>AFK AI checks the PC, sets up the runtime and a model, and tests token generation. Send a test message to check that you can see a reply. If setup stops, the checklist shows what to do next.</p>
           <dl class="facts"><div><dt>Runs on</dt><dd>Windows 11 x64</dd></div></dl>
         </details>
       </article>
