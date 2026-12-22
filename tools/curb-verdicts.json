@@ -1,0 +1,332 @@
+{
+ "a": [
+  {
+   "id": "corner",
+   "a": 0,
+   "b": 9,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking within 9 m of an intersection. This City rule applies with or without a sign, on this short piece of curb only."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "permit",
+   "a": 9,
+   "b": 31,
+   "raw": "LOOKS_ALLOWED",
+   "shown": "CAUTION",
+   "why": [],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "hydrant",
+   "a": 31,
+   "b": 37,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking within 3 m of a fire hydrant. This City rule applies with or without a sign, on this short piece of curb only."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "alternate",
+   "a": 37,
+   "b": 58,
+   "raw": "LOOKS_ALLOWED",
+   "shown": "CAUTION",
+   "why": [],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "Alternate side parking: this side is legal today.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "rush",
+   "a": 58,
+   "b": 78,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking posted on this side (not in force right now). The operator's guide says a trip cannot end where any other restriction is posted, \"even if parking is permitted at the time that you release the car\"."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "nosign",
+   "a": 78,
+   "b": 90,
+   "raw": "CAUTION",
+   "shown": "CAUTION",
+   "why": [
+    "This block is in a permit area, but the \"Except by permit\" sign is not in the data. Confirm the sign covers this block."
+   ],
+   "info": [
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  }
+ ],
+ "b": [
+  {
+   "id": "corner",
+   "a": 0,
+   "b": 9,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking within 9 m of an intersection. This City rule applies with or without a sign, on this short piece of curb only."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "permit",
+   "a": 9,
+   "b": 31,
+   "raw": "LOOKS_ALLOWED",
+   "shown": "CAUTION",
+   "why": [],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "hydrant",
+   "a": 31,
+   "b": 37,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking within 3 m of a fire hydrant. This City rule applies with or without a sign, on this short piece of curb only."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "alternate",
+   "a": 37,
+   "b": 58,
+   "raw": "LOOKS_ALLOWED",
+   "shown": "CAUTION",
+   "why": [],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "Alternate side parking: this side is legal today.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "rush",
+   "a": 58,
+   "b": 78,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking posted and in force now on this side."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "nosign",
+   "a": 78,
+   "b": 90,
+   "raw": "CAUTION",
+   "shown": "CAUTION",
+   "why": [
+    "This block is in a permit area, but the \"Except by permit\" sign is not in the data. Confirm the sign covers this block."
+   ],
+   "info": [
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  }
+ ],
+ "c": [
+  {
+   "id": "corner",
+   "a": 0,
+   "b": 9,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking within 9 m of an intersection. This City rule applies with or without a sign, on this short piece of curb only."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "permit",
+   "a": 9,
+   "b": 31,
+   "raw": "LOOKS_ALLOWED",
+   "shown": "CAUTION",
+   "why": [],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "hydrant",
+   "a": 31,
+   "b": 37,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking within 3 m of a fire hydrant. This City rule applies with or without a sign, on this short piece of curb only."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "alternate",
+   "a": 37,
+   "b": 58,
+   "raw": "CAUTION",
+   "shown": "CAUTION",
+   "why": [
+    "Alternate side parking may rule out this side from 2026-07-16, within 72 hours."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "rush",
+   "a": 58,
+   "b": 78,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking posted on this side (not in force right now). The operator's guide says a trip cannot end where any other restriction is posted, \"even if parking is permitted at the time that you release the car\"."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "nosign",
+   "a": 78,
+   "b": 90,
+   "raw": "CAUTION",
+   "shown": "CAUTION",
+   "why": [
+    "This block is in a permit area, but the \"Except by permit\" sign is not in the data. Confirm the sign covers this block."
+   ],
+   "info": [
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  }
+ ],
+ "d": [
+  {
+   "id": "corner",
+   "a": 0,
+   "b": 9,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking within 9 m of an intersection. This City rule applies with or without a sign, on this short piece of curb only."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "permit",
+   "a": 9,
+   "b": 31,
+   "raw": "LOOKS_ALLOWED",
+   "shown": "CAUTION",
+   "why": [],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "hydrant",
+   "a": 31,
+   "b": 37,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking within 3 m of a fire hydrant. This City rule applies with or without a sign, on this short piece of curb only."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "alternate",
+   "a": 37,
+   "b": 58,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "Alternate side parking applies and this side is not legal today."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "rush",
+   "a": 58,
+   "b": 78,
+   "raw": "NOT_ALLOWED",
+   "shown": "NOT_ALLOWED",
+   "why": [
+    "No parking posted on this side (not in force right now). The operator's guide says a trip cannot end where any other restriction is posted, \"even if parking is permitted at the time that you release the car\"."
+   ],
+   "info": [
+    "The City's permit parking schedule (Ch. 925 Schedule A) lists this side of this block, so an \"Except by permit\" sign should be posted.",
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  },
+  {
+   "id": "nosign",
+   "a": 78,
+   "b": 90,
+   "raw": "CAUTION",
+   "shown": "CAUTION",
+   "why": [
+    "This block is in a permit area, but the \"Except by permit\" sign is not in the data. Confirm the sign covers this block."
+   ],
+   "info": [
+    "No more than two of the operator's cars per block. Posted signs always govern."
+   ]
+  }
+ ]
+}

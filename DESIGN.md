@@ -11,17 +11,14 @@ product destination without forcing a visitor through a large brand billboard.
 
 - A compact ALLUSIONS wordmark is the single H1 in the masthead; primary navigation
   is always visible. The large opening headline explains the studio's purpose.
-- The opening contains a direct product index with visible maturity and job.
-  A compact two-column index reflows at small widths; each link has a 44px target.
-- The catalogue leads with the released/preview products Quire and Castling,
-  then AFK AI, ValClips and DemiMedia. This is a reversible merchandising choice,
-  not a change to product maturity or a claim of measured conversion lift.
-- Product names, short job statements, maturity and the product destination
-  appear before the image. The existing explanatory paragraph and compatibility
-  are progressively disclosed using native details/summary, not withheld by JS.
-- Maintain document order across breakpoints. At widths below 54rem use one
-  column; from 54rem use two. At 70rem and above use six tracks: two featured
-  products span three tracks each; three subsequent products span two apiece.
+- The opening shows one working model, the folded booklet, beside the headline. The
+  product index with maturity and job follows it; each link has a 44px target.
+- Each product is a full-width bay: words in five columns, its model in seven, one rule
+  between bays. Quire and Castling lead, then AFK AI, ValClips, DemiMedia and
+  CurbCheck TO. The order is a merchandising choice and claims nothing about maturity.
+- Name, job, maturity and the product link come before the model. The longer paragraph
+  and the real screenshot sit in native details/summary.
+- Document order never changes. Below 54rem a bay is one column.
 - At narrow phone widths, the masthead uses two rows, calls to action are wide,
   and there is no sticky obstruction or horizontal content carousel. The desktop
   masthead is sticky and in-page destinations reserve offset space.
@@ -53,19 +50,21 @@ stack is used for reading and IBM Plex Mono only for literal versions and SHAs.
 
 ### Imagery and motion
 
-Use exactly one real documented capture per product on the homepage.
-Each figure carries a descriptive alt, intrinsic dimensions and the original
-build/date/redaction caption. The images use 800w/1600w srcsets, fixed aspect-ratio
-mats and object-fit contain rather than cropping away evidence. Detailed
-mobile-specific views remain on the product pages. Prioritise the first image;
-later images are lazy loaded.
+Two kinds of picture, and the caption always says which one it is.
 
-A restrained optional clip-path mask reveals the capture as it enters the
-viewport, only on hover-capable fine-pointer devices with no reduced-motion
-preference and browser support for view timelines. No content, link or control is
-hidden by animation. There are no scroll traps, autoplaying carousels, canvas
-effects, remote libraries or JavaScript. Reduced motion disables animation and
-transitions.
+**Captures** are the real app: one per product on the homepage (CurbCheck TO has none yet),
+with alt text, dimensions, build ID, date and a provenance row.
+
+**Models** explain how a product works. `tools/models.mjs` computes them (page imposition,
+the swap schedule, film cadence, the app's own curb verdicts) and writes HTML and SVG between
+the `<!-- model:NAME -->` markers; `assets/models.css` moves them. A model must be true to the
+thing it explains, must say it is a diagram, and must never imitate a screenshot. CurbCheck TO
+is never drawn in green, because the app does not say a curb is legal.
+
+Native radio buttons set one registered custom property, `--t`, and everything in the stage is
+a function of it. There is no script. The booklet folds once when the homepage opens and the
+Castling swap follows the scroll until a step is chosen. Every step has a written note. With
+reduced motion there is no movement and each step shows its finished state.
 
 ### Accessibility and trust
 

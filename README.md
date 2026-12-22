@@ -5,7 +5,8 @@ Static production candidate for the Allusions studio homepage.
 ## Architecture
 
 - semantic HTML and CSS only;
-- no client JavaScript, build step, package manager, analytics, or remote assets;
+- no client JavaScript, package manager, analytics, or remote assets;
+- product models written into the pages by `node tools/build-models.mjs` (no dependencies). Edit `tools/models.mjs`, never the markup between the `model:` markers; `--check` fails if a page is out of date;
 - a Cloudflare Pages Function at `/ai/` proxies the existing AFK AI Worker, preserving its download integrity checks and rewriting local links and redirects under `/ai/`;
 - self-hosted Bricolage Grotesque and IBM Plex Mono font files, with their upstream SIL Open Font License 1.1 notices bundled alongside them;
 - deployment headers in `_headers`, including a default-deny Content Security Policy;
@@ -28,7 +29,7 @@ On Windows PowerShell:
 With Node.js 24, verify proxy routing, redirect destinations and unchanged download responses:
 
 ```sh
-node --test tests/ai-proxy.test.mjs
+node --test tests/ai-proxy.test.mjs tests/models.test.mjs
 ```
 
 GitHub Actions runs both checks on pushes and pull requests without deployment credentials. The proxy tests exercise the handler with controlled upstream HTTP responses; Cloudflare's HTMLRewriter still requires runtime qualification before deployment.

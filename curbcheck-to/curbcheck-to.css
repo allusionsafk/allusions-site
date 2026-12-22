@@ -1,0 +1,71 @@
+/*
+ * CurbCheck TO: concrete, asphalt and the app's own ink. The page ground is the model's ground,
+ * so the street has no frame. Archivo (OFL 1.1) stands in for the lettering on a street sign.
+ */
+@font-face {
+  font-family: "Archivo";
+  src: url("/assets/fonts/archivo-latin-var.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ground: #e6e4dc; --ink: #16181b; --soft: #4d5259; --rule: #bdb9ac; --blue: #24476b; --asphalt: #2c3035;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --gutter: clamp(1rem, 3vw, 2.75rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1.0625rem/1.6 var(--text); }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 88%; text-wrap: balance; }
+h1 { font-weight: 760; font-size: clamp(2.9rem, 6.4vw, 5.6rem); line-height: .96; letter-spacing: -.025em; }
+h2 { font-weight: 720; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -.02em; max-width: 20ch; }
+h3 { font-weight: 700; font-size: 1.4rem; line-height: 1.2; margin-top: 2.5rem; }
+p { max-width: 62ch; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--blue); color: #fff; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { width: min(100% - 2 * var(--gutter), 82rem); margin-inline: auto; }
+.machine { font-family: "Cascadia Mono", Consolas, monospace; font-size: .88em; }
+.skip-link { position: absolute; left: 1rem; top: .5rem; z-index: 5; padding: .6rem 1rem; background: var(--ink); color: #fff; transform: translateY(-200%); }
+.skip-link:focus-visible { transform: none; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; padding-block: .75rem; border-bottom: 1px solid var(--ink); }
+.name { font: 720 1.25rem/1.4 var(--display); }
+.name a { text-decoration: none; } .name span { font: 400 .9375rem/1.4 var(--text); color: var(--soft); } .name span a { text-decoration: underline; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.bar nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; }
+.open { display: grid; gap: 2rem clamp(1.5rem, 3vw, 3rem); padding-block: clamp(2rem, 5vw, 4rem); }
+.open-copy { display: grid; gap: 1.1rem; align-content: start; }
+.lede { font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.45; }
+.state, .small { color: var(--soft); font-size: .9375rem; }
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: .6rem 1.25rem; border-radius: 6px; background: var(--blue); color: #fff; font-weight: 650; text-decoration: none; }
+.button:hover { background: #1a3552; }
+.open .model { border-radius: 0; }
+.night { background: var(--asphalt); color: #f3f2ee; }
+.night ::selection { background: #f3f2ee; color: var(--asphalt); }
+.rules { display: grid; gap: 2rem clamp(1.5rem, 4vw, 4rem); padding-block: clamp(3rem, 7vw, 5.5rem); }
+.rules p { margin-top: 1rem; }
+.scale { min-width: 0; } .scale svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+.scale figcaption { margin-top: .7rem; font-size: .9375rem; color: #bfc3c7; }
+.scale .side { fill: #cfcbbf; } .scale .asphalt { fill: #53585e; } .scale .out { fill: #b3412e; } .scale .zone { fill: #b3412e59; }
+.scale .bar { fill: #f3f2ee; } .scale .car .body { fill: #f3f2ee; } .scale .car .glass { fill: #7b858e; }
+.scale .hyd { fill: #b3412e; stroke: #fff; stroke-width: 2; }
+.scale .dim { fill: none; stroke: #f3f2ee; stroke-width: 1.5; } .scale .dimt { fill: #f3f2ee; font: 700 19px/1 var(--display); }
+.band { padding-block: clamp(2.75rem, 6vw, 5rem); border-bottom: 1px solid var(--rule); }
+.band:last-child { border: 0; }
+.cols { display: grid; gap: 1rem clamp(1.5rem, 4vw, 4rem); margin-top: 1.25rem; }
+.band h3 + p { margin-top: .6rem; }
+.sources { margin-top: 1.5rem; border-top: 1px solid var(--ink); }
+.sources div { display: grid; gap: .2rem 2rem; padding-block: .95rem; border-bottom: 1px solid var(--rule); }
+.sources dt { font-weight: 650; } .sources dd { max-width: 62ch; }
+.foot { padding-block: 2rem; color: var(--soft); font-size: .9375rem; display: grid; gap: .6rem; border-top: 1px solid var(--ink); }
+@media (min-width: 60rem) {
+  .open { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .rules { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .cols { grid-template-columns: 1fr 1fr; }
+  .sources div { grid-template-columns: 5fr 7fr; }
+}
+@media (forced-colors: active) { .button { border: 1px solid; } .scale { forced-color-adjust: none; } }

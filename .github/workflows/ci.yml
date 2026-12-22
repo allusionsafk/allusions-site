@@ -25,3 +25,5 @@ jobs:
         run: pwsh -NoProfile -File ./tests/site-contract.ps1
       - name: Verify AFK proxy routing and download contracts
         run: node --test tests/ai-proxy.test.mjs
+      - name: Verify product models against their geometry
+        run: node --test tests/models.test.mjs

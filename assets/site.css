@@ -219,7 +219,7 @@ figure {
   font-family: var(--display);
   font-size: clamp(1.65rem, 2.8vw, 2.3rem);
   font-weight: 700;
-  letter-spacing: -.055em;
+  letter-spacing: -.04em;
   line-height: 1.02;
 }
 .studio-home .imprint {
@@ -236,7 +236,7 @@ figure {
 }
 .opening-copy { align-self: center; }
 .studio-headline {
-  font: 620 clamp(2.35rem, 5.5vw, 5.1rem)/1.02 var(--display);
+  font: 620 clamp(2.35rem, 4.9vw, 4.5rem)/1.02 var(--display);
   letter-spacing: -.022em;
   max-width: 16ch;
   text-wrap: balance;
@@ -248,85 +248,8 @@ figure {
   line-height: 1.5;
   max-width: 51ch;
 }
-.edition, .press legend {
-  font: 500 .8125rem/1.5 var(--machine);
-  letter-spacing: .045em;
-  text-transform: uppercase;
-}
-.edition { margin-bottom: 1.2rem; }
 .opening .trial { margin-top: 1.25rem; }
 .trial-note { margin-top: .7rem; font-size: .9375rem; color: var(--muted); }
-.press {
-  position: relative;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: none;
-  align-self: center;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0,1fr));
-  gap: .35rem;
-}
-.press legend { padding: 0 0 .75rem; }
-.press input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
-.press label {
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  border-bottom: 2px solid var(--rule);
-  min-height: 46px;
-  font-weight: 600;
-  font-size: clamp(.84rem,1.12vw,1rem);
-}
-.press label:hover { background: var(--surface); }
-.press input:checked + label { border-color: currentColor; font-weight: 750; }
-.press input:focus-visible + label { outline: 3px solid currentColor; outline-offset: 1px; }
-.proof { display: none; }
-.press input:checked + label + .proof {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-column: 1/-1;
-  grid-row: 1;
-  aspect-ratio: 1.52;
-  background: #254c41;
-  border-radius: .45rem;
-  padding: 9% 12%;
-  container-type: inline-size;
-  overflow: hidden;
-}
-.leaf {
-  position: relative;
-  display: grid;
-  place-items: center;
-  transform: rotate(-5deg);
-  transform-origin: right center;
-  color: #193f36;
-  background: linear-gradient(to right,#fffdf2 85%,#e2ddcb);
-  box-shadow: 0 2px #bcb8a8, 0 4px #f9f7e8, 0 6px #bcb8a8, 0 12px 18px #102b25aa;
-  font: 500 35cqi/1 var(--display);
-}
-.leaf + .leaf {
-  transform-origin: left center;
-  background: linear-gradient(to right,#eae5d4,#fffdf2 14%);
-  border-left: 1px dashed #857e70;
-}
-.leaf::before, .leaf::after {
-  content: "";
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 9%;
-  border-top: 1px solid;
-}
-.leaf::after { top: auto; bottom: 9%; }
-@media (max-width: 35rem) {
-  .press { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
-@media (forced-colors: active) {
-  .press input:checked + label { border: 3px solid Highlight; }
-  .leaf { border: 1px solid CanvasText; }
-}
 .contents {
   list-style: none;
   padding: 0;
@@ -362,8 +285,11 @@ figure {
 .contents a:focus-visible { outline: none; }
 .contents a:focus-visible::after { outline: 3px solid currentColor; outline-offset: 3px; }
 .reader { max-width: 42rem; margin-block: clamp(2rem,7vw,6rem); font-size: 1.125rem; line-height: 1.6; overflow-wrap: anywhere; }
-.reader h1 { font: 650 clamp(2.3rem,6vw,4.2rem)/1.07 var(--display); }
-.reader h2, .reader p { margin-block: 1.25rem; }
+.reader h1 { font: 650 clamp(2.3rem,6vw,4.2rem)/1.07 var(--display); letter-spacing: -.025em; }
+.reader h2 { font: 650 1.5rem/1.2 var(--display); margin-block: 2.5rem .6rem; }
+.reader p { margin-block: 1rem; text-wrap: pretty; }
+.reader .dated { color: var(--muted); font-size: 1rem; }
+.reader code { font-family: var(--machine); font-size: .86em; overflow-wrap: anywhere; }
 .reader img { width: 100%; height: auto; border-radius: 1rem; }
 .studio-links { display: flex; flex-wrap: wrap; gap: 0 1.3rem; align-items: center; padding: 1rem 0; grid-column: 1/-1; }
 .studio-links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
@@ -380,32 +306,29 @@ figure {
   padding-bottom: clamp(2rem, 5vw, 4.5rem);
   scroll-margin-top: 8rem;
 }
+/* A bay: the words on the left, the working model on its own ground. The frame stays achromatic. */
 .product {
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1rem, 2vw, 1.55rem);
-  gap: 1rem;
-  border: 1px solid var(--rule);
-  background: var(--surface);
-  border-radius: .8rem;
+  display: grid;
+  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule-strong);
 }
 .product-text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: .55rem;
+  gap: .7rem;
   min-width: 0;
-  flex: 1;
 }
 .product h3 {
-  font: 650 clamp(1.7rem, 3vw, 2.6rem)/1.05 var(--display);
-  letter-spacing: -.04em;
+  font: 650 clamp(2rem, 4vw, 3.4rem)/1.02 var(--display);
+  letter-spacing: -.035em;
 }
 .job {
-  font-size: 1.0625rem;
-  line-height: 1.45;
-  font-weight: 550;
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  line-height: 1.4;
+  max-width: 34ch;
   text-wrap: pretty;
 }
 .product-state {
@@ -414,7 +337,7 @@ figure {
   line-height: 1.5;
   margin-bottom: .3rem;
 }
-.links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: auto; padding-top: .3rem; }
+.links { display: flex; flex-wrap: wrap; gap: .65rem; padding-top: .3rem; }
 .links a {
   display: inline-flex;
   justify-content: center;
@@ -462,9 +385,10 @@ figure {
 .plate-quire { --plate-ground: var(--ground-quire); }
 .plate-castling { --plate-ground: var(--ground-castling); }
 .product-details {
-  margin-top: auto;
+  align-self: start;
   border-top: 1px solid var(--rule);
 }
+.product-details .plate { margin-top: 1rem; padding-bottom: .5rem; }
 .product-details summary {
   cursor: pointer;
   min-height: 44px;
@@ -491,17 +415,15 @@ figure {
 }
 @media (min-width: 54rem) {
   .studio-header { position: sticky; top: 0; z-index: 5; }
-  .opening { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+  .opening { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .opening .model { align-self: center; }
+  .product { grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); }
+  .product > .model, .product > .plate { grid-area: 1 / 2 / span 2; align-self: start; }
   .contents { gap: .7rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
 
 }
 @media (min-width: 70rem) {
   .contents { grid-template-columns: repeat(6,minmax(0,1fr)); }
-  .products { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .product { grid-column: span 3; }
-  .product-featured .plate picture { aspect-ratio: 16 / 9; }
-  .product-featured h3 { font-size: clamp(2rem, 3vw, 3rem); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .links a, .contents li { transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }

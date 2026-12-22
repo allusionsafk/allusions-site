@@ -1,0 +1,6 @@
+Contact: https://github.com/allusionsafk/afk-ai/security/advisories/new
+Contact: https://allusions.pages.dev/security/
+Expires: 2027-06-30T23:59:59Z
+Preferred-Languages: en
+Canonical: https://allusions.pages.dev/.well-known/security.txt
+Policy: https://allusions.pages.dev/security/
