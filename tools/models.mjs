@@ -296,10 +296,10 @@ export function curbcheck() {
       ${hyd}${pole(17, permit)}${pole(47, alt)}${pole(68, rush)}
       ${day.map(([d, h], i) => `<g class="when w${i + 1}">${text(20, 32, h, 'hour')}${text(460, 32, d, 'day', 'end')}</g>`).join('')}
     </svg>
-    <ul class="legend" aria-hidden="true"><li class="k-no">Not allowed</li><li class="k-check">Check the signs</li></ul>`;
+    <ul class="legend" aria-hidden="true"><li class="k-no">Do not end here</li><li class="k-check">Check the signs</li></ul>`;
   return figure({
     id: 'curb', start: 1, legend: 'Pick a time in July', stage,
-    label: 'An invented block, 90 metres long, seen from across the street, with a corner, a hydrant, a permit sign, an alternate-side sign and a rush-hour sign. Each stretch of curb is marked not allowed or check the signs.',
+    label: 'An invented block, 90 metres long, seen from across the street, with a corner, a hydrant, a permit sign, an alternate-side sign and a rush-hour sign. Each stretch of curb is marked “Do not end here” or “Check the signs”.',
     steps: [
       { name: '<span>Tue 7th</span> <span>2 pm</span>', note: 'The corner and the hydrant are out, with or without a sign. So is the 4 to 6 pm stretch, even at 2 pm: a trip can’t end where another restriction is posted.' },
       { name: '<span>Tue 7th</span> <span>5 pm</span>', note: 'The rush-hour sign is now in force. The answer for that stretch was already no.' },
