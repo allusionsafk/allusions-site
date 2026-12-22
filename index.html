@@ -24,6 +24,7 @@
   <title>ALLUSIONS · Booklet printing, local AI and file transfer for Windows</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/models.css">
 </head>
 <body class="studio-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,38 +47,41 @@
   <main id="main">
     <section class="opening shell" aria-labelledby="studio-title">
       <div class="opening-copy">
-        <p class="edition">Quire &nbsp; / &nbsp; Booklet printing</p>
         <h2 id="studio-title" class="studio-headline">Make a book from two sheets of paper.</h2>
-        <p class="lede">Page 8 sits beside page 1. Print on both sides, nest the sheets and fold them together. Try it on A4 or Letter paper.</p>
+        <p class="lede">Print both sides, nest the sheets and fold them once. Eight pages come out in reading order. Follow the red thread to see how.</p>
         <div class="links trial">
           <a href="https://allusions-quire.pages.dev/practice/">Get the free practice PDF</a>
           <a href="https://allusions-quire.pages.dev/tools/booklet-calculator/">Plan your own booklet</a>
         </div>
-        <p class="trial-note">No installation required. <a href="/quire/">Explore Quire for Windows</a></p>
+        <p class="trial-note">The practice PDF comes in A4 and Letter. For a whole book, there’s <a href="/quire/">Quire for Windows</a>.</p>
       </div>
-      <fieldset class="press">
-        <legend>Eight-page booklet · Choose a side</legend>
-        <input type="radio" name="side" id="side1" checked aria-label="Sheet 1, front, pages 8 and 1">
-        <label for="side1">1 · Front</label>
-        <div class="proof" aria-hidden="true">
-          <div class="leaf"><span>8</span></div><div class="leaf"><span>1</span></div>
+      <!-- model:fold -->
+      <figure class="model model-fold">
+        <div class="stage" role="img" aria-label="Two sheets of paper, printed on both sides, nest and fold into an eight-page booklet. A red thread drawn across all eight pages joins up once the pages are in order.">
+          <div class="bench"><div class="booklet">
+            <div class="page l1 sheet1" data-leaf="1/2"><span class="recto p1">1</span><span class="verso p2">2</span></div>
+            <div class="page l2 sheet2" data-leaf="3/4"><span class="recto p3">3</span><span class="verso p4">4</span></div>
+            <div class="page l3 sheet2" data-leaf="5/6"><span class="recto p5">5</span><span class="verso p6">6</span></div>
+            <div class="page l4 sheet1" data-leaf="7/8"><span class="recto p7">7</span><span class="verso p8">8</span></div>
+          </div></div>
         </div>
-        <input type="radio" name="side" id="side2" aria-label="Sheet 1, back, pages 2 and 7">
-        <label for="side2">1 · Back</label>
-        <div class="proof" aria-hidden="true">
-          <div class="leaf"><span>2</span></div><div class="leaf"><span>7</span></div>
+        <fieldset class="steps"><legend>Fold the booklet</legend>
+          <input type="radio" name="fold" id="fold-1" class="s1"><label for="fold-1">Fronts</label>
+          <input type="radio" name="fold" id="fold-2" class="s2"><label for="fold-2">Backs</label>
+          <input type="radio" name="fold" id="fold-3" class="s3"><label for="fold-3">Nest</label>
+          <input type="radio" name="fold" id="fold-4" class="s4"><label for="fold-4">Fold</label>
+          <input type="radio" name="fold" id="fold-5" class="s5"><label for="fold-5">Read</label>
+        </fieldset>
+        <div class="notes">
+          <p class="n1">Sheet 1 prints page 8 beside page 1. Sheet 2 prints 6 beside 3. The red thread is one line across the whole book, so here it looks cut up.</p>
+          <p class="n2">Turn both sheets over. Page 2 is behind 1, and 7 is behind 8. On the second sheet, 4 and 5 already meet.</p>
+          <p class="n3">Lay sheet 2 inside sheet 1, with 4 and 5 facing up.</p>
+          <p class="n4">Fold both sheets together. Page 1 comes out on top.</p>
+          <p class="n5">Staple through the fold and open it. The pages run from 1 to 8 and the thread is whole again.</p>
         </div>
-        <input type="radio" name="side" id="side3" aria-label="Sheet 2, front, pages 6 and 3">
-        <label for="side3">2 · Front</label>
-        <div class="proof" aria-hidden="true">
-          <div class="leaf"><span>6</span></div><div class="leaf"><span>3</span></div>
-        </div>
-        <input type="radio" name="side" id="side4" aria-label="Sheet 2, back, pages 4 and 5">
-        <label for="side4">2 · Back</label>
-        <div class="proof" aria-hidden="true">
-          <div class="leaf"><span>4</span></div><div class="leaf"><span>5</span></div>
-        </div>
-      </fieldset>
+        <figcaption>A working diagram of an eight-page booklet. Quire works out the same page order for longer books and other bindings.</figcaption>
+      </figure>
+      <!-- /model:fold -->
     </section>
 
     <section class="products shell" id="products" aria-labelledby="products-title">
@@ -93,7 +97,7 @@
       <article class="product product-quire product-featured" aria-labelledby="qr-title">
         <div class="product-text">
           <h3 id="qr-title">Quire</h3>
-          <p class="job">Turn PDFs and EPUBs into books you can print and bind.</p>
+          <p class="job">Turn a PDF or EPUB into sheets you can print, fold and bind.</p>
           <p class="product-state">Released · <span class="machine">1.2.2</span> · Windows 10 and 11</p>
           <p class="links"><a href="/quire/">Quire details &amp; download</a> <a href="https://allusions-quire.pages.dev/tools/booklet-calculator/">Calculate sheets</a></p>
         </div>
@@ -104,7 +108,7 @@
           <figcaption>A sample book typeset in Quire 1.2.0, captured 11 Nov 2026: Literary style, sewn sections on Letter paper. Release source <span class="machine">9369773</span>.</figcaption>
         </figure>
         <details class="product-details">
-          <summary>About Quire</summary>
+          <summary>More about Quire</summary>
           <p>Choose a binding to preview the page order before printing. For EPUBs, Quire can add running heads, page numbers and a table of contents. In 1.2.2, export to a new, empty folder away from the originals. Check the sheet count and print guide for each volume.</p>
           <dl class="facts"><div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div></dl>
         </details>
@@ -113,94 +117,223 @@
       <article class="product product-castling product-featured" aria-labelledby="ca-title">
         <div class="product-text">
           <h3 id="ca-title">Castling</h3>
-          <p class="job">Swap folders between your PC and Android phone, without storing both complete folders on either device.</p>
+          <p class="job">Swap two big folders between your PC and your Android phone when neither has room for both.</p>
           <p class="product-state">Preview 0.1.0 · Windows · working space required · tested on one phone, a Galaxy S26 Ultra</p>
           <p class="links"><a href="/castling/">Castling details &amp; download</a></p>
         </div>
-        <figure class="plate plate-castling">
+        <!-- model:castling -->
+        <figure class="model model-castling">
+          <div class="stage" role="img" aria-label="A PC holding folder A and a phone holding folder B, eight pieces each, with one free space on each side. Pieces cross one at a time until the folders have changed places.">
+            <svg viewBox="0 0 480 340" aria-hidden="true" focusable="false">
+              <rect class="half-pc" width="240" height="340"/><rect class="half-phone" x="240" width="240" height="340"/>
+              <text x="30" y="38" class="dev on-pc">PC</text><text x="268" y="38" class="dev on-phone">Phone</text>
+              <rect class="slot on-pc" x="30" y="58" width="56" height="56" rx="5"/><rect class="slot on-pc" x="93" y="58" width="56" height="56" rx="5"/><rect class="slot on-pc" x="156" y="58" width="56" height="56" rx="5"/><rect class="slot on-pc" x="30" y="121" width="56" height="56" rx="5"/><rect class="slot on-pc" x="93" y="121" width="56" height="56" rx="5"/><rect class="slot on-pc" x="156" y="121" width="56" height="56" rx="5"/><rect class="slot on-pc" x="30" y="184" width="56" height="56" rx="5"/><rect class="slot on-pc" x="93" y="184" width="56" height="56" rx="5"/><rect class="slot on-pc" x="156" y="184" width="56" height="56" rx="5"/><rect class="slot on-phone" x="268" y="58" width="56" height="56" rx="5"/><rect class="slot on-phone" x="331" y="58" width="56" height="56" rx="5"/><rect class="slot on-phone" x="394" y="58" width="56" height="56" rx="5"/><rect class="slot on-phone" x="268" y="121" width="56" height="56" rx="5"/><rect class="slot on-phone" x="331" y="121" width="56" height="56" rx="5"/><rect class="slot on-phone" x="394" y="121" width="56" height="56" rx="5"/><rect class="slot on-phone" x="268" y="184" width="56" height="56" rx="5"/><rect class="slot on-phone" x="331" y="184" width="56" height="56" rx="5"/><rect class="slot on-phone" x="394" y="184" width="56" height="56" rx="5"/>
+              <g class="piece a orig a1"><rect x="30" y="58" width="56" height="56" rx="5"/><text x="58" y="92" text-anchor="middle">A1</text></g><g class="piece b orig b1"><rect x="268" y="58" width="56" height="56" rx="5"/><text x="296" y="92" text-anchor="middle">B1</text></g><g class="piece a orig a2"><rect x="93" y="58" width="56" height="56" rx="5"/><text x="121" y="92" text-anchor="middle">A2</text></g><g class="piece b orig b2"><rect x="331" y="58" width="56" height="56" rx="5"/><text x="359" y="92" text-anchor="middle">B2</text></g><g class="piece a orig a3"><rect x="156" y="58" width="56" height="56" rx="5"/><text x="184" y="92" text-anchor="middle">A3</text></g><g class="piece b orig b3"><rect x="394" y="58" width="56" height="56" rx="5"/><text x="422" y="92" text-anchor="middle">B3</text></g><g class="piece a orig a4"><rect x="30" y="121" width="56" height="56" rx="5"/><text x="58" y="155" text-anchor="middle">A4</text></g><g class="piece b orig b4"><rect x="268" y="121" width="56" height="56" rx="5"/><text x="296" y="155" text-anchor="middle">B4</text></g><g class="piece a orig a5"><rect x="93" y="121" width="56" height="56" rx="5"/><text x="121" y="155" text-anchor="middle">A5</text></g><g class="piece b orig b5"><rect x="331" y="121" width="56" height="56" rx="5"/><text x="359" y="155" text-anchor="middle">B5</text></g><g class="piece a orig a6"><rect x="156" y="121" width="56" height="56" rx="5"/><text x="184" y="155" text-anchor="middle">A6</text></g><g class="piece b orig b6"><rect x="394" y="121" width="56" height="56" rx="5"/><text x="422" y="155" text-anchor="middle">B6</text></g><g class="piece a orig a7"><rect x="30" y="184" width="56" height="56" rx="5"/><text x="58" y="218" text-anchor="middle">A7</text></g><g class="piece b orig b7"><rect x="268" y="184" width="56" height="56" rx="5"/><text x="296" y="218" text-anchor="middle">B7</text></g><g class="piece a orig a8"><rect x="93" y="184" width="56" height="56" rx="5"/><text x="121" y="218" text-anchor="middle">A8</text></g><g class="piece b orig b8"><rect x="331" y="184" width="56" height="56" rx="5"/><text x="359" y="218" text-anchor="middle">B8</text></g>
+              <g class="piece a copy a1"><rect x="30" y="58" width="56" height="56" rx="5"/><text x="58" y="92" text-anchor="middle">A1</text></g><g class="piece b copy b1"><rect x="268" y="58" width="56" height="56" rx="5"/><text x="296" y="92" text-anchor="middle">B1</text></g><g class="piece a copy a2"><rect x="93" y="58" width="56" height="56" rx="5"/><text x="121" y="92" text-anchor="middle">A2</text></g><g class="piece b copy b2"><rect x="331" y="58" width="56" height="56" rx="5"/><text x="359" y="92" text-anchor="middle">B2</text></g><g class="piece a copy a3"><rect x="156" y="58" width="56" height="56" rx="5"/><text x="184" y="92" text-anchor="middle">A3</text></g><g class="piece b copy b3"><rect x="394" y="58" width="56" height="56" rx="5"/><text x="422" y="92" text-anchor="middle">B3</text></g><g class="piece a copy a4"><rect x="30" y="121" width="56" height="56" rx="5"/><text x="58" y="155" text-anchor="middle">A4</text></g><g class="piece b copy b4"><rect x="268" y="121" width="56" height="56" rx="5"/><text x="296" y="155" text-anchor="middle">B4</text></g><g class="piece a copy a5"><rect x="93" y="121" width="56" height="56" rx="5"/><text x="121" y="155" text-anchor="middle">A5</text></g><g class="piece b copy b5"><rect x="331" y="121" width="56" height="56" rx="5"/><text x="359" y="155" text-anchor="middle">B5</text></g><g class="piece a copy a6"><rect x="156" y="121" width="56" height="56" rx="5"/><text x="184" y="155" text-anchor="middle">A6</text></g><g class="piece b copy b6"><rect x="394" y="121" width="56" height="56" rx="5"/><text x="422" y="155" text-anchor="middle">B6</text></g><g class="piece a copy a7"><rect x="30" y="184" width="56" height="56" rx="5"/><text x="58" y="218" text-anchor="middle">A7</text></g><g class="piece b copy b7"><rect x="268" y="184" width="56" height="56" rx="5"/><text x="296" y="218" text-anchor="middle">B7</text></g><g class="piece a copy a8"><rect x="93" y="184" width="56" height="56" rx="5"/><text x="121" y="218" text-anchor="middle">A8</text></g><g class="piece b copy b8"><rect x="331" y="184" width="56" height="56" rx="5"/><text x="359" y="218" text-anchor="middle">B8</text></g>
+              <g class="overflow"><rect class="nofit" x="266" y="262" width="40" height="30" rx="4"/><rect class="nofit" x="313" y="262" width="40" height="30" rx="4"/><rect class="nofit" x="360" y="262" width="40" height="30" rx="4"/><rect class="nofit" x="407" y="262" width="40" height="30" rx="4"/><rect class="nofit" x="266" y="298" width="40" height="30" rx="4"/><rect class="nofit" x="313" y="298" width="40" height="30" rx="4"/><rect class="nofit" x="360" y="298" width="40" height="30" rx="4"/></g>
+              <g class="room"><text x="30" y="284" class="on-pc">Room to spare</text><text x="30" y="306" class="big on-pc">1 piece</text><text x="268" y="284" class="on-phone">Room to spare</text><text x="268" y="306" class="big on-phone">1 piece</text></g>
+              <g class="overflow"><text x="30" y="284" class="on-pc">Copy A first and</text><text x="30" y="306" class="big on-pc">7 of 8 don’t fit</text></g>
+            </svg>
+          </div>
+          <fieldset class="steps"><legend>Swap two folders</legend>
+            <input type="radio" name="castling" id="castling-1" class="s1"><label for="castling-1">Before</label>
+            <input type="radio" name="castling" id="castling-2" class="s2"><label for="castling-2">Plain copy</label>
+            <input type="radio" name="castling" id="castling-3" class="s3"><label for="castling-3">Halfway</label>
+            <input type="radio" name="castling" id="castling-4" class="s4"><label for="castling-4">Swapped</label>
+          </fieldset>
+          <div class="notes">
+            <p class="n1">Folder A fills the PC. Folder B fills the phone. Each side has room for one more piece.</p>
+            <p class="n2">Copying all of A to the phone first needs room for eight pieces, and there is room for one.</p>
+            <p class="n3">Castling copies one piece, reads the copy back to check it, then deletes that original. The space it frees takes the next piece.</p>
+            <p class="n4">After sixteen moves the folders have changed places. Neither side ever held more than nine pieces.</p>
+          </div>
+          <figcaption>A diagram with eight pieces each way. In the app a piece is about 1 GB, and Castling keeps 10 GiB on the PC and 5 GiB on the phone in reserve.</figcaption>
+        </figure>
+        <!-- /model:castling -->
+        <details class="product-details">
+          <summary>More about Castling, with a screenshot</summary>
+          <p>It copies a piece, checks it, frees the space it came from and repeats in both directions until the folders have traded places. You see the speed now, the estimate and the time left, and an original is deleted only after its copy matches.</p>
+          <dl class="facts"><div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div></dl>
+          <figure class="plate plate-castling">
           <picture>
-          <img src="assets/captures/ca-swap-1600.webp" srcset="assets/captures/ca-swap-800.webp 800w, assets/captures/ca-swap-1600.webp 1600w" sizes="(min-width: 54rem) 46vw, 92vw" width="1600" height="1000" alt="Castling in the middle of a swap: the PC on the pale left half and the phone on the green right half, each folder showing how much has crossed, and below them the speed now, the average, a graph of speed and the time left." loading="lazy" decoding="async">
+          <img src="assets/captures/ca-swap-1600.webp" srcset="assets/captures/ca-swap-800.webp 800w, assets/captures/ca-swap-1600.webp 1600w" sizes="(min-width: 54rem) 36vw, 92vw" width="1600" height="1000" alt="Castling in the middle of a swap: the PC on the pale left half and the phone on the green right half, each folder showing how much has crossed, and below them the speed now, the average, a graph of speed and the time left." loading="lazy" decoding="async">
           </picture>
           <figcaption>The real app with pretend folders and a simulated phone, 14 Dec 2026, build <span class="machine">f5447f2</span>. In one test on a Galaxy S26 Ultra, a 1.99 GB file came back to the PC at an average of 222 MB/s.</figcaption>
         </figure>
-        <details class="product-details">
-          <summary>About Castling</summary>
-          <p>It copies a piece, checks it, frees the space it came from and repeats in both directions until the folders have traded places. You see the speed now, the estimate and the time left, and an original is deleted only after its copy matches.</p>
-          <dl class="facts"><div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit</dd></div></dl>
         </details>
       </article>
 
       <article class="product product-afk" aria-labelledby="afk-title">
         <div class="product-text">
           <h3 id="afk-title">AFK AI</h3>
-          <p class="job">Run local AI chat on your Windows PC.</p>
+          <p class="job">Chat with an AI model that runs on your own Windows PC.</p>
           <p class="product-state">Beta · <span class="machine">0.2.0-rc1</span> prerelease</p>
           <p class="links"><a href="/ai/">AFK AI details &amp; download</a> <a href="/ai/#before-you-install">Check PC requirements</a></p>
         </div>
-        <figure class="plate plate-afk">
+        <!-- model:afk -->
+        <figure class="model model-afk">
+          <div class="stage" role="img" aria-label="Four layers inside a PC: your browser, Open WebUI, Ollama with the model, and the graphics card. A line marks the edge of the PC, with the internet on the other side.">
+            <svg viewBox="0 0 480 340" aria-hidden="true" focusable="false">
+              <rect class="home" x="-10" y="-10" width="356" height="360"/><path class="edge" d="M346 0V340"/>
+              <text x="14" y="30" class="zone">Your PC</text><text x="362" y="30" class="zone">Internet</text>
+              <g class="slab gpu"><polygon class="side-l" points="137.8,241 227.9,293 227.9,302 137.8,250"/><polygon class="side-r" points="227.9,293 304.1,249 304.1,258 227.9,302"/><polygon class="top" points="214,197 304.1,249 227.9,293 137.8,241"/></g><polygon class="cell" points="219.2,209 227.9,214 219.2,219 210.6,214"/><polygon class="cell" points="233.1,217 241.7,222 233.1,227 224.4,222"/><polygon class="cell" points="246.9,225 255.6,230 246.9,235 238.3,230"/><polygon class="cell" points="260.8,233 269.4,238 260.8,243 252.1,238"/><polygon class="cell" points="274.6,241 283.3,246 274.6,251 266,246"/><polygon class="cell" points="206.2,216.5 214.9,221.5 206.2,226.5 197.6,221.5"/><polygon class="cell" points="220.1,224.5 228.7,229.5 220.1,234.5 211.4,229.5"/><polygon class="cell" points="233.9,232.5 242.6,237.5 233.9,242.5 225.3,237.5"/><polygon class="cell" points="247.8,240.5 256.5,245.5 247.8,250.5 239.1,245.5"/><polygon class="cell" points="261.7,248.5 270.3,253.5 261.7,258.5 253,253.5"/><polygon class="cell" points="193.2,224 201.9,229 193.2,234 184.6,229"/><polygon class="cell" points="207.1,232 215.8,237 207.1,242 198.4,237"/><polygon class="cell" points="220.9,240 229.6,245 220.9,250 212.3,245"/><polygon class="cell" points="234.8,248 243.5,253 234.8,258 226.1,253"/><polygon class="cell" points="248.7,256 257.3,261 248.7,266 240,261"/><polygon class="cell" points="180.2,231.5 188.9,236.5 180.2,241.5 171.6,236.5"/><polygon class="cell" points="194.1,239.5 202.8,244.5 194.1,249.5 185.4,244.5"/><polygon class="cell" points="208,247.5 216.6,252.5 208,257.5 199.3,252.5"/><polygon class="cell" points="221.8,255.5 230.5,260.5 221.8,265.5 213.2,260.5"/><polygon class="cell" points="235.7,263.5 244.3,268.5 235.7,273.5 227,268.5"/><polygon class="cell" points="167.3,239 175.9,244 167.3,249 158.6,244"/><polygon class="cell" points="181.1,247 189.8,252 181.1,257 172.5,252"/><polygon class="cell" points="195,255 203.6,260 195,265 186.3,260"/><polygon class="cell" points="208.8,263 217.5,268 208.8,273 200.2,268"/><polygon class="cell" points="222.7,271 231.3,276 222.7,281 214,276"/><g class="slab ollama"><polygon class="side-l" points="137.8,183 227.9,235 227.9,244 137.8,192"/><polygon class="side-r" points="227.9,235 304.1,191 304.1,200 227.9,244"/><polygon class="top" points="214,139 304.1,191 227.9,235 137.8,183"/></g><g class="slab webui"><polygon class="side-l" points="137.8,125 227.9,177 227.9,186 137.8,134"/><polygon class="side-r" points="227.9,177 304.1,133 304.1,142 227.9,186"/><polygon class="top" points="214,81 304.1,133 227.9,177 137.8,125"/></g><g class="slab browser"><polygon class="side-l" points="137.8,67 227.9,119 227.9,128 137.8,76"/><polygon class="side-r" points="227.9,119 304.1,75 304.1,84 227.9,128"/><polygon class="top" points="214,23 304.1,75 227.9,119 137.8,67"/></g>
+              <text x="14" y="246" class="name">Graphics card</text><text x="14" y="188" class="name">Ollama + model</text><text x="14" y="130" class="name">Open WebUI</text><path class="lead" d="M108 125H132.8"/><text x="14" y="72" class="name">Your browser</text>
+              <g class="go go-chat"><polyline class="path" points="227.9,99 227.9,157 227.9,215 227.9,273"/><polyline class="path back" points="207.1,261 207.1,203 207.1,145 207.1,87"/><circle class="tok" cx="207.1" cy="261" r="4.5"/><circle class="tok" cx="207.1" cy="232" r="4.5"/><circle class="tok" cx="207.1" cy="203" r="4.5"/><circle class="tok" cx="207.1" cy="174" r="4.5"/><circle class="tok" cx="207.1" cy="145" r="4.5"/><circle class="tok" cx="207.1" cy="116" r="4.5"/><circle class="tok" cx="207.1" cy="87" r="4.5"/></g>
+              <g class="go go-setup"><path class="path" d="M456 133H320.1"/><path class="head" d="M310.1 133l15-8v16z"/><text x="404" y="119" class="flow" text-anchor="middle">App parts</text><path class="path" d="M456 191H320.1"/><path class="head" d="M310.1 191l15-8v16z"/><text x="404" y="177" class="flow" text-anchor="middle">Model files</text></g>
+              <g class="go go-search"><path class="path" d="M310.1 125H446"/><path class="head" d="M460 125l-15-8v16z"/><text x="404" y="111" class="flow" text-anchor="middle">Search text</text><path class="path back" d="M456 145H320.1"/><path class="head back-head" d="M310.1 145l15-8v16z"/><text x="404" y="169" class="flow" text-anchor="middle">Results</text></g>
+            </svg>
+          </div>
+          <fieldset class="steps"><legend>What crosses the edge of your PC</legend>
+            <input type="radio" name="afk" id="afk-1" class="s1" checked><label for="afk-1">First setup</label>
+            <input type="radio" name="afk" id="afk-2" class="s2"><label for="afk-2">Local chat</label>
+            <input type="radio" name="afk" id="afk-3" class="s3"><label for="afk-3">Web search on</label>
+          </fieldset>
+          <div class="notes">
+            <p class="n1">Setup downloads the runtime and a model. That is several gigabytes coming in, so check your free space first.</p>
+            <p class="n2">You type in a browser tab at 127.0.0.1. Open WebUI passes the text to Ollama, and the model answers using your own graphics card.</p>
+            <p class="n3">If you turn on web search, your search text goes to outside services and the results come back. It is optional.</p>
+          </div>
+          <figcaption>A diagram of the parts AFK AI sets up. During setup the runtime can listen on your network until the final firewall check, so use a network you trust.</figcaption>
+        </figure>
+        <!-- /model:afk -->
+        <details class="product-details">
+          <summary>More about AFK AI, with a screenshot</summary>
+          <p>AFK AI checks the PC, sets up the runtime and a model, and tests token generation. Send a test message to check that you can see a reply. If setup stops, the checklist shows what to do next.</p>
+          <dl class="facts"><div><dt>Runs on</dt><dd>Windows 11 x64</dd></div></dl>
+          <figure class="plate plate-afk">
           <picture>
-          <img src="assets/captures/afk-setup-1600.webp" srcset="assets/captures/afk-setup-800.webp 800w, assets/captures/afk-setup-1600.webp 1600w" sizes="(min-width: 54rem) 46vw, 92vw" width="1600" height="792" alt="AFK AI Setup window: a checklist where Windows, virtualization and WSL are ready, Docker is not running and hardware is checked at setup, with Start Docker Desktop as the next step." loading="lazy" decoding="async">
+          <img src="assets/captures/afk-setup-1600.webp" srcset="assets/captures/afk-setup-800.webp 800w, assets/captures/afk-setup-1600.webp 1600w" sizes="(min-width: 54rem) 36vw, 92vw" width="1600" height="792" alt="AFK AI Setup window: a checklist where Windows, virtualization and WSL are ready, Docker is not running and hardware is checked at setup, with Start Docker Desktop as the next step." loading="lazy" decoding="async">
           </picture>
           <figcaption>Setup checking a real PC, 24 Sep 2026. This screenshot shows development build <span class="machine">37cbaed</span>. The public 0.2.0-rc1 beta uses the earlier dark interface.</figcaption>
         </figure>
-        <details class="product-details">
-          <summary>About AFK AI</summary>
-          <p>AFK AI checks the PC, sets up the runtime and a model, and tests token generation. Send a test message to check that you can see a reply. If setup stops, the checklist shows what to do next.</p>
-          <dl class="facts"><div><dt>Runs on</dt><dd>Windows 11 x64</dd></div></dl>
         </details>
       </article>
 
       <article class="product product-valclips" aria-labelledby="vc-title">
         <div class="product-text">
           <h3 id="vc-title">ValClips</h3>
-          <p class="job">Find the story in your gameplay recordings.</p>
+          <p class="job">Find the rounds worth showing in a long gameplay recording.</p>
           <p class="product-state">Private development · no public download</p>
           <p class="links"><a href="/valclips/">Explore ValClips</a></p>
         </div>
-        <figure class="plate plate-valclips">
+        <!-- model:valclips -->
+        <figure class="model model-valclips">
+          <div class="stage" role="img" aria-label="An invented match drawn as a strip of 21 rounds. Kills, deaths and round results appear below it, three rounds are ranked, and the first becomes a short edit in four beats.">
+            <svg viewBox="0 0 480 340" aria-hidden="true" focusable="false">
+              <polygon class="c1" points="20,20 36.1,20 28,36 24.7,36"/><polygon class="c2" points="36.1,20 36.1,74 28,47.2 28,36"/><polygon class="c3" points="36.1,74 20,74 24.7,47.2 28,47.2"/><polygon class="c2" points="20,74 20,20 24.7,36 24.7,47.2"/><polygon class="c4" points="24.7,36 28,36 28,47.2 24.7,47.2"/><polygon class="c1" points="37.9,20 51,20 45.4,33.8 39.8,33.8"/><polygon class="c2" points="51,20 51,74 45.4,56.8 45.4,33.8"/><polygon class="c3" points="51,74 37.9,74 39.8,56.8 45.4,56.8"/><polygon class="c2" points="37.9,74 37.9,20 39.8,33.8 39.8,56.8"/><polygon class="c4" points="39.8,33.8 45.4,33.8 45.4,56.8 39.8,56.8"/><polygon class="c1" points="52.8,20 76.1,20 69,34.8 56.9,34.8"/><polygon class="c2" points="76.1,20 76.1,74 69,62.9 69,34.8"/><polygon class="c3" points="76.1,74 52.8,74 56.9,62.9 69,62.9"/><polygon class="c2" points="52.8,74 52.8,20 56.9,34.8 56.9,62.9"/><polygon class="c4" points="56.9,34.8 69,34.8 69,62.9 56.9,62.9"/><polygon class="c1" points="78,20 102.8,20 89.5,43.6 83.7,43.6"/><polygon class="c2" points="102.8,20 102.8,74 89.5,56.2 89.5,43.6"/><polygon class="c3" points="102.8,74 78,74 83.7,56.2 89.5,56.2"/><polygon class="c2" points="78,74 78,20 83.7,43.6 83.7,56.2"/><polygon class="c4" points="83.7,43.6 89.5,43.6 89.5,56.2 83.7,56.2"/><polygon class="c1" points="104.7,20 128.8,20 122.6,31.8 109.8,31.8"/><polygon class="c2" points="128.8,20 128.8,74 122.6,60.3 122.6,31.8"/><polygon class="c3" points="128.8,74 104.7,74 109.8,60.3 122.6,60.3"/><polygon class="c2" points="104.7,74 104.7,20 109.8,31.8 109.8,60.3"/><polygon class="c4" points="109.8,31.8 122.6,31.8 122.6,60.3 109.8,60.3"/><polygon class="c1" points="130.6,20 150.6,20 145.8,32.2 138,32.2"/><polygon class="c2" points="150.6,20 150.6,74 145.8,53.4 145.8,32.2"/><polygon class="c3" points="150.6,74 130.6,74 138,53.4 145.8,53.4"/><polygon class="c2" points="130.6,74 130.6,20 138,32.2 138,53.4"/><polygon class="c4" points="138,32.2 145.8,32.2 145.8,53.4 138,53.4"/><polygon class="c1" points="152.5,20 170.9,20 161.5,39.4 156.2,39.4"/><polygon class="c2" points="170.9,20 170.9,74 161.5,55.1 161.5,39.4"/><polygon class="c3" points="170.9,74 152.5,74 156.2,55.1 161.5,55.1"/><polygon class="c2" points="152.5,74 152.5,20 156.2,39.4 156.2,55.1"/><polygon class="c4" points="156.2,39.4 161.5,39.4 161.5,55.1 156.2,55.1"/><polygon class="c1" points="172.8,20 194.9,20 187.4,38.9 182.1,38.9"/><polygon class="c2" points="194.9,20 194.9,74 187.4,51.7 187.4,38.9"/><polygon class="c3" points="194.9,74 172.8,74 182.1,51.7 187.4,51.7"/><polygon class="c2" points="172.8,74 172.8,20 182.1,38.9 182.1,51.7"/><polygon class="c4" points="182.1,38.9 187.4,38.9 187.4,51.7 182.1,51.7"/><polygon class="c1" points="196.8,20 217.8,20 209,32.9 200.3,32.9"/><polygon class="c2" points="217.8,20 217.8,74 209,55.5 209,32.9"/><polygon class="c3" points="217.8,74 196.8,74 200.3,55.5 209,55.5"/><polygon class="c2" points="196.8,74 196.8,20 200.3,32.9 200.3,55.5"/><polygon class="c4" points="200.3,32.9 209,32.9 209,55.5 200.3,55.5"/><polygon class="c1" points="219.6,20 232.9,20 228.4,40 224.3,40"/><polygon class="c2" points="232.9,20 232.9,74 228.4,56.7 228.4,40"/><polygon class="c3" points="232.9,74 219.6,74 224.3,56.7 228.4,56.7"/><polygon class="c2" points="219.6,74 219.6,20 224.3,40 224.3,56.7"/><polygon class="c4" points="224.3,40 228.4,40 228.4,56.7 224.3,56.7"/><polygon class="c1" points="234.8,20 254.6,20 250.6,31.4 240,31.4"/><polygon class="c2" points="254.6,20 254.6,74 250.6,60.3 250.6,31.4"/><polygon class="c3" points="254.6,74 234.8,74 240,60.3 250.6,60.3"/><polygon class="c2" points="234.8,74 234.8,20 240,31.4 240,60.3"/><polygon class="c4" points="240,31.4 250.6,31.4 250.6,60.3 240,60.3"/><polygon class="c1" points="256.4,20 281.3,20 274.9,40.6 269.3,40.6"/><polygon class="c2" points="281.3,20 281.3,74 274.9,52.7 274.9,40.6"/><polygon class="c3" points="281.3,74 256.4,74 269.3,52.7 274.9,52.7"/><polygon class="c2" points="256.4,74 256.4,20 269.3,40.6 269.3,52.7"/><polygon class="c4" points="269.3,40.6 274.9,40.6 274.9,52.7 269.3,52.7"/><polygon class="c1" points="283.1,20 299.4,20 294.8,32.6 286.3,32.6"/><polygon class="c2" points="299.4,20 299.4,74 294.8,61.1 294.8,32.6"/><polygon class="c3" points="299.4,74 283.1,74 286.3,61.1 294.8,61.1"/><polygon class="c2" points="283.1,74 283.1,20 286.3,32.6 286.3,61.1"/><polygon class="c4" points="286.3,32.6 294.8,32.6 294.8,61.1 286.3,61.1"/><polygon class="c1" points="301.2,20 319.7,20 317,34.4 307.4,34.4"/><polygon class="c2" points="319.7,20 319.7,74 317,62.4 317,34.4"/><polygon class="c3" points="319.7,74 301.2,74 307.4,62.4 317,62.4"/><polygon class="c2" points="301.2,74 301.2,20 307.4,34.4 307.4,62.4"/><polygon class="c4" points="307.4,34.4 317,34.4 317,62.4 307.4,62.4"/><polygon class="c1" points="321.6,20 339,20 334.2,39 327.8,39"/><polygon class="c2" points="339,20 339,74 334.2,58.9 334.2,39"/><polygon class="c3" points="339,74 321.6,74 327.8,58.9 334.2,58.9"/><polygon class="c2" points="321.6,74 321.6,20 327.8,39 327.8,58.9"/><polygon class="c4" points="327.8,39 334.2,39 334.2,58.9 327.8,58.9"/><polygon class="c1" points="340.8,20 363.1,20 355.8,33.6 344.4,33.6"/><polygon class="c2" points="363.1,20 363.1,74 355.8,61.3 355.8,33.6"/><polygon class="c3" points="363.1,74 340.8,74 344.4,61.3 355.8,61.3"/><polygon class="c2" points="340.8,74 340.8,20 344.4,33.6 344.4,61.3"/><polygon class="c4" points="344.4,33.6 355.8,33.6 355.8,61.3 344.4,61.3"/><polygon class="c1" points="365,20 388.1,20 383.6,41.4 377.9,41.4"/><polygon class="c2" points="388.1,20 388.1,74 383.6,54.7 383.6,41.4"/><polygon class="c3" points="388.1,74 365,74 377.9,54.7 383.6,54.7"/><polygon class="c2" points="365,74 365,20 377.9,41.4 377.9,54.7"/><polygon class="c4" points="377.9,41.4 383.6,41.4 383.6,54.7 377.9,54.7"/><polygon class="c1" points="390,20 407.4,20 404.2,34.7 397.5,34.7"/><polygon class="c2" points="407.4,20 407.4,74 404.2,55.2 404.2,34.7"/><polygon class="c3" points="407.4,74 390,74 397.5,55.2 404.2,55.2"/><polygon class="c2" points="390,74 390,20 397.5,34.7 397.5,55.2"/><polygon class="c4" points="397.5,34.7 404.2,34.7 404.2,55.2 397.5,55.2"/><polygon class="c1" points="409.3,20 424.8,20 419.8,31.3 411.8,31.3"/><polygon class="c2" points="424.8,20 424.8,74 419.8,59 419.8,31.3"/><polygon class="c3" points="424.8,74 409.3,74 411.8,59 419.8,59"/><polygon class="c2" points="409.3,74 409.3,20 411.8,31.3 411.8,59"/><polygon class="c4" points="411.8,31.3 419.8,31.3 419.8,59 411.8,59"/><polygon class="c1" points="426.7,20 445.1,20 440.3,36.3 432.1,36.3"/><polygon class="c2" points="445.1,20 445.1,74 440.3,60.5 440.3,36.3"/><polygon class="c3" points="445.1,74 426.7,74 432.1,60.5 440.3,60.5"/><polygon class="c2" points="426.7,74 426.7,20 432.1,36.3 432.1,60.5"/><polygon class="c4" points="432.1,36.3 440.3,36.3 440.3,60.5 432.1,60.5"/><polygon class="c1" points="446.9,20 460,20 458.3,35.4 451.8,35.4"/><polygon class="c2" points="460,20 460,74 458.3,62.4 458.3,35.4"/><polygon class="c3" points="460,74 446.9,74 451.8,62.4 458.3,62.4"/><polygon class="c2" points="446.9,74 446.9,20 451.8,35.4 451.8,62.4"/><polygon class="c4" points="451.8,35.4 458.3,35.4 458.3,62.4 451.8,62.4"/><g class="big"><polygon class="zoom" points="256.4,76 281.3,76 460,106 20,106"/><polygon class="c1" points="20,106 460,106 332.2,166.4 182.6,166.4"/><polygon class="c2" points="460,106 460,324 332.2,240.5 332.2,166.4"/><polygon class="c3" points="460,324 20,324 182.6,240.5 332.2,240.5"/><polygon class="c2" points="20,324 20,106 182.6,166.4 182.6,240.5"/><polygon class="c4" points="182.6,166.4 332.2,166.4 332.2,240.5 182.6,240.5"/><rect class="h-box" x="176" y="118" width="128" height="18" rx="3"/><text x="190" y="132" class="h-t">7</text><text x="240" y="132" class="h-t" text-anchor="middle">1:04</text><text x="290" y="132" class="h-t" text-anchor="end">6</text><rect class="h-box" x="332" y="118" width="118" height="14" rx="3"/><rect class="h-box" x="332" y="136" width="118" height="14" rx="3"/><rect class="h-you" x="338" y="123" width="34" height="4"/><rect class="h-bar" x="408" y="123" width="36" height="4"/><rect class="h-bar" x="338" y="141" width="40" height="4"/><rect class="h-you" x="410" y="141" width="34" height="4"/><rect class="h-box" x="178" y="300" width="124" height="16" rx="3"/><text x="196" y="313" class="h-t">100</text><text x="284" y="313" class="h-t" text-anchor="end">25</text><path class="h-x" d="M240 206v10M240 224v10M226 220h10M244 220h10"/></g>
+              <g class="lanes"><rect class="won" x="20" y="92" width="15.1" height="20"/><rect class="kill" x="25.6" y="124" width="2.2" height="28"/><rect class="kill" x="32" y="124" width="2.2" height="28"/><rect class="won" x="37.9" y="92" width="12" height="20"/><rect class="death" x="48.8" y="162" width="2.2" height="28"/><rect class="lost" x="52.8" y="92" width="22.3" height="20"/><rect class="kill" x="71.6" y="124" width="2.2" height="28"/><rect class="death" x="68.5" y="162" width="2.2" height="28"/><rect class="lost" x="78" y="92" width="23.8" height="20"/><rect class="kill" x="82" y="124" width="2.2" height="28"/><rect class="won" x="104.7" y="92" width="23.1" height="20"/><rect class="kill" x="111.9" y="124" width="2.2" height="28"/><rect class="kill" x="112.7" y="124" width="2.2" height="28"/><rect class="kill" x="113.4" y="124" width="2.2" height="28"/><rect class="won" x="130.6" y="92" width="19" height="20"/><rect class="won" x="152.5" y="92" width="17.4" height="20"/><rect class="kill" x="166.3" y="124" width="2.2" height="28"/><rect class="death" x="161.5" y="162" width="2.2" height="28"/><rect class="won" x="172.8" y="92" width="21.2" height="20"/><rect class="kill" x="185.4" y="124" width="2.2" height="28"/><rect class="kill" x="189" y="124" width="2.2" height="28"/><rect class="death" x="186.8" y="162" width="2.2" height="28"/><rect class="won" x="196.8" y="92" width="20" height="20"/><rect class="kill" x="202.5" y="124" width="2.2" height="28"/><rect class="kill" x="205.9" y="124" width="2.2" height="28"/><rect class="won" x="219.6" y="92" width="12.3" height="20"/><rect class="death" x="230.9" y="162" width="2.2" height="28"/><rect class="lost" x="234.8" y="92" width="18.8" height="20"/><rect class="kill" x="251.4" y="124" width="2.2" height="28"/><rect class="won" x="256.4" y="92" width="23.9" height="20"/><rect class="kill" x="263.7" y="124" width="2.2" height="28"/><rect class="kill" x="264.8" y="124" width="2.2" height="28"/><rect class="kill" x="266" y="124" width="2.2" height="28"/><rect class="kill" x="267.1" y="124" width="2.2" height="28"/><rect class="lost" x="283.1" y="92" width="15.2" height="20"/><rect class="death" x="297" y="162" width="2.2" height="28"/><rect class="won" x="301.2" y="92" width="17.5" height="20"/><rect class="kill" x="311.8" y="124" width="2.2" height="28"/><rect class="kill" x="314" y="124" width="2.2" height="28"/><rect class="death" x="308.7" y="162" width="2.2" height="28"/><rect class="won" x="321.6" y="92" width="16.4" height="20"/><rect class="won" x="340.8" y="92" width="21.3" height="20"/><rect class="kill" x="348" y="124" width="2.2" height="28"/><rect class="death" x="349.9" y="162" width="2.2" height="28"/><rect class="lost" x="365" y="92" width="22.1" height="20"/><rect class="death" x="384.1" y="162" width="2.2" height="28"/><rect class="won" x="390" y="92" width="16.4" height="20"/><rect class="kill" x="397.3" y="124" width="2.2" height="28"/><rect class="kill" x="398" y="124" width="2.2" height="28"/><rect class="lost" x="409.3" y="92" width="14.6" height="20"/><rect class="death" x="422.3" y="162" width="2.2" height="28"/><rect class="won" x="426.7" y="92" width="17.4" height="20"/><rect class="kill" x="434.4" y="124" width="2.2" height="28"/><rect class="lost" x="446.9" y="92" width="12.1" height="20"/><rect class="death" x="453.5" y="162" width="2.2" height="28"/></g>
+              <g class="stories"><g class="story k1"><rect class="pick" x="255.4" y="14" width="25.9" height="184" rx="2"/><circle cx="268.4" cy="214" r="12"/><text x="268.4" y="219" class="rank" text-anchor="middle">1</text></g><g class="story k2"><rect class="pick" x="103.7" y="14" width="25.1" height="184" rx="2"/><circle cx="116.2" cy="214" r="12"/><text x="116.2" y="219" class="rank" text-anchor="middle">2</text></g><g class="story k3"><rect class="pick" x="389" y="14" width="18.4" height="184" rx="2"/><circle cx="398.2" cy="214" r="12"/><text x="398.2" y="219" class="rank" text-anchor="middle">3</text></g></g>
+              <g class="edit"><polygon class="zoom" points="256.4,228 281.3,228 460,258 20,258"/><rect class="beat" x="20" y="262" width="152.4" height="42" rx="2"/><rect class="beat" x="174.4" y="262" width="89.3" height="42" rx="2"/><rect class="beat" x="265.7" y="262" width="89.3" height="42" rx="2"/><rect class="beat last" x="357.1" y="262" width="100.9" height="42" rx="2"/><rect class="kill" x="118.1" y="256" width="3" height="54"/><rect class="kill" x="209.4" y="256" width="3" height="54"/><rect class="kill" x="300.8" y="256" width="3" height="54"/><rect class="kill" x="392.1" y="256" width="3" height="54"/><text x="20" y="328" class="cut">Setup</text><text x="460" y="328" class="cut" text-anchor="end">Payoff</text></g>
+            </svg>
+            <ul class="legend" aria-hidden="true"><li class="k-won">Round won</li><li class="k-lost">Round lost</li><li class="k-kill">Kill</li><li class="k-death">Death</li></ul>
+          </div>
+          <fieldset class="steps"><legend>From recording to edit</legend>
+            <input type="radio" name="valclips" id="valclips-1" class="s1" checked><label for="valclips-1">Recording</label>
+            <input type="radio" name="valclips" id="valclips-2" class="s2"><label for="valclips-2">Events</label>
+            <input type="radio" name="valclips" id="valclips-3" class="s3"><label for="valclips-3">Stories</label>
+            <input type="radio" name="valclips" id="valclips-4" class="s4"><label for="valclips-4">Edit</label>
+          </fieldset>
+          <div class="notes">
+            <p class="n1">One match runs for half an hour or more. The strip has one cell for each round.</p>
+            <p class="n2">ValClips reads the game’s own display and writes down the rounds, kills and deaths with their times.</p>
+            <p class="n3">It looks for rounds with a beginning, some trouble and an ending, then ranks them.</p>
+            <p class="n4">The first pick is cut to its beats. You watch the rendered result before deciding what happens to it.</p>
+          </div>
+          <figcaption>A diagram of an invented match, with no real players or results in it.</figcaption>
+        </figure>
+        <!-- /model:valclips -->
+        <details class="product-details">
+          <summary>More about ValClips, with a screenshot</summary>
+          <p>It reads a whole sitting, ranks the moments that make a story, previews the edit and lets you choose how it should feel. Manual publishing includes a review step. A separate automation mode can schedule uploads under standing permission without reviewing each clip.</p>
+          <dl class="facts"><div><dt>Works with</dt><dd>Recordings from your existing capture tool</dd></div></dl>
+          <figure class="plate plate-valclips">
           <picture>
-          <img src="assets/captures/vc-session-1600.webp" srcset="assets/captures/vc-session-800.webp 800w, assets/captures/vc-session-1600.webp 1600w" sizes="(min-width: 54rem) 46vw, 92vw" width="1600" height="900" alt="ValClips Session Director headed Find the story in your session: a 57-minute sitting with 21 moments considered, reduced to three ranked stories worth making, each with its length and the note Rendered, needs your review." loading="lazy" decoding="async">
+          <img src="assets/captures/vc-session-1600.webp" srcset="assets/captures/vc-session-800.webp 800w, assets/captures/vc-session-1600.webp 1600w" sizes="(min-width: 54rem) 36vw, 92vw" width="1600" height="900" alt="ValClips Session Director headed Find the story in your session: a 57-minute sitting with 21 moments considered, reduced to three ranked stories worth making, each with its length and the note Rendered, needs your review." loading="lazy" decoding="async">
           </picture>
           <figcaption>One real sitting, captured 24 Sep 2026: three ranked stories, each rendered and waiting for review. Development build <span class="machine">83568e4</span>; player names blurred.</figcaption>
         </figure>
-        <details class="product-details">
-          <summary>About ValClips</summary>
-          <p>It reads a whole sitting, ranks the moments that make a story, previews the edit and lets you choose how it should feel. Manual publishing includes a review step. A separate automation mode can schedule uploads under standing permission without reviewing each clip.</p>
-          <dl class="facts"><div><dt>Works with</dt><dd>Recordings from your existing capture tool</dd></div></dl>
         </details>
       </article>
 
       <article class="product product-demimedia" aria-labelledby="dm-title">
         <div class="product-text">
           <h3 id="dm-title">DemiMedia</h3>
-          <p class="job">Choose how your films look and understand playback.</p>
+          <p class="job">Play films on Windows and see what the player is doing to them.</p>
           <p class="product-state">In development · no release yet</p>
           <p class="links"><a href="/demimedia/">Explore DemiMedia</a></p>
         </div>
-        <figure class="plate plate-demimedia">
+        <!-- model:demimedia -->
+        <figure class="model model-demimedia">
+          <div class="stage" role="img" aria-label="Eight frames of a 24 frames-per-second film. On a 60 hertz screen the frames are held for 50 and 33 milliseconds in turn. At 120 and 144 hertz every frame is held for 42 milliseconds.">
+            <svg viewBox="0 0 480 340" aria-hidden="true" focusable="false">
+              <polyline class="ideal" points="24,190 456,40"/>
+              <g class="rate hz60"><polyline class="stair" points="24,180.6 88.8,180.6 88.8,161.9 132,161.9 132,143.1 196.8,143.1 196.8,124.4 240,124.4 240,105.6 304.8,105.6 304.8,86.9 348,86.9 348,68.1 412.8,68.1 412.8,49.4 456,49.4"/><rect class="hold long" x="25" y="222" width="62.8" height="44" rx="2"/><text x="56.4" y="250" class="ms" text-anchor="middle">50</text><rect class="hold short" x="89.8" y="222" width="41.2" height="44" rx="2"/><text x="110.4" y="250" class="ms" text-anchor="middle">33</text><rect class="hold long" x="133" y="222" width="62.8" height="44" rx="2"/><text x="164.4" y="250" class="ms" text-anchor="middle">50</text><rect class="hold short" x="197.8" y="222" width="41.2" height="44" rx="2"/><text x="218.4" y="250" class="ms" text-anchor="middle">33</text><rect class="hold long" x="241" y="222" width="62.8" height="44" rx="2"/><text x="272.4" y="250" class="ms" text-anchor="middle">50</text><rect class="hold short" x="305.8" y="222" width="41.2" height="44" rx="2"/><text x="326.4" y="250" class="ms" text-anchor="middle">33</text><rect class="hold long" x="349" y="222" width="62.8" height="44" rx="2"/><text x="380.4" y="250" class="ms" text-anchor="middle">50</text><rect class="hold short" x="413.8" y="222" width="41.2" height="44" rx="2"/><text x="434.4" y="250" class="ms" text-anchor="middle">33</text><rect class="tick" x="23.5" y="278" width="1" height="12"/><rect class="tick" x="45.1" y="278" width="1" height="12"/><rect class="tick" x="66.7" y="278" width="1" height="12"/><rect class="tick" x="88.3" y="278" width="1" height="12"/><rect class="tick" x="109.9" y="278" width="1" height="12"/><rect class="tick" x="131.5" y="278" width="1" height="12"/><rect class="tick" x="153.1" y="278" width="1" height="12"/><rect class="tick" x="174.7" y="278" width="1" height="12"/><rect class="tick" x="196.3" y="278" width="1" height="12"/><rect class="tick" x="217.9" y="278" width="1" height="12"/><rect class="tick" x="239.5" y="278" width="1" height="12"/><rect class="tick" x="261.1" y="278" width="1" height="12"/><rect class="tick" x="282.7" y="278" width="1" height="12"/><rect class="tick" x="304.3" y="278" width="1" height="12"/><rect class="tick" x="325.9" y="278" width="1" height="12"/><rect class="tick" x="347.5" y="278" width="1" height="12"/><rect class="tick" x="369.1" y="278" width="1" height="12"/><rect class="tick" x="390.7" y="278" width="1" height="12"/><rect class="tick" x="412.3" y="278" width="1" height="12"/><rect class="tick" x="433.9" y="278" width="1" height="12"/><rect class="tick" x="455.5" y="278" width="1" height="12"/></g><g class="rate hz120"><polyline class="stair" points="24,180.6 78,180.6 78,161.9 132,161.9 132,143.1 186,143.1 186,124.4 240,124.4 240,105.6 294,105.6 294,86.9 348,86.9 348,68.1 402,68.1 402,49.4 456,49.4"/><rect class="hold" x="25" y="222" width="52" height="44" rx="2"/><text x="51" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="79" y="222" width="52" height="44" rx="2"/><text x="105" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="133" y="222" width="52" height="44" rx="2"/><text x="159" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="187" y="222" width="52" height="44" rx="2"/><text x="213" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="241" y="222" width="52" height="44" rx="2"/><text x="267" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="295" y="222" width="52" height="44" rx="2"/><text x="321" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="349" y="222" width="52" height="44" rx="2"/><text x="375" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="403" y="222" width="52" height="44" rx="2"/><text x="429" y="250" class="ms" text-anchor="middle">42</text><rect class="tick" x="23.5" y="278" width="1" height="12"/><rect class="tick" x="34.3" y="278" width="1" height="12"/><rect class="tick" x="45.1" y="278" width="1" height="12"/><rect class="tick" x="55.9" y="278" width="1" height="12"/><rect class="tick" x="66.7" y="278" width="1" height="12"/><rect class="tick" x="77.5" y="278" width="1" height="12"/><rect class="tick" x="88.3" y="278" width="1" height="12"/><rect class="tick" x="99.1" y="278" width="1" height="12"/><rect class="tick" x="109.9" y="278" width="1" height="12"/><rect class="tick" x="120.7" y="278" width="1" height="12"/><rect class="tick" x="131.5" y="278" width="1" height="12"/><rect class="tick" x="142.3" y="278" width="1" height="12"/><rect class="tick" x="153.1" y="278" width="1" height="12"/><rect class="tick" x="163.9" y="278" width="1" height="12"/><rect class="tick" x="174.7" y="278" width="1" height="12"/><rect class="tick" x="185.5" y="278" width="1" height="12"/><rect class="tick" x="196.3" y="278" width="1" height="12"/><rect class="tick" x="207.1" y="278" width="1" height="12"/><rect class="tick" x="217.9" y="278" width="1" height="12"/><rect class="tick" x="228.7" y="278" width="1" height="12"/><rect class="tick" x="239.5" y="278" width="1" height="12"/><rect class="tick" x="250.3" y="278" width="1" height="12"/><rect class="tick" x="261.1" y="278" width="1" height="12"/><rect class="tick" x="271.9" y="278" width="1" height="12"/><rect class="tick" x="282.7" y="278" width="1" height="12"/><rect class="tick" x="293.5" y="278" width="1" height="12"/><rect class="tick" x="304.3" y="278" width="1" height="12"/><rect class="tick" x="315.1" y="278" width="1" height="12"/><rect class="tick" x="325.9" y="278" width="1" height="12"/><rect class="tick" x="336.7" y="278" width="1" height="12"/><rect class="tick" x="347.5" y="278" width="1" height="12"/><rect class="tick" x="358.3" y="278" width="1" height="12"/><rect class="tick" x="369.1" y="278" width="1" height="12"/><rect class="tick" x="379.9" y="278" width="1" height="12"/><rect class="tick" x="390.7" y="278" width="1" height="12"/><rect class="tick" x="401.5" y="278" width="1" height="12"/><rect class="tick" x="412.3" y="278" width="1" height="12"/><rect class="tick" x="423.1" y="278" width="1" height="12"/><rect class="tick" x="433.9" y="278" width="1" height="12"/><rect class="tick" x="444.7" y="278" width="1" height="12"/><rect class="tick" x="455.5" y="278" width="1" height="12"/></g><g class="rate hz144"><polyline class="stair" points="24,180.6 78,180.6 78,161.9 132,161.9 132,143.1 186,143.1 186,124.4 240,124.4 240,105.6 294,105.6 294,86.9 348,86.9 348,68.1 402,68.1 402,49.4 456,49.4"/><rect class="hold" x="25" y="222" width="52" height="44" rx="2"/><text x="51" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="79" y="222" width="52" height="44" rx="2"/><text x="105" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="133" y="222" width="52" height="44" rx="2"/><text x="159" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="187" y="222" width="52" height="44" rx="2"/><text x="213" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="241" y="222" width="52" height="44" rx="2"/><text x="267" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="295" y="222" width="52" height="44" rx="2"/><text x="321" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="349" y="222" width="52" height="44" rx="2"/><text x="375" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="403" y="222" width="52" height="44" rx="2"/><text x="429" y="250" class="ms" text-anchor="middle">42</text><rect class="tick" x="23.5" y="278" width="1" height="12"/><rect class="tick" x="32.5" y="278" width="1" height="12"/><rect class="tick" x="41.5" y="278" width="1" height="12"/><rect class="tick" x="50.5" y="278" width="1" height="12"/><rect class="tick" x="59.5" y="278" width="1" height="12"/><rect class="tick" x="68.5" y="278" width="1" height="12"/><rect class="tick" x="77.5" y="278" width="1" height="12"/><rect class="tick" x="86.5" y="278" width="1" height="12"/><rect class="tick" x="95.5" y="278" width="1" height="12"/><rect class="tick" x="104.5" y="278" width="1" height="12"/><rect class="tick" x="113.5" y="278" width="1" height="12"/><rect class="tick" x="122.5" y="278" width="1" height="12"/><rect class="tick" x="131.5" y="278" width="1" height="12"/><rect class="tick" x="140.5" y="278" width="1" height="12"/><rect class="tick" x="149.5" y="278" width="1" height="12"/><rect class="tick" x="158.5" y="278" width="1" height="12"/><rect class="tick" x="167.5" y="278" width="1" height="12"/><rect class="tick" x="176.5" y="278" width="1" height="12"/><rect class="tick" x="185.5" y="278" width="1" height="12"/><rect class="tick" x="194.5" y="278" width="1" height="12"/><rect class="tick" x="203.5" y="278" width="1" height="12"/><rect class="tick" x="212.5" y="278" width="1" height="12"/><rect class="tick" x="221.5" y="278" width="1" height="12"/><rect class="tick" x="230.5" y="278" width="1" height="12"/><rect class="tick" x="239.5" y="278" width="1" height="12"/><rect class="tick" x="248.5" y="278" width="1" height="12"/><rect class="tick" x="257.5" y="278" width="1" height="12"/><rect class="tick" x="266.5" y="278" width="1" height="12"/><rect class="tick" x="275.5" y="278" width="1" height="12"/><rect class="tick" x="284.5" y="278" width="1" height="12"/><rect class="tick" x="293.5" y="278" width="1" height="12"/><rect class="tick" x="302.5" y="278" width="1" height="12"/><rect class="tick" x="311.5" y="278" width="1" height="12"/><rect class="tick" x="320.5" y="278" width="1" height="12"/><rect class="tick" x="329.5" y="278" width="1" height="12"/><rect class="tick" x="338.5" y="278" width="1" height="12"/><rect class="tick" x="347.5" y="278" width="1" height="12"/><rect class="tick" x="356.5" y="278" width="1" height="12"/><rect class="tick" x="365.5" y="278" width="1" height="12"/><rect class="tick" x="374.5" y="278" width="1" height="12"/><rect class="tick" x="383.5" y="278" width="1" height="12"/><rect class="tick" x="392.5" y="278" width="1" height="12"/><rect class="tick" x="401.5" y="278" width="1" height="12"/><rect class="tick" x="410.5" y="278" width="1" height="12"/><rect class="tick" x="419.5" y="278" width="1" height="12"/><rect class="tick" x="428.5" y="278" width="1" height="12"/><rect class="tick" x="437.5" y="278" width="1" height="12"/><rect class="tick" x="446.5" y="278" width="1" height="12"/><rect class="tick" x="455.5" y="278" width="1" height="12"/></g>
+              <text x="24" y="30" class="axis">Where the moving object is</text><text x="24" y="214" class="axis">Milliseconds each film frame stays up</text><text x="24" y="316" class="axis">Screen refreshes</text>
+            </svg>
+          </div>
+          <fieldset class="steps"><legend>A 24 fps film on your screen</legend>
+            <input type="radio" name="demimedia" id="demimedia-1" class="s1" checked><label for="demimedia-1">60 Hz</label>
+            <input type="radio" name="demimedia" id="demimedia-2" class="s2"><label for="demimedia-2">120 Hz</label>
+            <input type="radio" name="demimedia" id="demimedia-3" class="s3"><label for="demimedia-3">144 Hz</label>
+          </fieldset>
+          <div class="notes">
+            <p class="n1">60 doesn’t divide evenly by 24. Frames stay up for 3 refreshes, then 2, so a steady pan speeds up and slows down 12 times a second.</p>
+            <p class="n2">Every film frame gets exactly 5 refreshes, about 42 ms. The steps are even and motion looks the way it was shot.</p>
+            <p class="n3">Six refreshes for every frame, again about 42 ms each.</p>
+          </div>
+          <figcaption>Playback arithmetic for exactly 24 fps, not a measurement of DemiMedia. Many films run at 23.976 fps, which drifts slowly against these rates.</figcaption>
+        </figure>
+        <!-- /model:demimedia -->
+        <details class="product-details">
+          <summary>More about DemiMedia, with a screenshot</summary>
+          <p>You choose the result you want, such as faithful picture or smoother motion. DemiMedia shows what you requested, what it planned and what the player actually reported, and shows when playback had to change path.</p>
+          <dl class="facts"><div><dt>Runs on</dt><dd>Windows 11 x64</dd></div></dl>
+          <figure class="plate plate-demimedia">
           <picture>
-          <img src="assets/captures/dm-player-details-1600.webp" srcset="assets/captures/dm-player-details-800.webp 800w, assets/captures/dm-player-details-1600.webp 1600w" sizes="(min-width: 54rem) 46vw, 92vw" width="1600" height="900" alt="DemiMedia playing a generated colour-bar test clip with its Playback details panel open, listing the source, what was requested, what was planned and what the player observed, ending with Health: Healthy." loading="lazy" decoding="async">
+          <img src="assets/captures/dm-player-details-1600.webp" srcset="assets/captures/dm-player-details-800.webp 800w, assets/captures/dm-player-details-1600.webp 1600w" sizes="(min-width: 54rem) 36vw, 92vw" width="1600" height="900" alt="DemiMedia playing a generated colour-bar test clip with its Playback details panel open, listing the source, what was requested, what was planned and what the player observed, ending with Health: Healthy." loading="lazy" decoding="async">
           </picture>
           <figcaption>A generated test clip playing, 23 Sep 2026, with Playback details open: requested, planned and observed kept apart. Build <span class="machine">90e0a87</span>, now on main; not yet released. </figcaption>
         </figure>
-        <details class="product-details">
-          <summary>About DemiMedia</summary>
-          <p>You choose the result you want, such as faithful picture or smoother motion. DemiMedia shows what you requested, what it planned and what the player actually reported, and shows when playback had to change path.</p>
-          <dl class="facts"><div><dt>Runs on</dt><dd>Windows 11 x64</dd></div></dl>
         </details>
       </article>
 
       <article class="product product-curb" aria-labelledby="curb-title">
         <div class="product-text">
           <h3 id="curb-title">CurbCheck TO</h3>
-          <p class="job">Check the signs that matter before ending a FLEX trip in Toronto.</p>
+          <p class="job">See what Toronto’s parking rules say about a curb before you end a car-share trip there.</p>
           <p class="product-state">Development preview · Mobile · No public release</p>
           <p class="links"><a href="/curbcheck-to/">Explore CurbCheck TO</a></p>
         </div>
-        <div class="plate"><img src="/assets/social/curbcheck-to.png" width="1200" height="630" loading="lazy" alt="Illustrated street with a permit sign and a curb that needs a closer look."></div>
+        <!-- model:curb -->
+        <figure class="model model-curb">
+          <div class="stage" role="img" aria-label="An invented block, 90 metres long, seen from across the street, with a corner, a hydrant, a permit sign, an alternate-side sign and a rush-hour sign. Each stretch of curb is marked not allowed or check the signs.">
+            <svg viewBox="0 0 480 340" aria-hidden="true" focusable="false">
+              <polygon class="road" points="-54.9,327.1 431.9,327.1 475.9,254.5 -10.9,254.5"/><polygon class="lane" points="9.9,298.2 32.6,298.2 33.6,296.5 10.9,296.5"/><polygon class="lane" points="57.7,298.2 80.4,298.2 81.4,296.5 58.7,296.5"/><polygon class="lane" points="105.4,298.2 128.2,298.2 129.2,296.5 106.4,296.5"/><polygon class="lane" points="153.2,298.2 176,298.2 177,296.5 154.2,296.5"/><polygon class="lane" points="201,298.2 223.8,298.2 224.8,296.5 202,296.5"/><polygon class="lane" points="248.8,298.2 271.5,298.2 272.5,296.5 249.8,296.5"/><polygon class="lane" points="296.6,298.2 319.3,298.2 320.3,296.5 297.6,296.5"/><polygon class="lane" points="344.3,298.2 367.1,298.2 368.1,296.5 345.3,296.5"/><polygon class="lane" points="392.1,298.2 414.9,298.2 415.9,296.5 393.1,296.5"/><polygon class="zebra" points="-11.5,292.9 1.3,292.9 3.5,289.3 -9.3,289.3"/><polygon class="zebra" points="-7.1,285.6 5.7,285.6 7.9,282 -4.9,282"/><polygon class="zebra" points="-2.7,278.4 10.1,278.4 12.3,274.8 -0.5,274.8"/><polygon class="zebra" points="1.7,271.1 14.5,271.1 16.7,267.5 3.9,267.5"/><polygon class="zebra" points="6.1,263.9 18.9,263.9 21.1,260.2 8.3,260.2"/><polygon class="zebra" points="10.5,256.6 23.3,256.6 25.5,253 12.7,253"/>
+              <polygon class="walk" points="36.4,234.9 459.6,234.9 475.2,209.2 52,209.2"/><polyline class="joint" points="36.4,234.9 52,209.2"/><polyline class="joint" points="63.7,234.9 79.3,209.2"/><polyline class="joint" points="91,234.9 106.6,209.2"/><polyline class="joint" points="118.3,234.9 133.9,209.2"/><polyline class="joint" points="145.6,234.9 161.2,209.2"/><polyline class="joint" points="172.9,234.9 188.5,209.2"/><polyline class="joint" points="200.2,234.9 215.8,209.2"/><polyline class="joint" points="227.5,234.9 243.1,209.2"/><polyline class="joint" points="254.8,234.9 270.4,209.2"/><polyline class="joint" points="282.1,234.9 297.7,209.2"/><polyline class="joint" points="309.4,234.9 325,209.2"/><polyline class="joint" points="336.7,234.9 352.3,209.2"/><polyline class="joint" points="364,234.9 379.6,209.2"/><polyline class="joint" points="391.3,234.9 406.9,209.2"/><polyline class="joint" points="418.6,234.9 434.2,209.2"/><polyline class="joint" points="445.9,234.9 461.5,209.2"/>
+              <g class="curb no1 no2 no3 no4"><polygon class="top" points="31.6,245.5 69.4,245.5 75.8,234.9 38,234.9"/><polygon class="face" points="31.6,245.5 69.4,245.5 69.4,254.1 31.6,254.1"/></g><g class="curb check1 check2 check3 check4"><polygon class="top" points="72.5,245.5 169.5,245.5 175.9,234.9 78.9,234.9"/><polygon class="face" points="72.5,245.5 169.5,245.5 169.5,254.1 72.5,254.1"/></g><g class="curb no1 no2 no3 no4"><polygon class="top" points="172.6,245.5 196.8,245.5 203.2,234.9 179,234.9"/><polygon class="face" points="172.6,245.5 196.8,245.5 196.8,254.1 172.6,254.1"/></g><g class="curb check1 check2 check3 no4"><polygon class="top" points="199.9,245.5 292.3,245.5 298.7,234.9 206.3,234.9"/><polygon class="face" points="199.9,245.5 292.3,245.5 292.3,254.1 199.9,254.1"/></g><g class="curb no1 no2 no3 no4"><polygon class="top" points="295.5,245.5 383.3,245.5 389.7,234.9 301.9,234.9"/><polygon class="face" points="295.5,245.5 383.3,245.5 383.3,254.1 295.5,254.1"/></g><g class="curb check1 check2 check3 check4"><polygon class="top" points="386.5,245.5 437.9,245.5 444.3,234.9 392.9,234.9"/><polygon class="face" points="386.5,245.5 437.9,245.5 437.9,254.1 386.5,254.1"/></g><path class="tick" d="M30 258.4v12"/><text x="30" y="285.4" class="m" text-anchor="start">0</text><path class="tick" d="M75.5 258.4v7"/><path class="tick" d="M121 258.4v7"/><path class="tick" d="M166.5 258.4v7"/><text x="166.5" y="285.4" class="m" text-anchor="middle">30 m</text><path class="tick" d="M212 258.4v7"/><path class="tick" d="M257.5 258.4v12"/><path class="tick" d="M303 258.4v7"/><text x="303" y="285.4" class="m" text-anchor="middle">60 m</text><path class="tick" d="M348.5 258.4v7"/><path class="tick" d="M394 258.4v7"/><path class="tick" d="M439.5 258.4v7"/><text x="439.5" y="285.4" class="m" text-anchor="middle">90 m</text>
+              <g class="hydrant" transform="translate(194.7 233.5)"><path d="M-6 0h12v-4h-2v-15h2v-4h-2a4.5 4.5 0 0 0-9 0h-2v4h2v15h-2z"/><path class="cap" d="M-8.5-14h4v5h-4zM4.500-14h4v5h-4z"/></g><path class="pole" d="M117.4 233.5V102.1"/><g transform="translate(117.4 102.1) scale(1.62)"><rect class="plate-s permit" x="-25" y="-6" width="50" height="46" rx="3"/><text x="0" y="7" class="sgn" text-anchor="middle">EXCEPT</text><text x="0" y="16" class="sgn" text-anchor="middle">BY PERMIT</text><path class="arr" d="M-13 33H13M-8 29l-5 4 5 4M8 29l5 4-5 4"/></g><path class="pole" d="M253.9 233.5V102.1"/><g transform="translate(253.9 102.1) scale(1.62)"><rect class="plate-s " x="-23" y="-6" width="46" height="60" rx="3"/><circle class="ban" cx="0" cy="8" r="9"/><path class="banbar" d="M-6.4 1.6L6.4 14.4"/><text x="0" y="13" class="pee" text-anchor="middle">P</text><text x="0" y="29" class="sgn" text-anchor="middle">16TH–31ST</text><text x="0" y="38" class="sgn" text-anchor="middle">OF MONTH</text><path class="arr" d="M-13 47H13M-8 43l-5 4 5 4M8 43l5 4-5 4"/></g><path class="pole" d="M349.4 233.5V102.1"/><g transform="translate(349.4 102.1) scale(1.62)"><rect class="plate-s " x="-23" y="-6" width="46" height="60" rx="3"/><circle class="ban" cx="0" cy="8" r="9"/><path class="banbar" d="M-6.4 1.6L6.4 14.4"/><text x="0" y="13" class="pee" text-anchor="middle">P</text><text x="0" y="29" class="sgn" text-anchor="middle">4–6 PM</text><text x="0" y="38" class="sgn" text-anchor="middle">MON–FRI</text><path class="arr" d="M-13 47H13M-8 43l-5 4 5 4M8 43l5 4-5 4"/></g>
+              <g class="when w1"><text x="20" y="32" class="hour">2 pm</text><text x="460" y="32" class="day" text-anchor="end">Tue 7 July</text></g><g class="when w2"><text x="20" y="32" class="hour">5 pm</text><text x="460" y="32" class="day" text-anchor="end">Tue 7 July</text></g><g class="when w3"><text x="20" y="32" class="hour">2 pm</text><text x="460" y="32" class="day" text-anchor="end">Tue 14 July</text></g><g class="when w4"><text x="20" y="32" class="hour">2 pm</text><text x="460" y="32" class="day" text-anchor="end">Thu 16 July</text></g>
+            </svg>
+            <ul class="legend" aria-hidden="true"><li class="k-no">Not allowed</li><li class="k-check">Check the signs</li></ul>
+          </div>
+          <fieldset class="steps"><legend>Pick a time in July</legend>
+            <input type="radio" name="curb" id="curb-1" class="s1" checked><label for="curb-1"><span>Tue 7th</span> <span>2 pm</span></label>
+            <input type="radio" name="curb" id="curb-2" class="s2"><label for="curb-2"><span>Tue 7th</span> <span>5 pm</span></label>
+            <input type="radio" name="curb" id="curb-3" class="s3"><label for="curb-3"><span>Tue 14th</span> <span>2 pm</span></label>
+            <input type="radio" name="curb" id="curb-4" class="s4"><label for="curb-4"><span>Thu 16th</span> <span>2 pm</span></label>
+          </fieldset>
+          <div class="notes">
+            <p class="n1">The corner and the hydrant are out, with or without a sign. So is the 4 to 6 pm stretch, even at 2 pm: a trip can’t end where another restriction is posted.</p>
+            <p class="n2">The rush-hour sign is now in force. The answer for that stretch was already no.</p>
+            <p class="n3">The alternate-side stretch is fine today. The car could sit there for up to 72 hours, though, and the side switches on the 16th, so the app warns you.</p>
+            <p class="n4">It’s the 16th, and the alternate-side stretch is out.</p>
+          </div>
+          <figcaption>An invented block. The markings came from running the app’s own rule code (development build <span class="machine">bb16d82</span>) on it. The best answer that build gives is “check the signs”.</figcaption>
+        </figure>
+        <!-- /model:curb -->
         <details class="product-details">
-          <summary>About CurbCheck TO</summary>
-          <p>Compare mapped restrictions and permit hours with the signs on your side of the street. Coverage is incomplete. Check Communauto’s current rules before leaving the car.</p>
+          <summary>More about CurbCheck TO</summary>
+          <p>It’s an aid, and the posted signs and your car-share operator’s own app always decide. Coverage is incomplete. CurbCheck TO isn’t affiliated with the City of Toronto or any car-share operator.</p>
         </details>
       </article>
     </section>
@@ -218,13 +351,14 @@
     </section>
     <section class="shell reader" id="about">
       <h2>About ALLUSIONS</h2>
-      <p>Jidan Khan builds independent software for bookmaking, local AI, media and everyday computing. Each project starts with a task you can try on your own equipment.</p>
+      <p>ALLUSIONS is the name Jidan Khan puts on independent software. Each project starts with an ordinary problem, like printing a book at home, swapping two games that won’t both fit on a laptop, or working out whether a curb is legal.</p>
+      <p>You can find Jidan on <a href="https://www.linkedin.com/in/jidankhan/">LinkedIn</a> and the public code on <a href="https://github.com/allusionsafk">GitHub</a>.</p>
     </section>
   </main>
 
   <footer class="footer shell">
     <p class="footer-mark">ALLUSIONS</p>
-    <p>No advertising trackers or behavioural profiling on this site.</p>
+    <p>© 2026 Jidan Khan. This site sets no cookies and has no trackers.</p>
     <nav aria-label="Footer navigation">
       <a href="https://github.com/allusionsafk">@allusionsafk on GitHub</a>
       <a href="#main">Back to top</a>

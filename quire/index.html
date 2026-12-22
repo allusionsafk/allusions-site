@@ -22,6 +22,7 @@
   <title>Quire · print and bind a real book at home</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/quire/quire.css">
+  <link rel="stylesheet" href="/assets/models.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,7 +61,7 @@
     <section class="chapter" aria-labelledby="bind-title">
       <div class="wrap chapter-grid">
         <div class="chapter-copy">
-          <h2 id="bind-title">Choose how it will be bound. Quire does the arithmetic.</h2>
+          <h2 id="bind-title">Pick a binding and see where every page goes.</h2>
           <p>Fold and sew sections, cut and stack, a one-fold booklet, single sheets, a pocket book four to a side, or Japanese stab binding. Quire puts every page on the right side of the right sheet, compensates for paper creeping outward in a fold, and labels each sheet with its section and place.</p>
           <p>The preview shows where each page is placed on the front and back of the imposed PDF. Print a test at Actual size (100%) to check alignment and margins on your printer before printing the whole book. The guide shows which way to feed the paper, how to fold and where to staple or sew.</p>
         </div>
@@ -75,10 +76,47 @@
       </div>
     </section>
 
+    <section class="chapter" aria-labelledby="fold-title">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy">
+          <h2 id="fold-title">Why page 8 sits beside page 1.</h2>
+          <p>In a folded booklet the outside sheet carries the first page and the last. Every sheet inside it takes the next pair in. Get one wrong and the book reads out of order.</p>
+          <p>Step through an eight-page booklet here. The red thread runs across all eight pages, and it only joins up when they are in the right places. To try it on paper, <a href="https://allusions-quire.pages.dev/practice/">print the practice booklet</a>.</p>
+        </div>
+        <!-- model:fold -->
+        <figure class="model model-fold">
+          <div class="stage" role="img" aria-label="Two sheets of paper, printed on both sides, nest and fold into an eight-page booklet. A red thread drawn across all eight pages joins up once the pages are in order.">
+            <div class="bench"><div class="booklet">
+              <div class="page l1 sheet1" data-leaf="1/2"><span class="recto p1">1</span><span class="verso p2">2</span></div>
+              <div class="page l2 sheet2" data-leaf="3/4"><span class="recto p3">3</span><span class="verso p4">4</span></div>
+              <div class="page l3 sheet2" data-leaf="5/6"><span class="recto p5">5</span><span class="verso p6">6</span></div>
+              <div class="page l4 sheet1" data-leaf="7/8"><span class="recto p7">7</span><span class="verso p8">8</span></div>
+            </div></div>
+          </div>
+          <fieldset class="steps"><legend>Fold the booklet</legend>
+            <input type="radio" name="fold" id="fold-1" class="s1"><label for="fold-1">Fronts</label>
+            <input type="radio" name="fold" id="fold-2" class="s2"><label for="fold-2">Backs</label>
+            <input type="radio" name="fold" id="fold-3" class="s3"><label for="fold-3">Nest</label>
+            <input type="radio" name="fold" id="fold-4" class="s4"><label for="fold-4">Fold</label>
+            <input type="radio" name="fold" id="fold-5" class="s5"><label for="fold-5">Read</label>
+          </fieldset>
+          <div class="notes">
+            <p class="n1">Sheet 1 prints page 8 beside page 1. Sheet 2 prints 6 beside 3. The red thread is one line across the whole book, so here it looks cut up.</p>
+            <p class="n2">Turn both sheets over. Page 2 is behind 1, and 7 is behind 8. On the second sheet, 4 and 5 already meet.</p>
+            <p class="n3">Lay sheet 2 inside sheet 1, with 4 and 5 facing up.</p>
+            <p class="n4">Fold both sheets together. Page 1 comes out on top.</p>
+            <p class="n5">Staple through the fold and open it. The pages run from 1 to 8 and the thread is whole again.</p>
+          </div>
+          <figcaption>A working diagram of an eight-page booklet. Quire works out the same page order for longer books and other bindings.</figcaption>
+        </figure>
+        <!-- /model:fold -->
+      </div>
+    </section>
+
     <section class="chapter" id="design" aria-labelledby="design-title">
       <div class="wrap chapter-grid chapter-grid-wide">
         <div class="chapter-copy">
-          <h2 id="design-title">A typeset book, not a printout.</h2>
+          <h2 id="design-title">Typeset an EPUB as a book.</h2>
           <p>Give Quire an EPUB and it sets the text as a book: a style to start from, a page size from A6 to Royal, the fonts on your PC, chapter openings with drop caps or a large numeral, justified text with real hyphenation.</p>
           <p>Page numbers follow book custom: roman numerals in the front matter, 1 at the first chapter, and none on blank, title or chapter-opening pages. Running heads carry the title, the author or the chapter.</p>
         </div>
@@ -99,7 +137,7 @@
     <section class="chapter" id="parts" aria-labelledby="parts-title">
       <div class="wrap chapter-grid chapter-grid-wide">
         <div class="chapter-copy">
-          <h2 id="parts-title">The parts a real book has.</h2>
+          <h2 id="parts-title">Add a title page, contents and the rest.</h2>
           <p>Tick the parts you want and Quire builds them in the usual order: half title, title page, a copyright page filled from the EPUB's details, dedication, epigraph and contents; acknowledgments, about the author, ruled pages for notes and a colophon at the back.</p>
           <p>Each part opens on a right-hand page, with blank pages added where a book needs them. The contents lists real page numbers: Quire lays the book out, reads where every chapter landed, and checks again until the numbers stop changing.</p>
           <p>Printing a long series? Choose a chapter range and a volume name, or let Quire split the book between chapters by thickness.</p>
@@ -133,7 +171,7 @@
 
     <section class="credits" aria-labelledby="credits-title">
       <div class="wrap credits-roll">
-        <h2 id="credits-title">What it does, and what it does not claim</h2>
+        <h2 id="credits-title">What it does, and what we haven’t tested</h2>
         <div class="credit">
           <h3>Does</h3>
           <p>Imposes PDF and EPUB books for six binding methods, with fold-creep compensation and section labels</p>
@@ -143,10 +181,10 @@
           <p>Checks the printer driver's paper, duplex and flip-edge settings, and stops if the driver's own booklet mode would scramble the pages</p>
         </div>
         <div class="credit credit-not">
-          <h3>Does not claim</h3>
-          <p>That a printed, folded or trimmed book has been verified on paper by its tests; physical printing and binding are checked by hand, not by the release gate</p>
+          <h3>Not tested or not included</h3>
+          <p>The automated tests stop at the PDF. Printing, folding and trimming are checked by hand, so test a few sheets on your own printer first.</p>
           <p>The download is unsigned. Windows may show a warning when you open it.</p>
-          <p>Permission to redistribute the application or third-party cover art.</p>
+          <p>The download doesn’t include permission to redistribute Quire or anyone else’s cover art.</p>
         </div>
       </div>
     </section>
@@ -175,7 +213,7 @@
   <footer class="foot">
     <div class="wrap foot-row">
       <p>Quire · status as of 16 November 2026 · <a href="/quire/captures/PROVENANCE.md">How these captures were made</a></p>
-      <p>Built by <a href="/">ALLUSIONS</a> · independent software by Jidan</p>
+      <p>Built by <a href="/">ALLUSIONS</a> · independent software by Jidan Khan</p>
     </div>
     <div class="wrap"><nav class="studio-links" aria-label="Studio links"><a href="/">All products</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/licenses/">Licenses</a> <a href="/security/">Security</a> <a href="/accessibility/">Accessibility</a> <a href="/support/">Support</a> <a href="https://www.linkedin.com/in/jidankhan/">Jidan Khan on LinkedIn</a></nav></div>
   </footer>

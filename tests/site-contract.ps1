@@ -13,6 +13,9 @@ $requiredFiles = @(
     '404.html',
     '_headers',
     'robots.txt',
+    '.well-known/security.txt',
+    'assets/models.css',
+    'assets/models/thread.svg',
     'README.md',
     'PRODUCT.md',
     'DESIGN.md',
@@ -70,8 +73,16 @@ if (Test-Path -LiteralPath $indexPath) {
         Assert-True ($contents.Contains($link)) "$($entry.Name) must link directly to its product page and show its job and status in the opening list"
     }
     Assert-True ($html.Contains('href="https://allusions-quire.pages.dev/practice/"') -and $html.Contains('href="https://allusions-quire.pages.dev/tools/booklet-calculator/"')) 'Practice and planning actions missing'
-    $pairs = [regex]::Matches($html,'<div class="leaf"><span>([1-8])</span></div><div class="leaf"><span>([1-8])</span></div>')
-    Assert-True ((($pairs | ForEach-Object { $_.Groups[1].Value + $_.Groups[2].Value }) -join ',') -eq '81,27,63,45') 'Booklet faces must match eight-page saddle imposition'
+    # The folded model has four leaves. Sheet 1 is leaves 1/2 and 7/8, sheet 2 is 3/4 and 5/6: fronts 8|1 and 6|3, backs 2|7 and 4|5.
+    $leaves = [regex]::Matches($html,'class="page l\d sheet(\d)" data-leaf="(\d/\d)"')
+    Assert-True ((($leaves | ForEach-Object { $_.Groups[1].Value + ':' + $_.Groups[2].Value }) -join ',') -eq '1:1/2,2:3/4,2:5/6,1:7/8') 'Booklet leaves must match eight-page saddle imposition'
+    # Five products are shown by a model on the homepage, plus the booklet at the top. Each says it is a diagram, never a capture.
+    $models = [regex]::Matches($html, '(?s)<figure class="model.*?</figure>')
+    Assert-True ($models.Count -eq 6) 'Homepage must carry the six product models'
+    foreach ($model in $models) {
+        Assert-True ($model.Value -notmatch '<img|captures/' -and $model.Value -match '<figcaption>[^<]*(?:diagram|invented|arithmetic)') 'A model must say it is a diagram and must not borrow a capture'
+        Assert-True ($model.Value -match 'role="img" aria-label="[^"]{80,}"' -and $model.Value -match '<legend>') 'A model needs a text description and a named control'
+    }
     # The catalogue retains direct actions and native disclosure without JavaScript.
     Assert-True ([regex]::Matches($html, '<article class="product product-').Count -eq 6) 'Homepage must present six products'
     Assert-True ([regex]::Matches($html, '<details class="product-details">').Count -eq 6) 'Each product must retain the optional description and compatibility'
@@ -83,7 +94,7 @@ if (Test-Path -LiteralPath $indexPath) {
         Assert-True ($page.Contains('href="https://www.linkedin.com/in/jidankhan/"')) "Founder link missing on $route"
         Assert-True ($page -notmatch '<script|storage is full|stops if a file changes|Nothing is published until|It does not record') "Unsafe or unsupported claim on $route"
         if ($route -eq 'curbcheck-to') {
-            Assert-True ($page -match 'OpenStreetMap' -and $page -match 'Open Government Licence' -and $page -match 'No public release' -and $page -notmatch 'github.com/allusionsafk/curbcheck|href="[^"]*download') 'Preview boundaries'
+            Assert-True ($page -match 'OpenStreetMap' -and $page -match 'Open Government Licence' -and $page -match 'No public release' -and $page -match 'posted signs and your operator' -and $page -notmatch '(?i)communauto' -and $page -notmatch 'github.com/allusionsafk/curbcheck|href="[^"]*download') 'Preview boundaries'
         }
     }
     $quirePagePath = Join-Path $siteRoot 'quire/index.html'
@@ -120,7 +131,7 @@ if (Test-Path -LiteralPath $indexPath) {
     # Real captures only: every product image exists, has text and dimensions, and says which build it shows.
     $provenancePath = Join-Path $siteRoot 'assets/captures/PROVENANCE.md'
     $provenance = if (Test-Path -LiteralPath $provenancePath) { Get-Content -LiteralPath $provenancePath -Raw } else { '' }
-    $figures = [regex]::Matches($html, '(?s)<figure[^>]*>.*?</figure>')
+    $figures = [regex]::Matches($html, '(?s)<figure class="plate[^>]*>.*?</figure>')
     Assert-True ($figures.Count -eq 5) 'Each product must show exactly one real capture'
     foreach ($figure in $figures) {
         $img = [regex]::Match($figure.Value, '<img[^>]+>').Value
@@ -175,7 +186,7 @@ if (Test-Path -LiteralPath $headersPath) {
 
 # Product pages hosted in this repository: each is a real, separate page with its own stylesheet,
 # real captures listed in its own PROVENANCE.md, and the same CSP and no-script rules.
-foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'valclips'; Title = 'ValClips' }, @{ Dir = 'quire'; Title = 'Quire' }, @{ Dir = 'castling'; Title = 'Castling' })) {
+foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'valclips'; Title = 'ValClips' }, @{ Dir = 'quire'; Title = 'Quire' }, @{ Dir = 'castling'; Title = 'Castling' }, @{ Dir = 'curbcheck-to'; Title = 'CurbCheck TO' })) {
     $page = Join-Path $siteRoot "$($product.Dir)/index.html"
     Assert-True (Test-Path -LiteralPath $page) "$($product.Title) page is missing"
     if (-not (Test-Path -LiteralPath $page)) { continue }
@@ -188,7 +199,7 @@ foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'va
         Assert-True ($p -match 'tested on one phone, a Galaxy S26 Ultra' -and $p -match 'The app is unsigned') 'Castling must name the one phone it was tested on and say the download is unsigned'
         Assert-True ($p -match 'href="https://github\.com/allusionsafk/castling/releases/download/v([\d.]+)/Castling-\1-windows\.zip"' -and $p -match '<dt>SHA-256</dt><dd><span class="machine">[0-9a-f]{64}<') 'Castling must link its own release and give the SHA-256'
         Assert-True ([regex]::Matches($p, '(?s)<figcaption>[^<]*simulated').Count -eq 2) 'Every Castling capture with a phone must say it is simulated'
-        Assert-True ([regex]::Matches($p, '(?s)<figcaption>[^<]*no phone connected').Count -eq 1 -and [regex]::Matches($p, '<figcaption>').Count -eq 3) 'The connection guide capture must say no phone is connected'
+        Assert-True ([regex]::Matches($p, '(?s)<figcaption>[^<]*no phone connected').Count -eq 1 -and [regex]::Matches($p, '<figure class="window').Count -eq 3) 'The connection guide capture must say no phone is connected'
     }
     $prov = Join-Path $siteRoot "$($product.Dir)/captures/PROVENANCE.md"
     $provText = if (Test-Path -LiteralPath $prov) { Get-Content -LiteralPath $prov -Raw } else { '' }
@@ -198,7 +209,7 @@ foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'va
     Assert-True ($p -match ('href="/{0}/{0}\.css"' -f $product.Dir)) "$($product.Title) page must use its own stylesheet"
     Assert-True ($p -match 'href="/"') "$($product.Title) page must link back to the studio"
     Assert-True ($p -match 'status as of \d{1,2} \w+ \d{4}') "$($product.Title) page must date its status"
-    foreach ($figure in [regex]::Matches($p, '(?s)<figure[^>]*>.*?</figure>')) {
+    foreach ($figure in [regex]::Matches($p, '(?s)<figure(?! class="(?:model|scale))[^>]*>.*?</figure>')) {
         $img = [regex]::Match($figure.Value, '<img[^>]+>').Value
         Assert-True ($img -match 'alt="[^"]{40,}"' -and $img -match 'width="\d+"' -and $img -match 'height="\d+"') "$($product.Title) capture needs alt text and dimensions: $img"
         Assert-True ($figure.Value -match '<figcaption>') "$($product.Title) capture needs a caption"

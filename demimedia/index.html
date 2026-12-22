@@ -23,6 +23,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/demimedia/demimedia.css">
+  <link rel="stylesheet" href="/assets/models.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,9 +42,9 @@
   <main id="main">
     <section class="open" aria-labelledby="open-title">
       <div class="wrap open-copy">
-        <h1 id="open-title">Let the picture lead.</h1>
+        <h1 id="open-title">A quiet film player for Windows.</h1>
         <div class="open-side">
-          <p class="lede">DemiMedia is a Windows film player built so the picture leads. You choose the result you want; it plans how to get there on your hardware, and it keeps the details one step away.</p>
+          <p class="lede">Say how you want a film to look and DemiMedia works out how to do it on your PC. The controls get out of the way while you watch, and a details panel tells you what the player is really doing.</p>
           <p class="state">In development · no release yet · <a href="https://github.com/allusionsafk/adaptive-media">Follow development on GitHub</a></p>
         </div>
       </div>
@@ -55,8 +56,8 @@
 
     <section class="chapter chapter-start" aria-labelledby="start-title">
       <div class="wrap start-grid">
-        <h2 id="start-title">It starts quiet, too.</h2>
-        <p>One question before anything else: what do you want to watch? A file, a folder or a stream. Everything else waits one step away.</p>
+        <h2 id="start-title">Open a film.</h2>
+        <p>The start screen asks what you want to watch: a file, a folder or a stream.</p>
       </div>
       <figure class="screen screen-open">
         <picture>
@@ -70,9 +71,9 @@
     <section class="chapter" id="choose" aria-labelledby="choose-title">
       <div class="wrap chapter-grid">
         <div class="chapter-copy">
-          <h2 id="choose-title">Choose the result, not the settings.</h2>
+          <h2 id="choose-title">Say how you want it to look.</h2>
           <p>Pick what you want from the picture: preserve the original look, improve detail, make motion smoother, clean up compression and banding, or a balanced improvement. Smart Fill can also reframe eligible video using source pixels only. Then say how strong, and whether to favour efficiency or quality.</p>
-          <p>There are four starting points: Automatic, Reference, Enhanced and Compatibility. The implementation parameters stay one level deeper.</p>
+          <p>There are four starting points: Automatic, Reference, Enhanced and Compatibility. The detailed settings are one level down if you want them.</p>
         </div>
         <figure class="screen">
           <picture>
@@ -101,11 +102,43 @@
       </div>
     </section>
 
+    <section class="chapter" aria-labelledby="cadence-title">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy">
+          <h2 id="cadence-title">Why a slow pan looks jerky at 60 Hz.</h2>
+          <p>Most films are shot at 24 frames a second. A 60 Hz screen can’t give each of those frames the same amount of time, so slow camera moves look slightly uneven. Try the other two rates to see the difference.</p>
+          <p>DemiMedia tells you whether it is leaving motion alone or changing it.</p>
+        </div>
+        <!-- model:demimedia -->
+        <figure class="model model-demimedia">
+          <div class="stage" role="img" aria-label="Eight frames of a 24 frames-per-second film. On a 60 hertz screen the frames are held for 50 and 33 milliseconds in turn. At 120 and 144 hertz every frame is held for 42 milliseconds.">
+            <svg viewBox="0 0 480 340" aria-hidden="true" focusable="false">
+              <polyline class="ideal" points="24,190 456,40"/>
+              <g class="rate hz60"><polyline class="stair" points="24,180.6 88.8,180.6 88.8,161.9 132,161.9 132,143.1 196.8,143.1 196.8,124.4 240,124.4 240,105.6 304.8,105.6 304.8,86.9 348,86.9 348,68.1 412.8,68.1 412.8,49.4 456,49.4"/><rect class="hold long" x="25" y="222" width="62.8" height="44" rx="2"/><text x="56.4" y="250" class="ms" text-anchor="middle">50</text><rect class="hold short" x="89.8" y="222" width="41.2" height="44" rx="2"/><text x="110.4" y="250" class="ms" text-anchor="middle">33</text><rect class="hold long" x="133" y="222" width="62.8" height="44" rx="2"/><text x="164.4" y="250" class="ms" text-anchor="middle">50</text><rect class="hold short" x="197.8" y="222" width="41.2" height="44" rx="2"/><text x="218.4" y="250" class="ms" text-anchor="middle">33</text><rect class="hold long" x="241" y="222" width="62.8" height="44" rx="2"/><text x="272.4" y="250" class="ms" text-anchor="middle">50</text><rect class="hold short" x="305.8" y="222" width="41.2" height="44" rx="2"/><text x="326.4" y="250" class="ms" text-anchor="middle">33</text><rect class="hold long" x="349" y="222" width="62.8" height="44" rx="2"/><text x="380.4" y="250" class="ms" text-anchor="middle">50</text><rect class="hold short" x="413.8" y="222" width="41.2" height="44" rx="2"/><text x="434.4" y="250" class="ms" text-anchor="middle">33</text><rect class="tick" x="23.5" y="278" width="1" height="12"/><rect class="tick" x="45.1" y="278" width="1" height="12"/><rect class="tick" x="66.7" y="278" width="1" height="12"/><rect class="tick" x="88.3" y="278" width="1" height="12"/><rect class="tick" x="109.9" y="278" width="1" height="12"/><rect class="tick" x="131.5" y="278" width="1" height="12"/><rect class="tick" x="153.1" y="278" width="1" height="12"/><rect class="tick" x="174.7" y="278" width="1" height="12"/><rect class="tick" x="196.3" y="278" width="1" height="12"/><rect class="tick" x="217.9" y="278" width="1" height="12"/><rect class="tick" x="239.5" y="278" width="1" height="12"/><rect class="tick" x="261.1" y="278" width="1" height="12"/><rect class="tick" x="282.7" y="278" width="1" height="12"/><rect class="tick" x="304.3" y="278" width="1" height="12"/><rect class="tick" x="325.9" y="278" width="1" height="12"/><rect class="tick" x="347.5" y="278" width="1" height="12"/><rect class="tick" x="369.1" y="278" width="1" height="12"/><rect class="tick" x="390.7" y="278" width="1" height="12"/><rect class="tick" x="412.3" y="278" width="1" height="12"/><rect class="tick" x="433.9" y="278" width="1" height="12"/><rect class="tick" x="455.5" y="278" width="1" height="12"/></g><g class="rate hz120"><polyline class="stair" points="24,180.6 78,180.6 78,161.9 132,161.9 132,143.1 186,143.1 186,124.4 240,124.4 240,105.6 294,105.6 294,86.9 348,86.9 348,68.1 402,68.1 402,49.4 456,49.4"/><rect class="hold" x="25" y="222" width="52" height="44" rx="2"/><text x="51" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="79" y="222" width="52" height="44" rx="2"/><text x="105" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="133" y="222" width="52" height="44" rx="2"/><text x="159" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="187" y="222" width="52" height="44" rx="2"/><text x="213" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="241" y="222" width="52" height="44" rx="2"/><text x="267" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="295" y="222" width="52" height="44" rx="2"/><text x="321" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="349" y="222" width="52" height="44" rx="2"/><text x="375" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="403" y="222" width="52" height="44" rx="2"/><text x="429" y="250" class="ms" text-anchor="middle">42</text><rect class="tick" x="23.5" y="278" width="1" height="12"/><rect class="tick" x="34.3" y="278" width="1" height="12"/><rect class="tick" x="45.1" y="278" width="1" height="12"/><rect class="tick" x="55.9" y="278" width="1" height="12"/><rect class="tick" x="66.7" y="278" width="1" height="12"/><rect class="tick" x="77.5" y="278" width="1" height="12"/><rect class="tick" x="88.3" y="278" width="1" height="12"/><rect class="tick" x="99.1" y="278" width="1" height="12"/><rect class="tick" x="109.9" y="278" width="1" height="12"/><rect class="tick" x="120.7" y="278" width="1" height="12"/><rect class="tick" x="131.5" y="278" width="1" height="12"/><rect class="tick" x="142.3" y="278" width="1" height="12"/><rect class="tick" x="153.1" y="278" width="1" height="12"/><rect class="tick" x="163.9" y="278" width="1" height="12"/><rect class="tick" x="174.7" y="278" width="1" height="12"/><rect class="tick" x="185.5" y="278" width="1" height="12"/><rect class="tick" x="196.3" y="278" width="1" height="12"/><rect class="tick" x="207.1" y="278" width="1" height="12"/><rect class="tick" x="217.9" y="278" width="1" height="12"/><rect class="tick" x="228.7" y="278" width="1" height="12"/><rect class="tick" x="239.5" y="278" width="1" height="12"/><rect class="tick" x="250.3" y="278" width="1" height="12"/><rect class="tick" x="261.1" y="278" width="1" height="12"/><rect class="tick" x="271.9" y="278" width="1" height="12"/><rect class="tick" x="282.7" y="278" width="1" height="12"/><rect class="tick" x="293.5" y="278" width="1" height="12"/><rect class="tick" x="304.3" y="278" width="1" height="12"/><rect class="tick" x="315.1" y="278" width="1" height="12"/><rect class="tick" x="325.9" y="278" width="1" height="12"/><rect class="tick" x="336.7" y="278" width="1" height="12"/><rect class="tick" x="347.5" y="278" width="1" height="12"/><rect class="tick" x="358.3" y="278" width="1" height="12"/><rect class="tick" x="369.1" y="278" width="1" height="12"/><rect class="tick" x="379.9" y="278" width="1" height="12"/><rect class="tick" x="390.7" y="278" width="1" height="12"/><rect class="tick" x="401.5" y="278" width="1" height="12"/><rect class="tick" x="412.3" y="278" width="1" height="12"/><rect class="tick" x="423.1" y="278" width="1" height="12"/><rect class="tick" x="433.9" y="278" width="1" height="12"/><rect class="tick" x="444.7" y="278" width="1" height="12"/><rect class="tick" x="455.5" y="278" width="1" height="12"/></g><g class="rate hz144"><polyline class="stair" points="24,180.6 78,180.6 78,161.9 132,161.9 132,143.1 186,143.1 186,124.4 240,124.4 240,105.6 294,105.6 294,86.9 348,86.9 348,68.1 402,68.1 402,49.4 456,49.4"/><rect class="hold" x="25" y="222" width="52" height="44" rx="2"/><text x="51" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="79" y="222" width="52" height="44" rx="2"/><text x="105" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="133" y="222" width="52" height="44" rx="2"/><text x="159" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="187" y="222" width="52" height="44" rx="2"/><text x="213" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="241" y="222" width="52" height="44" rx="2"/><text x="267" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="295" y="222" width="52" height="44" rx="2"/><text x="321" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="349" y="222" width="52" height="44" rx="2"/><text x="375" y="250" class="ms" text-anchor="middle">42</text><rect class="hold" x="403" y="222" width="52" height="44" rx="2"/><text x="429" y="250" class="ms" text-anchor="middle">42</text><rect class="tick" x="23.5" y="278" width="1" height="12"/><rect class="tick" x="32.5" y="278" width="1" height="12"/><rect class="tick" x="41.5" y="278" width="1" height="12"/><rect class="tick" x="50.5" y="278" width="1" height="12"/><rect class="tick" x="59.5" y="278" width="1" height="12"/><rect class="tick" x="68.5" y="278" width="1" height="12"/><rect class="tick" x="77.5" y="278" width="1" height="12"/><rect class="tick" x="86.5" y="278" width="1" height="12"/><rect class="tick" x="95.5" y="278" width="1" height="12"/><rect class="tick" x="104.5" y="278" width="1" height="12"/><rect class="tick" x="113.5" y="278" width="1" height="12"/><rect class="tick" x="122.5" y="278" width="1" height="12"/><rect class="tick" x="131.5" y="278" width="1" height="12"/><rect class="tick" x="140.5" y="278" width="1" height="12"/><rect class="tick" x="149.5" y="278" width="1" height="12"/><rect class="tick" x="158.5" y="278" width="1" height="12"/><rect class="tick" x="167.5" y="278" width="1" height="12"/><rect class="tick" x="176.5" y="278" width="1" height="12"/><rect class="tick" x="185.5" y="278" width="1" height="12"/><rect class="tick" x="194.5" y="278" width="1" height="12"/><rect class="tick" x="203.5" y="278" width="1" height="12"/><rect class="tick" x="212.5" y="278" width="1" height="12"/><rect class="tick" x="221.5" y="278" width="1" height="12"/><rect class="tick" x="230.5" y="278" width="1" height="12"/><rect class="tick" x="239.5" y="278" width="1" height="12"/><rect class="tick" x="248.5" y="278" width="1" height="12"/><rect class="tick" x="257.5" y="278" width="1" height="12"/><rect class="tick" x="266.5" y="278" width="1" height="12"/><rect class="tick" x="275.5" y="278" width="1" height="12"/><rect class="tick" x="284.5" y="278" width="1" height="12"/><rect class="tick" x="293.5" y="278" width="1" height="12"/><rect class="tick" x="302.5" y="278" width="1" height="12"/><rect class="tick" x="311.5" y="278" width="1" height="12"/><rect class="tick" x="320.5" y="278" width="1" height="12"/><rect class="tick" x="329.5" y="278" width="1" height="12"/><rect class="tick" x="338.5" y="278" width="1" height="12"/><rect class="tick" x="347.5" y="278" width="1" height="12"/><rect class="tick" x="356.5" y="278" width="1" height="12"/><rect class="tick" x="365.5" y="278" width="1" height="12"/><rect class="tick" x="374.5" y="278" width="1" height="12"/><rect class="tick" x="383.5" y="278" width="1" height="12"/><rect class="tick" x="392.5" y="278" width="1" height="12"/><rect class="tick" x="401.5" y="278" width="1" height="12"/><rect class="tick" x="410.5" y="278" width="1" height="12"/><rect class="tick" x="419.5" y="278" width="1" height="12"/><rect class="tick" x="428.5" y="278" width="1" height="12"/><rect class="tick" x="437.5" y="278" width="1" height="12"/><rect class="tick" x="446.5" y="278" width="1" height="12"/><rect class="tick" x="455.5" y="278" width="1" height="12"/></g>
+              <text x="24" y="30" class="axis">Where the moving object is</text><text x="24" y="214" class="axis">Milliseconds each film frame stays up</text><text x="24" y="316" class="axis">Screen refreshes</text>
+            </svg>
+          </div>
+          <fieldset class="steps"><legend>A 24 fps film on your screen</legend>
+            <input type="radio" name="demimedia" id="demimedia-1" class="s1" checked><label for="demimedia-1">60 Hz</label>
+            <input type="radio" name="demimedia" id="demimedia-2" class="s2"><label for="demimedia-2">120 Hz</label>
+            <input type="radio" name="demimedia" id="demimedia-3" class="s3"><label for="demimedia-3">144 Hz</label>
+          </fieldset>
+          <div class="notes">
+            <p class="n1">60 doesn’t divide evenly by 24. Frames stay up for 3 refreshes, then 2, so a steady pan speeds up and slows down 12 times a second.</p>
+            <p class="n2">Every film frame gets exactly 5 refreshes, about 42 ms. The steps are even and motion looks the way it was shot.</p>
+            <p class="n3">Six refreshes for every frame, again about 42 ms each.</p>
+          </div>
+          <figcaption>Playback arithmetic for exactly 24 fps, not a measurement of DemiMedia. Many films run at 23.976 fps, which drifts slowly against these rates.</figcaption>
+        </figure>
+        <!-- /model:demimedia -->
+      </div>
+    </section>
+
     <section class="details" id="details" aria-labelledby="details-title">
       <div class="wrap">
         <div class="details-head">
-          <h2 id="details-title">While it plays, the detail stays one step away.</h2>
-          <p>Healthy playback is quiet: no badges, no logs, no controls you did not ask for. Open Playback details and each question gets its own answer.</p>
+          <h2 id="details-title">Find out what the player is doing.</h2>
+          <p>The screen stays clear while playback is healthy. Open Playback details to compare what you asked for with what you got.</p>
         </div>
       </div>
       <figure class="screen screen-wide">
@@ -128,7 +161,7 @@
 
     <section class="credits" aria-labelledby="credits-title">
       <div class="wrap credits-roll">
-        <h2 id="credits-title">What it does, and what it does not claim</h2>
+        <h2 id="credits-title">What it uses, and its limits</h2>
         <div class="credit">
           <h3>Plays through</h3>
           <p>mpv, libplacebo and FFmpeg; automatic MPC-BE fallback is unavailable in the current build</p>
@@ -136,7 +169,7 @@
           <p>Decoded PCM as the safe audio default; HDMI bitstream optional</p>
         </div>
         <div class="credit">
-          <h3>Offers, never silently</h3>
+          <h3>Optional features</h3>
           <p>NVIDIA RTX Video Super Resolution and RTX Video HDR, where the hardware and active display path support them</p>
           <p>Source-only Smart Fill for eligible video, with observed fallback to original framing when analysis is not trustworthy</p>
           <p>Qualified native Dolby Vision Profile 7 processing and Profile 7 to Profile 8.1 conversion for compatibility, with delivery claims kept separate from requests</p>
@@ -171,7 +204,7 @@
   <footer class="foot">
     <div class="wrap foot-row">
       <p>DemiMedia · status as of 25 September 2026 · <a href="/demimedia/captures/PROVENANCE.md">How these captures were made</a></p>
-      <p>Built by <a href="/">ALLUSIONS</a> · independent software by Jidan</p>
+      <p>Built by <a href="/">ALLUSIONS</a> · independent software by Jidan Khan</p>
     </div>
     <div class="wrap"><nav class="studio-links" aria-label="Studio links"><a href="/">All products</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/licenses/">Licenses</a> <a href="/security/">Security</a> <a href="/accessibility/">Accessibility</a> <a href="/support/">Support</a> <a href="https://www.linkedin.com/in/jidankhan/">Jidan Khan on LinkedIn</a></nav></div>
   </footer>

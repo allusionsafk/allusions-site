@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Use the version linked on the product page. Before opening a download, compare its SHA-256 with the published value. In PowerShell, run Get-FileHash .\\Quire.exe using your downloaded filename. A match checks the file contents. These Windows builds are unsigned. Keep Windows protections enabled.">
+  <meta name="description" content="Check an ALLUSIONS download and report a security problem.">
   <link rel="canonical" href="https://allusions.pages.dev/security/">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Security &amp; downloads · ALLUSIONS">
   <meta property="og:url" content="https://allusions.pages.dev/security/">
-  <meta property="og:description" content="Use the version linked on the product page. Before opening a download, compare its SHA-256 with the published value. In PowerShell, run Get-FileHash .\\Quire.exe using your downloaded filename. A match checks the file contents. These Windows builds are unsigned. Keep Windows protections enabled.">
+  <meta property="og:description" content="Check an ALLUSIONS download and report a security problem.">
   <meta property="og:image" content="https://allusions.pages.dev/assets/social/studio.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,9 +24,15 @@
   <header class="shell masthead"><a href="/">ALLUSIONS</a><a href="/#products">Products</a></header>
   <main class="shell reader" id="main">
     <h1>Security &amp; downloads</h1>
-    <p class="lede">Use the version linked on the product page. Before opening a download, compare its SHA-256 with the published value. In PowerShell, run <code>Get-FileHash .\\Quire.exe</code> using your downloaded filename. A match checks the file contents. These Windows builds are unsigned. Keep Windows protections enabled.</p>
-    <p>For AFK AI, <a href="https://github.com/allusionsafk/afk-ai/security/advisories/new">report a vulnerability privately on GitHub</a>.</p>
-    <p>For other products, open the affected public repository on <a href="https://github.com/allusionsafk">GitHub</a> and check Security for its reporting policy or a private reporting option. If neither is available, request a private channel without sharing the issue details. Never post credentials or private files.</p>
+    <p class="lede">Use the download link on the product page, then compare the file’s SHA-256 with the value published beside it.</p>
+    <h2>Check a download</h2>
+    <p>In PowerShell, run <code>Get-FileHash .\Quire.exe</code> with the name of your file. If the values match, you have the file we published. If they don’t, delete it.</p>
+    <p>These Windows builds are unsigned, so Windows may show a warning. Leave Windows’ protections turned on.</p>
+    <h2>Report a problem</h2>
+    <p>For AFK AI, <a href="https://github.com/allusionsafk/afk-ai/security/advisories/new">report it privately on GitHub</a>.</p>
+    <p>The other products don’t have a private reporting form yet. Open an issue in the product’s <a href="https://github.com/allusionsafk">GitHub repository</a> that says only that you have a security report, and wait for a private channel before you share details.</p>
+    <p>Please leave out passwords, keys and private files.</p>
+    <p class="dated">Last updated 22 December 2026.</p>
   </main>
   <footer class="shell"><nav class="studio-links" aria-label="Studio links"><a href="/">All products</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/licenses/">Licenses</a> <a href="/security/">Security</a> <a href="/accessibility/">Accessibility</a> <a href="/support/">Support</a> <a href="https://www.linkedin.com/in/jidankhan/">Jidan Khan on LinkedIn</a></nav></footer>
 </body>
