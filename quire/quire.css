@@ -372,6 +372,10 @@ h2 {
   color: var(--sheet);
 }
 
+.get > p + p {
+  margin-top: 1rem;
+}
+
 .fine {
   margin-top: 0.85rem;
   color: var(--support);
