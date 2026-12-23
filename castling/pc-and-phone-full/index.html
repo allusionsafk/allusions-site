@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to move large folders between a Windows PC and an Android phone when neither has enough free space: by hand in batches, or with Castling doing the checking.">
+  <link rel="canonical" href="https://allusions.pages.dev/castling/pc-and-phone-full/">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PC and phone both full? How to swap big folders · Castling">
+  <meta property="og:url" content="https://allusions.pages.dev/castling/pc-and-phone-full/">
+  <meta property="og:description" content="How to move large folders between a Windows PC and an Android phone when neither has enough free space: by hand in batches, or with Castling doing the checking.">
+  <meta property="og:image" content="https://allusions.pages.dev/assets/social/castling.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Castling: Swap folders in stages. Real screenshot of two folders trading places between a PC and a simulated phone.">
+  <meta name="twitter:image" content="https://allusions.pages.dev/assets/social/castling.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>PC and phone both full? How to swap big folders · Castling</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="shell masthead"><a href="/">ALLUSIONS</a><a href="/castling/">Castling</a></header>
+  <main class="shell reader" id="main">
+    <h1>Swapping big folders when your PC and phone are both full</h1>
+    <p class="lede">You want what’s on the phone on the PC, and what’s on the PC on the phone. Neither has room to take the other’s folder first. You can still do it, by moving a little at a time in both directions.</p>
+    <h2>If you have a spare drive, use it</h2>
+    <p>A USB drive or memory card that can hold one of the folders is the simplest answer. Copy that folder to the drive, swap the other one across, then bring the first one back. You end up with a spare copy too.</p>
+    <p>The rest of this page is for when you don’t have one.</p>
+    <h2>Why a small gap is enough</h2>
+    <p>When you move 1 GB from the PC to the phone, the PC gains 1 GB of room. That’s where the next 1 GB from the phone can go, and that frees the space for the one after it. Two 60 GB folders can trade places this way through a gap of a few gigabytes.</p>
+    <p>The limit is your largest single file. A file has to arrive whole before you can delete the original, so the gap must be at least that big. Photos and music are easy. Some games keep nearly everything in one enormous file, and then you’ll need room for all of it.</p>
+    <h2>Doing it by hand</h2>
+    <ol>
+      <li>Back up anything you can’t replace. You’re about to delete originals.</li>
+      <li>Find the largest file in each folder, and clear a little more than that on the side that will receive it. Leave some room beyond that, because Windows and Android both behave badly on a full disk.</li>
+      <li>Copy one batch from the PC to the phone. Keep it smaller than the free space.</li>
+      <li>Check the copy. Compare the number of files and the total size, and open a few.</li>
+      <li>Delete that batch from the PC, and empty the Recycle Bin. The space isn’t free until you do.</li>
+      <li>Copy a batch from the phone into the room you’ve made. Check it, then delete it from the phone.</li>
+      <li>Repeat until both folders have moved. Write down which batches are done, in case you’re interrupted.</li>
+    </ol>
+    <p>Copy and delete as two separate steps, even though Explorer offers to cut and paste. If the cable slips during a move, it’s hard to tell what arrived.</p>
+    <p>Matching the count and the size catches a copy that stopped early. It doesn’t prove that every byte is right.</p>
+    <h2>Having Castling do it</h2>
+    <p><a href="/castling/">Castling</a> is a free Windows app that does the same thing. It works out an order that fits, copies a piece, reads the copy back from the other side and compares it. Only then does it delete the original. If your largest file won’t fit in the gap, it tells you before it starts.</p>
+    <p>It’s an early preview, tested on one phone, a Galaxy S26 Ultra. It needs Google’s platform-tools, and USB debugging turned on while you swap. Back up both folders first, as you would by hand.</p>
+    <p>Castling keeps 10 GiB free on the PC and 5 GiB on the phone, so the gap it can use is whatever you have beyond that.</p>
+    <h2>Two things to know first</h2>
+    <p><strong>Games.</strong> A PC game won’t run from the phone. You’re storing it there until you want it back, and the launcher may say it’s missing in the meantime.</p>
+    <p><strong>iPhones.</strong> Neither method works well with one, because an iPhone doesn’t let a PC move whole folders in and out. For photos, use the Photos app in Windows.</p>
+    <p><a href="/castling/">See how Castling works</a> or <a href="/castling/#start">download the preview</a>.</p>
+    <p class="dated">Last updated 23 December 2026.</p>
+  </main>
+  <footer class="shell"><nav class="studio-links" aria-label="Studio links"><a href="/">All products</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/licenses/">Licenses</a> <a href="/security/">Security</a> <a href="/accessibility/">Accessibility</a> <a href="/support/">Support</a> <a href="https://www.linkedin.com/in/jidankhan/">Jidan Khan on LinkedIn</a></nav></footer>
+</body>
+</html>

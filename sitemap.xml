@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://allusions.pages.dev/</loc></url>
+  <url><loc>https://allusions.pages.dev/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://allusions.pages.dev/ai/</loc></url>
-  <url><loc>https://allusions.pages.dev/demimedia/</loc></url>
-  <url><loc>https://allusions.pages.dev/valclips/</loc></url>
-  <url><loc>https://allusions.pages.dev/quire/</loc></url>
-  <url><loc>https://allusions.pages.dev/castling/</loc></url>
+  <url><loc>https://allusions.pages.dev/demimedia/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://allusions.pages.dev/valclips/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://allusions.pages.dev/quire/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://allusions.pages.dev/castling/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://allusions.pages.dev/castling/pc-and-phone-full/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://allusions.pages.dev/privacy/</loc></url>
   <url><loc>https://allusions.pages.dev/terms/</loc></url>
   <url><loc>https://allusions.pages.dev/licenses/</loc></url>
   <url><loc>https://allusions.pages.dev/security/</loc></url>
   <url><loc>https://allusions.pages.dev/accessibility/</loc></url>
-  <url><loc>https://allusions.pages.dev/support/</loc></url>
+  <url><loc>https://allusions.pages.dev/support/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://allusions.pages.dev/curbcheck-to/</loc></url>
 </urlset>
