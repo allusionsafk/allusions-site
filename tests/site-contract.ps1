@@ -89,7 +89,7 @@ if (Test-Path -LiteralPath $indexPath) {
     Assert-True ([regex]::Matches($html, '<p class="links"><a href="/(?:ai|demimedia|valclips|quire|castling|curbcheck-to)/"').Count -eq 6) 'Each product must offer a direct product action'
     # The Quire page is where a release is recorded; the studio register must repeat its version,
     # not a literal frozen here (1.2.1 and 1.2.2 shipped while this test still pinned 1.2.0).
-    foreach ($route in @('','quire','castling','valclips','demimedia','curbcheck-to','privacy','security','licenses','support','terms','accessibility')) {
+    foreach ($route in @('','quire','castling','castling/pc-and-phone-full','valclips','demimedia','curbcheck-to','privacy','security','licenses','support','terms','accessibility')) {
         $page = Get-Content (Join-Path $siteRoot ("./" + $route + "/index.html")) -Raw
         Assert-True ($page.Contains('href="https://www.linkedin.com/in/jidankhan/"')) "Founder link missing on $route"
         Assert-True ($page -notmatch '<script|storage is full|stops if a file changes|Nothing is published until|It does not record') "Unsafe or unsupported claim on $route"
@@ -195,6 +195,8 @@ foreach ($product in @(@{ Dir = 'demimedia'; Title = 'DemiMedia' }, @{ Dir = 'va
         Assert-True ($p -match 'no release yet · <a href="https://github.com/allusionsafk/adaptive-media">Follow development on GitHub</a>') 'DemiMedia opening link must describe the development destination'
     }
     if ($product.Dir -ceq 'castling') {
+        # Files are never split (src/plan.rs), so the page must say the largest one has to fit.
+        Assert-True ($p -match 'at least as big as your largest file') 'Castling must say that its largest file has to fit'
         # Castling deletes originals, so the page must say how little it has been tested, and that the download is unsigned.
         Assert-True ($p -match 'tested on one phone, a Galaxy S26 Ultra' -and $p -match 'The app is unsigned') 'Castling must name the one phone it was tested on and say the download is unsigned'
         Assert-True ($p -match 'href="https://github\.com/allusionsafk/castling/releases/download/v([\d.]+)/Castling-\1-windows\.zip"' -and $p -match '<dt>SHA-256</dt><dd><span class="machine">[0-9a-f]{64}<') 'Castling must link its own release and give the SHA-256'

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DemiMedia is a Windows film player in development: the picture leads, you choose the result you want, and it shows what it planned and what the player actually did.">
+  <meta name="description" content="A film player for Windows, in development. Say how you want the picture to look, and DemiMedia shows you what it planned and what the player actually did.">
   <link rel="canonical" href="https://allusions.pages.dev/demimedia/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DemiMedia · a Windows film player">
-  <meta property="og:description" content="The picture leads. You choose the result you want, and DemiMedia shows what it planned and what the player actually did.">
+  <meta property="og:description" content="Say how you want the picture to look, and DemiMedia shows you what it planned and what the player actually did.">
   <meta property="og:url" content="https://allusions.pages.dev/demimedia/">
   <meta property="og:image" content="https://allusions.pages.dev/assets/social/demimedia.png">
   <meta property="og:image:type" content="image/png">
@@ -44,7 +44,7 @@
       <div class="wrap open-copy">
         <h1 id="open-title">A quiet film player for Windows.</h1>
         <div class="open-side">
-          <p class="lede">Say how you want a film to look and DemiMedia works out how to do it on your PC. The controls get out of the way while you watch, and a details panel tells you what the player is really doing.</p>
+          <p class="lede">Say how you want a film to look and DemiMedia works out how to do it on your PC. The controls stay out of the way while you watch. If you’re curious, a details panel shows what the player is really doing.</p>
           <p class="state">In development · no release yet · <a href="https://github.com/allusionsafk/adaptive-media">Follow development on GitHub</a></p>
         </div>
       </div>
@@ -72,8 +72,8 @@
       <div class="wrap chapter-grid">
         <div class="chapter-copy">
           <h2 id="choose-title">Say how you want it to look.</h2>
-          <p>Pick what you want from the picture: preserve the original look, improve detail, make motion smoother, clean up compression and banding, or a balanced improvement. Smart Fill can also reframe eligible video using source pixels only. Then say how strong, and whether to favour efficiency or quality.</p>
-          <p>There are four starting points: Automatic, Reference, Enhanced and Compatibility. The detailed settings are one level down if you want them.</p>
+          <p>You can keep the original look, bring out detail, smooth the motion, clean up compression and banding, or ask for a balanced improvement. Then say how strong it should be, and whether to favour efficiency or quality. For some videos, Smart Fill can also reframe the picture using only what’s in the source.</p>
+          <p>The four starting points are Automatic, Reference, Enhanced and Compatibility. Detailed settings are one level down.</p>
         </div>
         <figure class="screen">
           <picture>
@@ -89,8 +89,8 @@
       <div class="wrap chapter-grid">
         <div class="chapter-copy">
           <h2 id="plan-title">See the plan before you press Play.</h2>
-          <p>Before anything plays, DemiMedia reads the file and shows what it found and what it intends to do: the scaling it chose, whether motion is left alone, what audio path it will use, and why.</p>
-          <p>Nothing is marked as observed until the player has actually reported it.</p>
+          <p>Before anything plays, DemiMedia reads the file and shows what it found and what it intends to do. You can see how it will scale the picture, whether it will leave motion alone, how it will send the sound, and why.</p>
+          <p>It marks something as observed only once the player has reported it.</p>
         </div>
         <figure class="screen">
           <picture>
@@ -138,7 +138,7 @@
       <div class="wrap">
         <div class="details-head">
           <h2 id="details-title">Find out what the player is doing.</h2>
-          <p>The screen stays clear while playback is healthy. Open Playback details to compare what you asked for with what you got.</p>
+          <p>The screen stays clear while playback is going well. Open Playback details to compare what you asked for with what you got.</p>
         </div>
       </div>
       <figure class="screen screen-wide">
@@ -164,21 +164,21 @@
         <h2 id="credits-title">What it uses, and its limits</h2>
         <div class="credit">
           <h3>Plays through</h3>
-          <p>mpv, libplacebo and FFmpeg; automatic MPC-BE fallback is unavailable in the current build</p>
-          <p>Hardware decoding on paths where it is supported</p>
-          <p>Decoded PCM as the safe audio default; HDMI bitstream optional</p>
+          <p>mpv, libplacebo and FFmpeg. Falling back to MPC-BE automatically doesn’t work in the current build</p>
+          <p>Hardware decoding where it’s supported</p>
+          <p>Sound is decoded on the PC by default. Sending the original bitstream over HDMI is optional</p>
         </div>
         <div class="credit">
           <h3>Optional features</h3>
           <p>NVIDIA RTX Video Super Resolution and RTX Video HDR, where the hardware and active display path support them</p>
-          <p>Source-only Smart Fill for eligible video, with observed fallback to original framing when analysis is not trustworthy</p>
-          <p>Qualified native Dolby Vision Profile 7 processing and Profile 7 to Profile 8.1 conversion for compatibility, with delivery claims kept separate from requests</p>
+          <p>Smart Fill for some videos, using source pixels only. If the analysis can’t be trusted, the original framing stays</p>
+          <p>Dolby Vision Profile 7 processing on qualified systems, and conversion from Profile 7 to 8.1 for compatibility. What you requested and what was delivered are shown separately</p>
           <p>High-luminance wide-gamut SDR when Windows WCG is already active on a qualified built-in display, at the peak the display reports</p>
           <p>Cinema Boost: an opt-in, temporary brightness raise on a qualified built-in display, on AC power only, restored afterwards unless you change it yourself</p>
           <p>Experimental Generated Motion uses NVIDIA Optical Flow to synthesize intermediate frames on qualified RTX systems: chosen explicitly in Enhanced mode, for 8-bit SDR video up to 1440p. Automatic does not enable it.</p>
         </div>
         <div class="credit credit-not">
-          <h3>Does not claim</h3>
+          <h3>What we don’t claim</h3>
           <p>Universal Dolby Vision or HDR support on every display</p>
           <p>Proprietary Dolby Vision display signalling unless the active path actually proves it</p>
           <p>That wide-gamut SDR is HDR output, or that a brightness setting or renderer target is measured light output</p>

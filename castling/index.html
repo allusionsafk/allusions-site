@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Castling swaps large folders between a Windows PC and an Android phone over USB, even when neither has room for both. It checks every copy before it deletes an original. Preview, free download for Windows.">
+  <meta name="description" content="Swap two big folders between a Windows PC and an Android phone over USB when neither has room for both. Castling checks every copy before it deletes an original. Free preview.">
   <link rel="canonical" href="https://allusions.pages.dev/castling/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Castling · swap folders with your phone">
+  <meta property="og:title" content="Castling · swap big folders between a PC and an Android phone">
   <meta property="og:description" content="Swaps large folders between a Windows PC and an Android phone, even when neither has room for both. Preview, free download for Windows.">
   <meta property="og:url" content="https://allusions.pages.dev/castling/">
   <meta property="og:image" content="https://allusions.pages.dev/assets/social/castling.png">
@@ -19,7 +19,7 @@
   <meta name="twitter:image:alt" content="Castling: Swap folders in stages. Preview, free download for Windows. Real screenshot of two folders trading places between a PC and a simulated phone.">
   <meta name="theme-color" content="#eef2ee">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Castling · swap folders with your phone</title>
+  <title>Castling · swap big folders between a PC and an Android phone</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/castling/castling.css">
   <link rel="stylesheet" href="/assets/models.css">
@@ -43,10 +43,10 @@
     <section class="board opening" aria-labelledby="title">
       <div class="halves">
         <div class="half pc">
-          <h1 id="title">Swap folders in stages.</h1>
+          <h1 id="title">Swap two big folders when neither side has room.</h1>
         </div>
         <div class="half phone answer">
-          <p class="lede">Castling swaps large folders between a Windows PC and an Android phone over USB, even when neither has room for both.</p>
+          <p class="lede">Castling trades a folder on your Windows PC for one on your Android phone, over a USB cable. It moves them a piece at a time, so there never has to be room for both.</p>
           <p class="state">Preview · <span class="machine">0.1.0</span> · tested on one phone, a Galaxy S26 Ultra</p>
           <p><a class="button" href="#start">Download for Windows</a></p>
         </div>
@@ -64,8 +64,9 @@
       <div class="halves">
         <div class="half pc">
           <h2 id="how-title">It moves a piece at a time.</h2>
-          <p>You have a 60 GB game on the laptop and another on the phone. You want them the other way round, and there isn't 60 GB free on either. Copying one across first won't fit.</p>
-          <p>Castling works in pieces of about 1 GB. Each one frees the space the next one needs, so the two folders pass through a gap much smaller than either of them.</p>
+          <p>Say there’s a 60 GB folder on the laptop and another on the phone. You want them the other way round, and neither has 60 GB free. You can’t copy one across first, because it won’t fit.</p>
+          <p>Castling works in pieces of about 1 GB. Each one frees the space for the next, so two large folders can pass through a small gap.</p>
+          <p>It doesn’t split files. A file bigger than 1 GB moves whole, so the gap has to be at least as big as your largest file. Castling checks this before it starts and tells you if you need to free more space.</p>
         </div>
         <ol class="half phone steps">
           <li><strong>Copy</strong> a piece to the other side.</li>
@@ -113,9 +114,9 @@
           <h2 id="speed-title">See how long it will take.</h2>
         </div>
         <div class="half phone answer">
-          <p>Before you start, Castling shows the estimated speed, the estimated time and the space you'll have afterwards. Estimates use this phone's last measured speed. Until there is one, it guesses from the USB connection and says so.</p>
-          <p>During the swap you see the speed now, the average, the estimate, the time left and a graph you can point at.</p>
-          <p>On a Galaxy S26 Ultra, a 1.99 GB file came back to the PC at an average of 222 MB/s. Yours depends on the phone, the cable and the files.</p>
+          <p>Before you start, Castling estimates the speed and the time, and shows how much space you’ll have afterwards. It uses the speed it last measured with your phone. The first time, it guesses from the USB connection and says so.</p>
+          <p>During the swap you can see the current speed, the average and the time left, with a graph you can point at.</p>
+          <p>On a Galaxy S26 Ultra, a 1.99 GB file came back to the PC at an average of 222 MB/s. Yours will depend on the phone, the cable and the files.</p>
         </div>
       </div>
       <figure class="window window-swap">
@@ -133,9 +134,9 @@
           <h2 id="safe-title">What happens to your originals</h2>
           <ul>
             <li>An original goes only after its copy matches and a receipt is saved to disk.</li>
-            <li>In one Galaxy S26 Ultra test the swap resumed after three cable pulls. Recovery after power loss is unverified.</li>
-            <li><strong>Put everything back</strong> attempts to reverse an unfinished swap. Keep both copies and recovery records if files have changed.</li>
-            <li>Close programs using these folders. A resumed swap can recopy some edits. Concurrent changes are unsupported.</li>
+            <li>In one Galaxy S26 Ultra test the swap resumed after three cable pulls. We haven’t tested recovery after a power cut.</li>
+            <li><strong>Put everything back</strong> tries to reverse an unfinished swap. If any files have changed since, keep both copies and the recovery records.</li>
+            <li>Close anything that’s using the folders, and don’t change files during a swap. A resumed swap can copy some files again.</li>
           </ul>
         </div>
         <div class="half">
@@ -144,7 +145,7 @@
             <li>Keep Windows permissions, alternate data streams, or read-only and hidden flags.</li>
             <li>Move folders that contain links or junctions.</li>
             <li>Let a launcher play a game that is on the phone. Bring it back first.</li>
-            <li>Replace a backup. Keep one of anything you can't lose, most of all while this is a preview.</li>
+            <li>Replace a backup. This is a preview, so keep a copy of anything you can’t lose.</li>
           </ul>
         </div>
       </div>
@@ -156,8 +157,8 @@
           <h2 id="connect-title">It shows you how to connect.</h2>
         </div>
         <div class="half phone answer">
-          <p>Android asks you to turn on USB debugging first, and Samsung's Auto Blocker stops it. Pick your phone and Castling lists the steps in order, then reminds you to turn Auto Blocker back on.</p>
-          <p>It also explains why it doesn't use the normal file connection: that can't check a copy on the phone.</p>
+          <p>The phone needs USB debugging turned on, and on a Samsung you have to switch off Auto Blocker first. Pick your phone and Castling lists the steps in order. Afterwards it reminds you to turn Auto Blocker back on.</p>
+          <p>Castling doesn’t use the normal file connection, the one you see in Explorer, because that can’t check a copy on the phone.</p>
         </div>
       </div>
       <figure class="window window-guide">
@@ -173,10 +174,12 @@
       <div class="halves">
         <div class="half pc">
           <h2 id="start-title">Free and open source.</h2>
-          <p><strong>Swapping deletes originals after copy checks.</strong> Back up both folders first. The planner reserves 10 GiB on the PC and 5 GiB on the phone and needs room beyond that for a file to move. USB debugging gives the computer access to your phone. Use a trusted PC and revoke access afterwards. The executable is unsigned.</p>
+          <p><strong>A swap deletes originals once their copies have been checked.</strong> Back up both folders first.</p>
+          <p>Castling keeps 10 GiB free on the PC and 5 GiB on the phone, and needs room beyond that for your largest file.</p>
+          <p>USB debugging gives the computer wide access to your phone, so use a PC you trust and turn it off when you’ve finished.</p>
           <p><a class="button" href="https://github.com/allusionsafk/castling/releases/download/v0.1.0/Castling-0.1.0-windows.zip">Download Castling</a></p>
           <p>Extract the zip and open <span class="machine">Castling.exe</span>. There is no installer. The app is unsigned, so Windows may show a warning when you open it.</p>
-          <p><a href="https://github.com/allusionsafk/castling">Read the source on GitHub</a>, under the MIT licence.</p>
+          <p><a href="https://github.com/allusionsafk/castling">Read the source on GitHub</a>, under the MIT licence. If you’d like to do it by hand first, here’s <a href="/castling/pc-and-phone-full/">how to swap folders when both are full</a>.</p>
         </div>
         <dl class="half phone facts">
           <div><dt>File</dt><dd><span class="machine">Castling-0.1.0-windows.zip</span>, 5,397,846 bytes</dd></div>
@@ -194,7 +197,7 @@
 
   <footer class="board foot">
     <div class="halves">
-      <p class="half pc">Named after the one chess move where two pieces trade places. Made by <a href="/">ALLUSIONS</a>; status as of 14 December 2026.</p>
+      <p class="half pc">Named after the one chess move where two pieces trade places. Made by <a href="/">ALLUSIONS</a>; status as of 23 December 2026.</p>
       <p class="half phone">Android is a trademark of Google LLC. Castling is not affiliated with Google.</p>
     </div>
     <div class="wrap"><nav class="studio-links" aria-label="Studio links"><a href="/">All products</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/licenses/">Licenses</a> <a href="/security/">Security</a> <a href="/accessibility/">Accessibility</a> <a href="/support/">Support</a> <a href="https://www.linkedin.com/in/jidankhan/">Jidan Khan on LinkedIn</a></nav></div>
