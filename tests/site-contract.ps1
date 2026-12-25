@@ -94,7 +94,7 @@ if (Test-Path -LiteralPath $indexPath) {
         Assert-True ($page.Contains('href="https://www.linkedin.com/in/jidankhan/"')) "Founder link missing on $route"
         Assert-True ($page -notmatch '<script|storage is full|stops if a file changes|Nothing is published until|It does not record') "Unsafe or unsupported claim on $route"
         if ($route -eq 'curbcheck-to') {
-            Assert-True ($page -match 'OpenStreetMap' -and $page -match 'Open Government Licence' -and $page -match 'No public release' -and $page -match 'posted signs and your operator' -and $page -notmatch '(?i)communauto' -and $page -notmatch 'github.com/allusionsafk/curbcheck|href="[^"]*download') 'Preview boundaries'
+            Assert-True ($page -match 'OpenStreetMap' -and $page -match 'Open Government Licence' -and $page -match 'No public release' -and $page -match 'posted signs and your operator' -and $page -notmatch 'fine today' -and $page -notmatch '(?i)communauto' -and $page -notmatch 'github.com/allusionsafk/curbcheck|href="[^"]*download') 'Preview boundaries'
         }
     }
     $quirePagePath = Join-Path $siteRoot 'quire/index.html'
