@@ -303,7 +303,7 @@ export function curbcheck() {
     steps: [
       { name: '<span>Tue 7th</span> <span>2 pm</span>', note: 'The corner and the hydrant are out, with or without a sign. So is the 4 to 6 pm stretch, even at 2 pm: a trip can’t end where another restriction is posted.' },
       { name: '<span>Tue 7th</span> <span>5 pm</span>', note: 'The rush-hour sign is now in force. The answer for that stretch was already no.' },
-      { name: '<span>Tue 14th</span> <span>2 pm</span>', note: 'The alternate-side stretch is fine today. The car could sit there for up to 72 hours, though, and the side switches on the 16th, so the app warns you.' },
+      { name: '<span>Tue 14th</span> <span>2 pm</span>', note: 'No rule in the app’s data closes the alternate-side stretch today, so the answer is “check the signs”. The car could sit there for up to 72 hours, though, and the side switches on the 16th, so the app warns you.' },
       { name: '<span>Thu 16th</span> <span>2 pm</span>', note: 'It’s the 16th, and the alternate-side stretch is out.' },
     ],
     caption: `An invented block. The markings came from running the app’s own rule code (source version <span class="machine">${CURB_BUILD}</span>, not yet in an app you can install) on it. The best answer that version gives is “check the signs”.`,
