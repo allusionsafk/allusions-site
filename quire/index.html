@@ -44,7 +44,7 @@
         <h1 id="open-title">Print a real book at home.</h1>
         <div class="open-side">
           <p class="lede">Quire turns a PDF or an EPUB into sheets for an ordinary printer. It works out which pages share each sheet, then gives you the steps for folding, sewing or gluing them into a book.</p>
-          <p class="state">Released · <span class="machine">1.2.3</span> · Windows 10 and 11</p>
+          <p class="state">Released · <span class="machine">1.2.4</span> · Windows 10 and 11</p>
           <div class="open-actions">
             <a class="button" href="#download">Download for Windows</a>
             <a href="https://allusions-quire.pages.dev/practice/">Print an eight-page booklet on A4 or Letter</a>
@@ -177,13 +177,15 @@
           <p>Lays out PDFs and EPUBs for six bindings, allowing for fold creep</p>
           <p>Typesets EPUBs, with page numbers, running heads and a contents page that matches them</p>
           <p>Makes covers sized to the spine. Two-piece covers work on paper that’s glossy on one side, with fold and glue marks only where the finished book hides them</p>
+          <p>Prints the highlights, notes, stamps and filled-in form fields in a PDF</p>
           <p>Prints a calibration sheet, and a guide for each job</p>
           <p>Labels every sheet with its section and position, and with the book’s title when you print several books in a row</p>
           <p>Checks the printer’s paper, two-sided and flip settings, and stops if its own booklet mode would scramble the pages</p>
         </div>
         <div class="credit credit-not">
           <h3>Not tested or not included</h3>
-          <p>Our automated tests stop at the PDF. We haven’t printed 1.2.3 on paper or tried it on a clean home PC, so print a short section before a whole book.</p>
+          <p>Our automated tests stop at the PDF. We haven’t printed 1.2.4 on paper or tried it on a clean home PC, so print a short section before a whole book.</p>
+          <p>A form field saved without its own appearance still isn’t printed, and Quire’s check can’t see it. If an answer is missing in the preview, print the PDF to a new PDF and use that one.</p>
           <p>The download is unsigned. Windows may show a warning when you open it.</p>
           <p>The download doesn’t include permission to redistribute Quire or anyone else’s cover art.</p>
         </div>
@@ -194,18 +196,18 @@
       <div class="wrap status-grid">
         <h2 id="download-title">Download</h2>
         <div class="get">
-          <p><strong>Using 1.2.2? Please update.</strong> It can replace a PDF or guide with the same name in the folder you export to. In 1.2.3 the new file is saved beside it as “Name (2).pdf”.</p>
-          <p>1.2.3 also measures every page before cropping, where 1.2.2 stopped at 400, and it typesets EPUBs with a title page on PCs with an older WebView2.</p>
+          <p><strong>Using an older version? Please update.</strong> Quire 1.2.3 and earlier leave highlights, notes, stamps and filled-in form fields out of the print files. 1.2.2 and earlier can also replace a PDF or guide with the same name in the folder you export to.</p>
+          <p>1.2.4 prints those marks and answers, except a form field saved without its own appearance. After each export it also compares every page with the original and tells you which ones to look at.</p>
           <p>Quire is free to download. Its source is private, and the third-party parts keep their own licences.</p>
-          <p><a class="button" href="https://github.com/allusionsafk/quire-download/releases/download/v1.2.3/Quire.exe">Download Quire.exe</a></p>
+          <p><a class="button" href="https://github.com/allusionsafk/quire-download/releases/download/v1.2.4/Quire.exe">Download Quire.exe</a></p>
           <p class="fine">One file, no installer. <a href="https://allusions-quire.pages.dev/#download">Check the download</a> before you open it.</p>
           <p class="fine">New to this? <a href="https://allusions-quire.pages.dev/practice/">Print a practice booklet</a>, then <a href="https://allusions-quire.pages.dev/guide/">make your first book</a>. There are also guides to printing <a href="https://allusions-quire.pages.dev/learn/print-pdf-book-at-home/">a PDF</a> or <a href="https://allusions-quire.pages.dev/learn/print-epub-as-a-book/">an EPUB</a> as a book, and to <a href="https://allusions-quire.pages.dev/learn/booklet-prints-backward/">fixing pages that come out upside down</a>.</p>
         </div>
         <dl class="facts">
-          <div><dt>Version</dt><dd><span class="machine">1.2.3</span>, released 22 December 2026</dd></div>
+          <div><dt>Version</dt><dd><span class="machine">1.2.4</span>, released 25 December 2026</dd></div>
           <div><dt>Runs on</dt><dd>Windows 10 and 11, 64-bit; WebView2, included with Windows 11, for EPUB typesetting</dd></div>
-          <div><dt>File</dt><dd><span class="machine">Quire.exe</span>, 78,199,299 bytes</dd></div>
-          <div><dt>SHA-256</dt><dd><span class="machine hash">cb9e9eb2146d32b7b6f90b6291c955d66146bd9a4edb8065131b1f896806b245</span></dd></div>
+          <div><dt>File</dt><dd><span class="machine">Quire.exe</span>, 78,380,567 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd><span class="machine hash">8fedd20622cc8baac13161b55d560827de53c5beb64e17956fd7255dd1090b1f</span></dd></div>
           <div><dt>Releases</dt><dd><a href="https://github.com/allusionsafk/quire-download/releases">allusionsafk/quire-download on GitHub</a></dd></div>
         </dl>
       </div>
@@ -214,7 +216,7 @@
 
   <footer class="foot">
     <div class="wrap foot-row">
-      <p>Quire · status as of 23 December 2026 · <a href="/quire/captures/PROVENANCE.md">How these captures were made</a></p>
+      <p>Quire · status as of 25 December 2026 · <a href="/quire/captures/PROVENANCE.md">How these captures were made</a></p>
       <p>Built by <a href="/">ALLUSIONS</a> · independent software by Jidan Khan</p>
     </div>
     <div class="wrap"><nav class="studio-links" aria-label="Studio links"><a href="/">All products</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/licenses/">Licenses</a> <a href="/security/">Security</a> <a href="/accessibility/">Accessibility</a> <a href="/support/">Support</a> <a href="https://www.linkedin.com/in/jidankhan/">Jidan Khan on LinkedIn</a></nav></div>

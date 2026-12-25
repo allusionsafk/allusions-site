@@ -7,7 +7,7 @@ Every card that shows a development build says so on the card itself, as the pag
 | File | Page | Captures used | Status line on the card | SHA-256 |
 | --- | --- | --- | --- | --- |
 | `studio.png` | `/` | `afk-setup-*.webp`, `dm-player-details-*.webp`, `vc-session-*.webp`, `qr-book-*.webp` | allusions.pages.dev | `4bb857da9120d77019df20b39b40eb365d06ed77e2d9a5f924a15692444b9231` |
-| `quire.png` | `/quire/` | `qr-book-*.webp` (Quire 1.2.0, release source `9369773`) | Released 1.2.3 · Windows 10, 11 · free | `d279c32f1c7c04f4f90a8df35bb2badff6a85663f04e4115d9c1ecc406f37e07` |
+| `quire.png` | `/quire/` | `qr-book-*.webp` (Quire 1.2.0, release source `9369773`) | Released 1.2.4 · Windows 10, 11 · free | `5bb373abd636ab9ce7f05479286e4887ebf58eab5d47fa52ee44f2a2e1bec5d6` |
 | `demimedia.png` | `/demimedia/` | `dm-player-details-*.webp` (development build `90e0a87`, generated test clip) | In development · no release yet | `766363ec967b1028f9f52e139061b5eb141fa8375cb73c4642073093d66cb2c5` |
 | `valclips.png` | `/valclips/` | `vc-session-*.webp` (development build `83568e4`, names blurred) | Private development · no download yet | `a446d6093f5a3243ea5bb068e280c59851edb8a13efa330f86b97d39e918255c` |
 | `castling.png` | `/castling/` | `ca-plan-*.webp` (preview build `f5447f2`, pretend folders, simulated phone; notes in `castling/captures/PROVENANCE.md`) | Preview · free for Windows | `3b521fc8d0ac9a1ea2dc6783671e17ed7afd201e005c4a32c2540a249db513bc` |
